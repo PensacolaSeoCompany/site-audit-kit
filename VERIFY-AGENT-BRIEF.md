@@ -28,7 +28,10 @@ Without a verify pass, every finding in the report is a TOOL finding: a pointer,
 - A page that answered 401/403/406/429, a bot challenge or no answer is "could not check". Never call it broken.
 - A "links go nowhere / buttons do nothing" finding ships only if click-test.js says the click does nothing.
 - Never add a finding about title or meta description LENGTH.
-- Tracker / pre-consent findings stay in `{SLUG}-operator-findings.json`. They never go in the report.
+- Tracker / pre-consent findings and operator rules stay in `{SLUG}-operator-findings.json`. They never go in the report.
+- A finding whose title states a number lists EVERY item it counts in `urls`, so the number in the title, the badge and the
+  list agree. Never list "examples" under a total. Title a sample as what was measured ("108 of the 640 old pages we
+  tested") and mark any projection as an estimate.
 
 ## Steps
 
@@ -57,7 +60,14 @@ Without a verify pass, every finding in the report is a TOOL finding: a pointer,
    - Broken links: if evidence shows `missing_hash_anchor`, the cause is a table-of-contents link without "#".
    - Phone numbers: several numbers are usually offices or call tracking. Read the context.
      The phone check applies US rules; ignore "not a working number" for other countries.
-   - a site\'s own aggregateRating markup is NEVER a finding (owner rule 2026-10-15); drop any such tool finding.
+   - Never findings: a site's own star-rating markup (aggregateRating), several H1s on a page, llms.txt in a sitemap,
+     hidden copy or tabs. A page with no H1 is still a finding.
+   - Category, tag and paged list pages: a missing headline or description there is not the concern (the builder leaves them
+     out). A list page with very little text can be: measure the words first. One fix is a longer preview of each post.
+   - Findings with a `rule_id` come from the rule catalog: read the entry in `RULES.md`, then open two of the listed
+     addresses and confirm the note (docs/03, Card 18).
+   - Crawl traps (`trap-scan.py`): confirm each one live (docs/03, Card 20). Page counts are "at least"; the canonical
+     check is a sample.
    - hreflang / lang: check whether a script sets `lang` at runtime before calling pages "invisible".
    - Subdomains: report only ones with no login and no robots block. A staging site open to search engines is medium.
    - Client-rendered (CSR) site or thin crawl: "no forms / no images / no schema / too small" findings are false.

@@ -1,0 +1,75 @@
+{
+ "site": "small.example",
+ "seed": "https://small.example/",
+ "pages_crawled": 1,
+ "extract_schema": 2,
+ "_doc": "Fixture: sitemap files under the limits.",
+ "robots_txt": {
+  "url": "https://small.example/robots.txt",
+  "status": 200,
+  "text": "User-agent: *\nDisallow:\nSitemap: https://small.example/sitemap.xml\n",
+  "truncated": false,
+  "bytes": 60
+ },
+ "sitemaps": {
+  "files": [
+   {
+    "url": "https://small.example/sitemap.xml",
+    "status": 200,
+    "kind": "urlset",
+    "n_entries": 1,
+    "bytes": 300
+   }
+  ],
+  "entries": {
+   "https://small.example/sitemap.xml": [
+    [
+     "https://small.example/",
+     "2026-11-01"
+    ]
+   ]
+  },
+  "entries_truncated": false,
+  "errors": [],
+  "walk": {
+   "roots": [
+    "https://small.example/sitemap.xml"
+   ],
+   "truncated": false,
+   "any_ok": true,
+   "n_urls": 1,
+   "transient": {},
+   "robots_status": 200
+  }
+ },
+ "pages": [
+  {
+   "url": "https://small.example/",
+   "final_url": "https://small.example/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://small.example/",
+   "title": "T /",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://small.example/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  }
+ ]
+}

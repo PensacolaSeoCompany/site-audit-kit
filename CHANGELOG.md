@@ -1,0 +1,64 @@
+# Changelog
+
+Versions are git tags. Install a tag, never `main`.
+
+## 1.2.0
+
+**New**
+- A catalog of 388 rules in 19 categories (`rules/`, described one by one in `RULES.md`), beside the 28 existing checks. The
+  report has a new "Technical checklist" with every client rule: pass, problem, worth a look, or not measured with the
+  reason. Client rules that fail become findings. Operator rules go to the operator file only.
+- Accessibility: axe-core runs in the phone-width render of the sampled pages. Problems ship as one grouped finding.
+- Crawl-trap scan (`trap-scan.py`): site search, page numbers and filters that make addresses without end.
+- The crawl records more: every robots.txt answer and sitemap file, response headers, every redirect hop, structured data
+  that does not parse, link and image details.
+- `findings.json` has `site` (local business or not, and the main address, each with its basis) and `rule_id` on findings
+  from the catalog.
+
+- When no page can be read (every address refuses us, with `--csr` too), or robots.txt fails on every try (asked three times,
+  30 seconds apart) or keeps this audit out, the output says "the site
+  was not audited" and why, with exit 4 as before. It is not a finding. If the file also blocks Google from the home page,
+  that ships as a critical finding.
+
+**Fewer false findings**
+- Phone, address and local-business findings ship only for local businesses.
+- The main address is the one the home page redirects to, not the one that was typed. "Wrong host" findings follow it.
+- Login, sign-up, cart and account pages that are noindexed on purpose are not findings, and login subdomains are not "extra
+  websites".
+- Demo phone numbers (555-0100 to 555-0199) and Cloudflare's email-protection link are never findings.
+- A server that fails (5xx) is reported as the site's problem, not as a block. A crawl that stopped at its page limit no
+  longer reports orphan pages.
+- Severity follows the share of pages affected, for the rules and for the sitemap check.
+- Broken links are re-checked with the crawler's own request and judged by the first answer, so a missing page that
+  redirects to the home page stays a broken link.
+
+**Changed**
+- `AUDIT_TIMEOUT` is 2700 seconds by default (was 1800), because there is more to measure. Exit codes and file names in
+  `reports/<domain>/` are the same.
+- The download of the full crawl data on a big report was a dead link. It is now `<slug>-site-audit-raw.json.gz` beside the
+  report.
+- Lighthouse results are saved per audit (`<slug>-<tier>.json`) and hold only the numbers the report and the rules read.
+- `report-rules.json` also refuses findings about several H1s and about llms.txt in a sitemap.
+- The kit says who it is in every mode. The queue's `PROXY` flag sent a Safari user agent, four helper scripts sent a Chrome
+  one, and `http-forensics.sh` also asked as Googlebot. All now send the kit's own; `CRAWL_UA` stays your explicit override.
+  The Googlebot comparison is gone: use URL Inspection in Search Console.
+- Certificates are verified for every host except the audited site itself, whose broken certificate is reported by a rule.
+- A link into more than 5 redirects is a finding, even when it is the only one.
+- A site on a non-standard port no longer gets a false "pages point at another website" finding.
+- The report and its data download never name the exact version of the server's software.
+- The WordPress user-list check says "not measured" when the site refused our request. It used to say "ok".
+- The link map shows every link except the site-wide header menu and footer, and says what it leaves out.
+- `./doctor.sh` also checks axe-core.
+- The optional search lookup (`SERPAPI_KEY`) in the hack scan no longer goes through `CRAWL_PROXY`.
+
+## 1.1.1
+
+`onpage.sh`: compare one page with its top competitors on 50 on-page factors.
+
+## 1.0.1
+
+Removed a finding about a site's own star-rating markup. The claim was wrong.
+
+## 1.0.0
+
+First public release.

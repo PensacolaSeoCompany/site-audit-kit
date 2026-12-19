@@ -32,7 +32,7 @@
 TMPD=$(mktemp -d "$KIT_WORK/tmp.XXXXXX"); SINK="$TMPD/sink"   # scratch under work/, removed on exit
 trap 'rm -rf "$TMPD"' EXIT
 D="${1:?usage: ct-subdomains.sh <apex-domain>}"
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+UA="$CRAWL_UA"   # the kit says who it is (kit-paths.sh); CRAWL_UA is your own override
 TMP="$TMPD/names"
 
 curl -4 -s --max-time 40 -A "$UA" "https://crt.name/v1/search?apex=$D" | tr -d '\r' | grep -E '\.' | sort -u > "$TMP"

@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Late fail</title></head>
+<body><h1>Late fail</h1><p>Words written in the HTML of this page for the test.</p>
+<div id="late"></div>
+<script>
+setTimeout(function () {
+  document.getElementById('late').innerHTML = '<p>latecontentword this paragraph appears six seconds after the page starts</p>' +
+    '<a href="/services/">Our services</a>';
+}, 6000);
+</script></body></html>

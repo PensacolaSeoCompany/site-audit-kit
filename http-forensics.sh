@@ -15,7 +15,7 @@
 TMPD=$(mktemp -d "$KIT_WORK/tmp.XXXXXX"); SINK="$TMPD/sink"   # scratch under work/, removed on exit
 trap 'rm -rf "$TMPD"' EXIT
 U="${1:?usage: http-forensics.sh <url>}"
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+UA="$CRAWL_UA"   # the kit says who it is (kit-paths.sh); CRAWL_UA is your own override
 echo "  === $U ==="
 
 # 1. TIMING. TTFB is SERVER THINK-TIME and is load-independent on OUR side — unlike Lighthouse,
@@ -50,14 +50,9 @@ srv=$(echo "$H"|grep -i '^server'|tail -1|tr -d '\r'|cut -c9-40)
 printf "  CACHE      %s | %s | server: %s\n" "${cc:-NONE}" "${cdn:-no-cdn-header}" "${srv:-?}"
 echo "$cdn" | grep -qi 'DYNAMIC\|MISS\|BYPASS' && echo "    ⚠ CDN present but not caching this response."
 
-# 4. UA DIFFERENTIAL (cloaking / bot-walling). Same bytes to all three = healthy.
-#    A large delta means bots see different content — either cloaking, or a wall that stops indexing.
-#    FALSE POSITIVE: dynamic content (rotating phone numbers, A/B tests, personalisation) shifts
-#    size legitimately. Judge on ORDER OF MAGNITUDE, not a few hundred bytes.
-b=$(curl -4 -sL --max-time 20 -A "$UA" -o "$SINK" -w '%{http_code}:%{size_download}' "$U")
-g=$(curl -4 -sL --max-time 20 -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -o "$SINK" -w '%{http_code}:%{size_download}' "$U")
-printf "  UA-DIFF    browser=%s googlebot=%s\n" "$b" "$g"
-[ "${b#*:}" != "${g#*:}" ] && echo "    ⚠ DIFFERENT PAYLOAD TO GOOGLEBOT — investigate before concluding cloaking."
+# 4. WHAT OTHER BOTS SEE (cloaking, bot walls): not measured here. Telling whether Googlebot gets another page
+#    would take a request that claims to be Googlebot, and this kit never claims to be someone else.
+echo "  BOT VIEW   NOT MEASURED: use URL Inspection in Search Console to see what Googlebot gets"
 
 # 5. HEAD vs GET. Link checkers and many crawlers use HEAD; a disagreement makes healthy pages
 #    look broken to third-party tools (and to our own audits).
@@ -110,17 +105,7 @@ esac
 # ─────────────────────────────────────────────────────────────────────────────
 # ROUND-2 CHECKS (from a second zero-context review, 2026-08-19). All measured live.
 
-# 9. BOT-PROTECTION TRIANGULATION. Not "is the page up" but "can GOOGLEBOT fetch it".
-#    A page Googlebot cannot fetch cannot rank — invisible deindexing risk. The agent measured
-#    wikipedia.org returning 403 to Googlebot / 301 to a browser, blocked at the HAProxy EDGE
-#    before ever reaching the app.
-#    FALSE POSITIVE: a WAF challenge returns 200 or 503 with a challenge BODY, not the real page.
-#    Check body size and the `server:` header before calling a 200 "accessible".
-GB='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
-gb=$(curl -4 -sI --max-time 15 -A "$GB" -o "$SINK" -w '%{http_code}' "$U")
-br=$(curl -4 -sI --max-time 15 -A "$UA" -o "$SINK" -w '%{http_code}' "$U")
-printf "  BOT-ACCESS browser=%s googlebot=%s\n" "$br" "$gb"
-[ "$br" != "$gb" ] && echo "    🔴 GOOGLEBOT SEES SOMETHING DIFFERENT — a page Googlebot cannot fetch cannot rank."
+# 9. (removed: it asked as Googlebot; see 4.)
 
 # 10. DNS VENDOR CENSUS + MAIL POSTURE. Verification TXT records enumerate every SaaS the
 #     business ever connected; DMARC p= shows whether anyone can spoof their email.

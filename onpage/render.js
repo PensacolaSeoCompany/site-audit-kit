@@ -34,7 +34,8 @@
  * Android form on mobile, desktop form on desktop.
  * Size: a DOM over 8 MB is cut there; result.error says so (with ok=true) and fetch.py passes it on as a note.
  * Blocked requests (they cannot change the page text): media, fonts, and known analytics/ad hosts.
- * Images, stylesheets, scripts and data requests all load.
+ * Images, stylesheets, scripts and data requests all load. browser_guard.py decides the rest: no navigation to a page
+ * robots.txt forbids, no beacons, no form sends.
  * Sandbox: Chrome starts WITH its sandbox, except as root (Chrome refuses it as root) or with
  * RENDER_NO_SANDBOX=1 (override: never the sandbox). If Chrome cannot start for a sandbox reason (a
  * container without user namespaces: "No usable sandbox", the zygote cannot move to a new namespace), it
@@ -172,7 +173,7 @@ async function main() {
   const outDir = path.dirname(path.resolve(out));
   const pidFile = out + '.pid';
   const profile = fs.mkdtempSync(path.join(outDir, 'chrome-profile-'));
-  let browser = null;
+  let browser = null, guard = null;
   let chromeProc = null;
   const chromeGone = () => !chromeProc || chromeProc.exitCode !== null || chromeProc.signalCode !== null;
   const killChrome = () => {
@@ -232,6 +233,7 @@ async function main() {
     result.viewport = { width: vp.width, height: vp.height, mobile: vp.isMobile };
     page.on('dialog', async (d) => { try { await d.dismiss(); } catch (e) { /* closed */ } });
     page.on('popup', async (p) => { try { await p.close(); } catch (e) { /* closed */ } });
+    guard = await require(path.join(KIT_HOME, 'browser-guard.js')).guardPage(page, url);   // robots.txt, nothing sent
     await page.setRequestInterception(true);
     page.on('request', (req) => {
       if (req.isInterceptResolutionHandled()) return;
@@ -250,8 +252,9 @@ async function main() {
       } catch (e) { /* page gone */ }
     });
     let resp = null;
-    try { resp = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 }); }
+    try { resp = await guard.load(() => page.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 })); }
     catch (e) {
+      guard.check();
       const msg = String(e && e.message || e);
       if (/net::ERR_|chrome-error/i.test(msg)) throw new Error(msg.slice(0, 200));   // Chrome's own error page is never the page
       // a timeout: keep what has loaded (one navigation only)
@@ -282,6 +285,7 @@ async function main() {
     result.final_url = page.url();
     if (!/^https?:/i.test(result.final_url)) throw new Error(`Chrome error page (${result.final_url.slice(0, 80)})`);
     if (!cap) throw new Error('could not read the page DOM');
+    guard.check();   // a script that left for a page robots.txt forbids: not this page
     result.title = await page.title().catch(() => null);
     let html = cap.html;
     result.shadow_roots = cap.shadow_roots;
@@ -294,6 +298,7 @@ async function main() {
   } finally {
     if (browser) await browser.close().catch(() => {});
     killChrome();
+    if (guard) await guard.done();
     await cleanup();
     clearTimeout(hard);
   }

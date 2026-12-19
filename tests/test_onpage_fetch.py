@@ -628,12 +628,12 @@ class SandboxAndOtherSite(unittest.TestCase):
                 self.assertNotIn(raw, shown, rec)
 
     def test_site_of_and_other_site(self):
-        same = (('https://www.sdplumbing.com/', 'http://sdplumbing.com/'), ('http://x.com/a', 'https://www.x.com/a/'),
+        same = (('https://www.northplumbing.example/', 'http://northplumbing.example/'), ('http://x.com/a', 'https://www.x.com/a/'),
                 ('https://x.co.uk/', 'https://shop.x.co.uk/'), ('https://austin.brand.com/', 'https://brand.com/'),
                 ('https://a.example/', None), ('http://127.0.0.1:8/', 'http://127.0.0.1:8/b'))
         for a, b in same:
             self.assertFalse(F.other_site(a, b), (a, b))
-        diff = (('https://www.sdplumbing.com/', 'http://sdair.com/'), ('https://a.co.uk/', 'https://b.co.uk/'),
+        diff = (('https://www.northplumbing.example/', 'http://northair.example/'), ('https://a.co.uk/', 'https://b.co.uk/'),
                 ('https://x.com/', 'https://x.net/'), ('http://127.0.0.1:8/', 'http://127.0.0.2:8/'),
                 ('https://plumber.com/', 'https://notplumber.com/'))
         for a, b in diff:

@@ -1,0 +1,10 @@
+=== standing audit checks — site host: big-sitemap.example ===
+
+1. CANONICAL TARGET DOMAIN
+   ok
+
+13. SITEMAP INTEGRITY
+   sitemap URLs: 428  ·  hosts in sitemap: {'big-sitemap.example': 300, 'old.example': 128}
+
+14. THIN
+   ok

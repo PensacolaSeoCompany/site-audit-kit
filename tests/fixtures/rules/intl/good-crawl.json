@@ -1,0 +1,2460 @@
+{
+ "site": "intlgood.example",
+ "seed": "https://intlgood.example/",
+ "pages_crawled": 17,
+ "extract_schema": 8,
+ "extract_oids": [
+  "20261206T120000Z-b7fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 17
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "robots_txt": {
+  "url": "https://intlgood.example/robots.txt",
+  "status": 200,
+  "text": "User-agent: *\nDisallow: /cart/\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: GPTBot\nDisallow: /\n\nLicense: https://intlgood.example/license.xml\nSitemap: https://intlgood.example/sitemap.xml\n",
+  "truncated": false,
+  "bytes": 210
+ },
+ "sitemaps": {
+  "files": [],
+  "entries": {},
+  "entries_truncated": false,
+  "errors": [],
+  "walk": {
+   "roots": [],
+   "truncated": false,
+   "any_ok": false,
+   "n_urls": 0,
+   "transient": {},
+   "robots_status": 200
+  }
+ },
+ "image_checks": {
+  "cap": 20,
+  "candidates": 1,
+  "stopped": null,
+  "checked": [
+   {
+    "url": "https://intlgood.example/img/share.jpg",
+    "status": 200,
+    "content_type": "image/jpeg",
+    "bytes": 80000,
+    "final": "https://intlgood.example/img/share.jpg"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "url": "https://intlgood.example/",
+   "final_url": "https://intlgood.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/",
+   "title": "Example Plumbing in Springfield",
+   "meta_description": "About Example Plumbing in Springfield",
+   "headings": {
+    "h1": [
+     "Example Plumbing in Springfield"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Example Plumbing in Springfield",
+    "og:description": "About Example Plumbing in Springfield",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Example Plumbing in Springfield"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Example Plumbing in Springfield"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/about/",
+   "final_url": "https://intlgood.example/about/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/about/",
+   "title": "About Example Plumbing",
+   "meta_description": "About About Example Plumbing",
+   "headings": {
+    "h1": [
+     "About Example Plumbing"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "About Example Plumbing",
+    "og:description": "About About Example Plumbing",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/about/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "About Example Plumbing"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About About Example Plumbing"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/about/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/contact/",
+   "final_url": "https://intlgood.example/contact/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/contact/",
+   "title": "Contact Example Plumbing",
+   "meta_description": "About Contact Example Plumbing",
+   "headings": {
+    "h1": [
+     "Contact Example Plumbing"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Contact Example Plumbing",
+    "og:description": "About Contact Example Plumbing",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/contact/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Contact Example Plumbing"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Contact Example Plumbing"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/contact/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/privacy-policy/",
+   "final_url": "https://intlgood.example/privacy-policy/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/privacy-policy/",
+   "title": "Privacy policy",
+   "meta_description": "About Privacy policy",
+   "headings": {
+    "h1": [
+     "Privacy policy"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Privacy policy",
+    "og:description": "About Privacy policy",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/privacy-policy/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Privacy policy"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Privacy policy"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/privacy-policy/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/terms/",
+   "final_url": "https://intlgood.example/terms/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/terms/",
+   "title": "Terms of service",
+   "meta_description": "About Terms of service",
+   "headings": {
+    "h1": [
+     "Terms of service"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Terms of service",
+    "og:description": "About Terms of service",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/terms/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Terms of service"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Terms of service"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/terms/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/editorial-policy/",
+   "final_url": "https://intlgood.example/editorial-policy/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/editorial-policy/",
+   "title": "Editorial policy",
+   "meta_description": "About Editorial policy",
+   "headings": {
+    "h1": [
+     "Editorial policy"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Editorial policy",
+    "og:description": "About Editorial policy",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/editorial-policy/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Editorial policy"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Editorial policy"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/editorial-policy/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/en/pipes/",
+   "final_url": "https://intlgood.example/en/pipes/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/en/pipes/",
+   "title": "Pipe repair",
+   "meta_description": "About Pipe repair",
+   "headings": {
+    "h1": [
+     "Pipe repair"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlgood.example/en/pipes/"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlgood.example/fr/pipes/"
+    },
+    {
+     "lang": "x-default",
+     "href": "https://intlgood.example/choose/"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Pipe repair",
+    "og:description": "About Pipe repair",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/en/pipes/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Pipe repair"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Pipe repair"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/en/pipes/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/fr/pipes/",
+   "final_url": "https://intlgood.example/fr/pipes/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/fr/pipes/",
+   "title": "Reparation de tuyaux",
+   "meta_description": "About Reparation de tuyaux",
+   "headings": {
+    "h1": [
+     "Reparation de tuyaux"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "fr",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlgood.example/en/pipes/"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlgood.example/fr/pipes/"
+    },
+    {
+     "lang": "x-default",
+     "href": "https://intlgood.example/choose/"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Reparation de tuyaux",
+    "og:description": "About Reparation de tuyaux",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/fr/pipes/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Reparation de tuyaux"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Reparation de tuyaux"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/fr/pipes/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/choose/",
+   "final_url": "https://intlgood.example/choose/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/choose/",
+   "title": "Choose your language",
+   "meta_description": "About Choose your language",
+   "headings": {
+    "h1": [
+     "Choose your language"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlgood.example/en/pipes/"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlgood.example/fr/pipes/"
+    },
+    {
+     "lang": "x-default",
+     "href": "https://intlgood.example/choose/"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Choose your language",
+    "og:description": "About Choose your language",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/choose/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Choose your language"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Choose your language"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/choose/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/blog/gutters/",
+   "final_url": "https://intlgood.example/blog/gutters/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/blog/gutters/",
+   "title": "Gutter cleaning guide",
+   "meta_description": "About Gutter cleaning guide",
+   "headings": {
+    "h1": [
+     "Gutter cleaning guide"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.facebook.com/sharer/sharer.php?u=x",
+     "anchor": "Share",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://www.cdc.gov/healthy-homes/",
+     "anchor": "CDC",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber",
+    "BlogPosting"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Gutter cleaning guide for homeowners",
+     "image": "https://intlgood.example/img/a.jpg",
+     "author": {
+      "@type": "Person",
+      "name": "Ann Lee",
+      "url": "https://intlgood.example/about/"
+     },
+     "datePublished": "2026-11-01"
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Gutter cleaning guide",
+    "og:description": "About Gutter cleaning guide",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/blog/gutters/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Gutter cleaning guide"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Gutter cleaning guide"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/blog/gutters/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": "Ann Lee",
+    "rel_author": 1,
+    "byline": 1
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/mortgage-plumbing-loans/",
+   "final_url": "https://intlgood.example/mortgage-plumbing-loans/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/mortgage-plumbing-loans/",
+   "title": "Mortgage loans for plumbing repairs",
+   "meta_description": "About Mortgage loans for plumbing repairs",
+   "headings": {
+    "h1": [
+     "Mortgage loans for plumbing repairs"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://amzn.to/abc",
+     "anchor": "pipe wrench",
+     "rel": "sponsored",
+     "pos": "body"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Mortgage loans for plumbing repairs",
+    "og:description": "About Mortgage loans for plumbing repairs",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/mortgage-plumbing-loans/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Mortgage loans for plumbing repairs"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Mortgage loans for plumbing repairs"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/mortgage-plumbing-loans/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": true,
+    "disclaimer": true
+   }
+  },
+  {
+   "url": "https://intlgood.example/long-guide/",
+   "final_url": "https://intlgood.example/long-guide/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlgood.example/long-guide/",
+   "title": "Long guide to drains",
+   "meta_description": "About Long guide to drains",
+   "headings": {
+    "h1": [
+     "Long guide to drains"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 4
+   },
+   "word_count": 500,
+   "visible_words": 900,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "main": 1,
+    "header": 1,
+    "footer": 1,
+    "nav": 1,
+    "div": 12,
+    "p": 6,
+    "h1": 1,
+    "h2": 2
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://intlgood.example/about/",
+     "anchor": "About us",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/contact/",
+     "anchor": "Contact",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/privacy-policy/",
+     "anchor": "Privacy policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/terms/",
+     "anchor": "Terms of service",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/editorial-policy/",
+     "anchor": "Editorial policy",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://intlgood.example/llms.txt",
+     "anchor": "llms.txt",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://www.facebook.com/b7plumbing",
+     "anchor": "Facebook",
+     "rel": "",
+     "pos": "footer"
+    },
+    {
+     "href": "https://www.bbb.org/us/il/springfield/profile/x",
+     "anchor": "BBB accredited",
+     "rel": "",
+     "pos": "footer"
+    }
+   ],
+   "contact_links": [
+    {
+     "href": "tel:+18505552001",
+     "text": "Call"
+    }
+   ],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Example Plumbing",
+     "telephone": "+1 850 555 2001",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "1 Main St",
+      "addressLocality": "Springfield"
+     }
+    }
+   ],
+   "jsonld_street_address": true,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Long guide to drains",
+    "og:description": "About Long guide to drains",
+    "og:image": "https://intlgood.example/img/share.jpg",
+    "og:url": "https://intlgood.example/long-guide/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Long guide to drains"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Long guide to drains"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlgood.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlgood.example/long-guide/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {
+    "geo.position": "30.42;-87.21",
+    "geo.region": "US-FL"
+   },
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlgood.example/AGENTS.md",
+   "final_url": "https://intlgood.example/AGENTS.md",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/plain; charset=utf-8",
+   "non_html": true
+  },
+  {
+   "url": "https://intlgood.example/.well-known/agent.json",
+   "final_url": "https://intlgood.example/.well-known/agent.json",
+   "status": 200,
+   "redirected": false,
+   "content_type": "application/json",
+   "non_html": true
+  },
+  {
+   "url": "https://intlgood.example/index.md",
+   "final_url": "https://intlgood.example/index.md",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/markdown; charset=utf-8",
+   "non_html": true
+  },
+  {
+   "url": "https://intlgood.example/docs/pipes.md",
+   "final_url": "https://intlgood.example/docs/pipes.md",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/markdown; charset=utf-8",
+   "non_html": true
+  },
+  {
+   "url": "https://intlgood.example/license.xml",
+   "final_url": "https://intlgood.example/license.xml",
+   "status": 200,
+   "redirected": false,
+   "content_type": "application/xml",
+   "non_html": true
+  }
+ ]
+}

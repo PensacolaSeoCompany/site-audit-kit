@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Tests for verify-audit.py. Run: python3 tests/test_verify_audit.py
 
-Each test names the incident it guards (objections/SYNTHESIS.md group C, 2026-10-14):
-  UA-06  a client site: a 0-byte home page printed "phones [] / schema [] / still broken 0 / notes 0".
-  RU-03  site text went into evidence.md unmarked; a planted instruction would read like ours.
+Each test names the incident it guards:
+  empty body  a client site: a 0-byte home page printed "phones [] / schema [] / still broken 0 / notes 0".
+  site text as data  site text went into evidence.md unmarked; a planted instruction would read like ours.
 
 The fixture site is served by an in-process ThreadingHTTPServer on 127.0.0.1 (started in setUp,
 stopped in tearDown; no child process). verify-audit.py is pointed at tests/_out/verify/ through
@@ -84,7 +84,7 @@ class VerifyAudit(unittest.TestCase):
     def line(self, md, word):
         return next((l for l in md.splitlines() if word in l.lower()), '')
 
-    # (a) UA-06 (a client site): empty home body must read NOT MEASURED, never 0 / []
+    # (a) a client site: empty home body must read NOT MEASURED, never 0 / []
     def test_empty_home_is_not_measured(self):
         origin = self.serve({'/': (200, {}, ''), '/about/': (200, {}, '')})
         self.crawl('emptyhome', origin)
@@ -99,7 +99,7 @@ class VerifyAudit(unittest.TestCase):
         self.assertEqual(ev['home']['status'], 'not_measured')
         self.assertEqual(ev['sample']['status'], 'not_measured')
 
-    # UA-06 / D4: a Cloudflare challenge is not a measurement of the site
+    # a Cloudflare challenge is not a measurement of the site
     def test_challenge_page_is_not_measured(self):
         chal = '<html><head><title>Just a moment...</title></head><body>Checking your browser</body></html>'
         origin = self.serve({'/': (403, {'cf-mitigated': 'challenge'}, chal), '/about/': (403, {'cf-mitigated': 'challenge'}, chal)})
@@ -119,7 +119,7 @@ class VerifyAudit(unittest.TestCase):
         self.assertIn('(850) 555-0134', ln)
         self.assertEqual(r.returncode, 0, r.stderr[-1500:])
 
-    # (b) RU-03: site text is fenced as data; the planted instruction never appears outside a fence
+    # (b) site text is fenced as data; the planted instruction never appears outside a fence
     def test_site_text_is_fenced(self):
         home = ('<html><head><title>Home</title></head><body>'
                 f'<a href="#">{PLANT}</a>'

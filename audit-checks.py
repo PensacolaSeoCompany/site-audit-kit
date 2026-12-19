@@ -17,27 +17,30 @@ Checks:
   4. THIN SITE — unique canonical page count; a 1-2 page "site" is a headline finding, not a footnote.
   5. PLACEHOLDER / DEMO CONTENT — CMS empty-state text rendered to visitors. Shopify's featured-
      collection sections fall back to "Example product title" ($19.99) tiles when their assigned
-     collection was deleted; page builders leave "Lorem ipsum" / "Talk about your brand". Owner
-     spotted this on exeterpaintstores 2026-07-17 (12 fake tiles under "Top-Selling Products" on
-     the homepage) — the crawler stores card titles in headings, so it is machine-checkable.
+     collection was deleted; page builders leave "Lorem ipsum" / "Talk about your brand". Seen
+     on a client's store (2026-07: 12 fake tiles under "Top-Selling Products" on the homepage) — the crawler stores card titles in headings, so it is machine-checkable.
 
 Usage: python3 audit-checks.py $KIT_WORK/crawl/<slug>-full.json
 Exit 2 if any CRITICAL flag fires.
 """
 import json, sys, urllib.parse, re
+import os as _os_io
+sys.path.insert(0, _os_io.path.dirname(_os_io.path.abspath(__file__)))
+from crawl_io import load_crawl   # plain or .gz crawl (2026-10-15)
 
 # Module-level aliases: several checks fetch live URLs and are ordered independently. Importing
 # these inside one check made EARLIER checks fail with UnboundLocalError once they started using
 # them (check 7 broke this way 2026-07-31). Bind once, at module scope.
 import urllib.request as _ur2   # `import urllib` alone does NOT bind .request
 import os as _os3
-# POLITE LAYER (owner safety rule 2026-10-14): importing crawl_transport wraps urllib's
+# POLITE LAYER (2026-10-14): importing crawl_transport wraps urllib's
 # build_opener, so every opener in this file (the gzip opener below and every private HEAD /
 # no-redirect opener) sends the GrokBot-SiteAudit user agent, is paced per host and skips
 # robots.txt-disallowed URLs. It must be imported BEFORE the openers below are built.
 _sys_path_kit = __import__('os').path.dirname(__import__('os').path.abspath(__file__))
 sys.path.insert(0, _sys_path_kit)
 import crawl_transport as _tx
+import http.client as _http_client, ssl as _ssl_mod
 import time as _time13          # module-scope (§14): a LOCAL `import time as X` inside any function
                                 # makes that name function-local EVERYWHERE, so bind retry helpers here
 
@@ -52,30 +55,10 @@ import time as _time13          # module-scope (§14): a LOCAL `import time as X
 # the §66 inverted-denylist trap: an allowlist that forgets a member invents a defect.
 # RULE (§13): this set is defined ONCE. Never re-inline a copy — add the subtype here.
 # Source: schema.org LocalBusiness subtype tree (all descendants are LocalBusiness).
-_LOCAL_SUBTYPES = {
-    'localbusiness',
-    # professional / trades
-    'professionalservice','homeandconstructionbusiness','generalcontractor','plumber','electrician',
-    'roofingcontractor','hvacbusiness','locksmith','movingcompany','housepainter','cleaningservice',
-    'pestcontrolservice','landscapingbusiness','securityservice','selfstorage','employmentagency',
-    # legal / financial / medical
-    'attorney','legalservice','notary','accountingservice','financialservice','insuranceagency',
-    'realestateagent','travelagency','medicalorganization','medicalclinic','medicalbusiness',
-    'dentist','physician','hospital','pharmacy','optician','veterinarycare','healthandbeautybusiness',
-    # automotive
-    'automotivebusiness','autorepair','autobodyshop','autodealer','autowash','autopartsstore',
-    'autorental','gasstation','motorcyclerepair','motorcycledealer','towingservice','taxiservice',
-    # food / hospitality / retail
-    'foodestablishment','restaurant','cafeorcoffeeshop','bakery','barorpub','brewery','winery',
-    'icecreamshop','fastfoodrestaurant','distillery','store','shoppingcenter','departmentstore',
-    'grocerystore','hardwarestore','furniturestore','clothingstore','florist','petstore',
-    'lodgingbusiness','hotel','motel','bedandbreakfast','resort','campground',
-    # personal care / fitness / leisure
-    'dayspa','beautysalon','hairsalon','nailsalon','tattooparlor','healthclub','sportsactivitylocation',
-    'golfcourse','gym','entertainmentbusiness','childcare','daycare','drycleaningorlaundry',
-    'emergencyservice','governmentoffice','library','recyclingcenter','internetcafe',
-    'radiostation','televisionstation','touristinformationcenter',
-}
+# The set itself lives in site_identity.py (2026-10-15): checks-to-findings and the
+# site-type decision read the same list. Never re-inline a copy here.
+import site_identity as _si
+_LOCAL_SUBTYPES = _si.LOCAL_SUBTYPES
 # honor CRAWL_UA (a SiteGround-hosted client site, 2026-08-04): SiteGround's sgcaptcha is UA-SENSITIVE even through a residential
 # proxy — a Chrome UA gets 403'd while the Safari UA the crawler used passes. The checks' live fetches
 # must use the SAME UA the crawl used, or check 13 (sitemap/robots) sees a 403 and falsely reports
@@ -151,16 +134,21 @@ def _rewrap(resp, body):
 
 _CRAWL_PROXY = _os3.environ.get("CRAWL_PROXY")
 
-# SITEMAP CHILD URLS WITH ESCAPED QUERY STRINGS (a Shopify store, 2026-09-22): Shopify's index
-# lists children as sitemap_products_1.xml?from=…&amp;to=… — XML-escaped, and with a query after
-# .xml. `loc.endswith('.xml')` was False so the children were treated as PAGES (5 "orphans"), and the
-# un-unescaped URL fetched with a literal &amp; returned 0 <loc>s (sitemap count 26 instead of 2,285).
-import html as _html_sm
-from urllib.parse import urlparse as _up_sm
-def _sm_unescape(u): return _html_sm.unescape((u or "").strip())
-def _sm_is_index(u): return _up_sm(_sm_unescape(u)).path.lower().endswith(".xml")
+# Sitemap reading lives in sitemap_reader.py (one parser for every stage, 2026-10-15); it keeps the
+# 2026-09-22 rule (a Shopify store): child URLs like sitemap_products_1.xml?from=…&amp;to=… are unescaped.
+class _SiteHTTPS(_ur2.HTTPSHandler):
+    """Certificates: verified for every host except the audited site and its subdomains
+    (crawl_transport.is_audited), so a site with a broken certificate can still be read. Decided per request:
+    a redirect to another host is verified again. Every opener in this file uses it."""
+    def https_open(self, req):
+        ctx = _ssl_mod.create_default_context()
+        if _tx.is_audited(req.full_url):
+            ctx.check_hostname, ctx.verify_mode = False, _ssl_mod.CERT_NONE
+        return self.do_open(_http_client.HTTPSConnection, req, context=ctx)
+
+
 try:
-    _handlers = [_GzipDecode()]
+    _handlers = [_GzipDecode(), _SiteHTTPS()]
     if _CRAWL_PROXY:
         _handlers.append(_ur2.ProxyHandler({'http': _CRAWL_PROXY, 'https': _CRAWL_PROXY}))
     _ur2.install_opener(_ur2.build_opener(*_handlers))
@@ -180,14 +168,16 @@ def _strip_www(h):
 def host(u):
     if not u: return ''
     if '://' not in u: u = 'http://' + u   # urlparse needs a scheme to fill netloc for bare domains
-    try: return _strip_www(urllib.parse.urlparse(u).netloc)
-    except: return ''
+    try:
+        _p = urllib.parse.urlparse(u); _d = {'http': ':80', 'https': ':443'}.get(_p.scheme)
+        return _strip_www(_p.netloc[:-len(_d)] if _d and _p.netloc.endswith(_d) else _p.netloc)
+    except Exception: return ''
 
 def norm(u):
     p = urllib.parse.urlparse(u); return p._replace(query='', fragment='').geturl().rstrip('/')
 
 
-# ONE noindex definition (DE-04, 2026-10-14). BYTE-IDENTICAL copy of crawl_transport.NOINDEX_RE
+# ONE noindex definition (2026-10-14). BYTE-IDENTICAL copy of crawl_transport.NOINDEX_RE
 # (kept as a copy from when this file could not import crawl_transport over its gzip
 # opener). tests/test_extract_and_findings.py fails if the two patterns drift. `none` = noindex,
 # case-insensitive, user-agent prefixes allowed; `max-image-preview: none` is not noindex.
@@ -212,7 +202,7 @@ def _is_noindex_tag(p):
     return _robots_says_noindex(p.get('meta_robots'))
 
 
-# LOCAL_LEAK host test (JP-05, two client sites 2026-10-14 + 2026-10-10). The old pattern
+# LOCAL_LEAK host test (two client sites 2026-10-14 + 2026-10-10). The old pattern
 # `[^/]*(staging|\.local|\.test)` matched INSIDE real hosts: www.tests.example.com, www.localprofile.example.com.
 # Parse the host and flag only loopback/unspecified addresses, the reserved test TLDs (RFC 2606/6761:
 # .test .localhost .invalid, plus mDNS .local), and staging/dev subdomains of the AUDITED domain.
@@ -242,9 +232,10 @@ def _local_leak(href, site_host):
 def main():
     if len(sys.argv) < 2:
         sys.exit("usage: audit-checks.py <crawl-dir>/<slug>-full.json")
-    D = json.load(open(sys.argv[1]))
+    D = load_crawl(sys.argv[1])
+    _tx.set_audited(D.get('seed') or D.get('site'))   # the one site read even with a broken certificate
     P = D.get('pages', [])
-    # ENCODING-ONLY "REDIRECTS" IN OLDER CRAWLS (DE-03, 2026-10-14). Before the fix full-extract set
+    # ENCODING-ONLY "REDIRECTS" IN OLDER CRAWLS (2026-10-14). Before the fix full-extract set
     # redirected = str(r.url) != url, and yarl had re-quoted r.url, so 74 of 451 redirected rows in
     # the 30 newest crawls (73 of them 200s) differed only in percent-encoding and fell out of every
     # content check. A row with no `redirect_hops` key comes from such a crawl: when its URL and
@@ -289,16 +280,28 @@ def main():
         print(f"(note: {len(_ASSETS)} crawled row(s) are FILES, not pages (images/PDF/CSS/JS) — "
               f"excluded from page counts and content checks; {len(P_content)} real page(s) judged)")
     site_host = host(D.get('site') or (P[0]['url'] if P else ''))
+    # A site on a non-standard port: the crawl's "site" has no port, its addresses do. Take the port from the address
+    # crawled, or every correct canonical reads as "another website" (a false CRITICAL).
+    _seed_host = host(D.get('seed') or (P[0].get('url') if P else ''))
+    if ':' in _seed_host and _seed_host.split(':')[0] == site_host:
+        site_host = _seed_host
     # REGISTRABLE-DOMAIN scope (2026-08-04): the crawler now crawls SUBDOMAINS of the audited site
     # (studio./uat./blog. …), so page URLs span multiple hosts. A check that compares host(url) to the
     # single seed host would flag every subdomain page's own canonical as "off-domain". `same_reg(h)`
     # treats the audited host AND any subdomain of it as in-scope, so subdomain pages are judged against
     # their own host, not falsely reported as off-site. site_host has www. stripped by host().
     def same_reg(h):
-        h = (h or '').lower()
-        return h == site_host or h.endswith('.' + site_host)
+        h, s = (h or '').lower().split(':')[0], site_host.split(':')[0]      # another port is not another website
+        return h == s or h.endswith('.' + s)
     critical = 0
     print(f"=== standing audit checks — site host: {site_host} ===\n")
+    # SITE IDENTITY, decided ONCE per run from the crawl (2026-10-15, site_identity.py):
+    # rule 1 site type gates every local-only check (3, 9 no-phone, 16 NAP, 23 forms, 25 images);
+    SITE_TYPE, SITE_TYPE_BASIS = _si.site_type(D)
+    # rule 2: the MAIN ADDRESS is the host the home page redirects to (final URL of the seed fetch),
+    # confirmed by the home canonical tag; never simply the host we were given.
+    CANON_HOST, CANON_BASIS = _si.canonical_host(D)
+    print(f"(site identity: type {SITE_TYPE} — {SITE_TYPE_BASIS}; main address {CANON_HOST} — {CANON_BASIS})\n")
 
     # LIVE-REACHABILITY GATE (2026-08-04) -----------------------------------------------------------
     # Several checks (2b canonical-status, 12 host-dup, and the schema-locality proxy) do LIVE probes.
@@ -365,15 +368,14 @@ def main():
     #     URL (/pressure-washing/), so the canonical 301s away. Google files these under
     #     "Page with redirect" and won't cleanly index the declared canonical.
     #     SLASH-SENSITIVE on purpose: the trailing slash IS the defect, so do NOT rstrip here.
-    #     (Confirmed 2026-07-24 on a client site — 15 silo pages; the crawler's own
-    #     redirect-follow + rstrip normalization HID this. See /gsc skill diagnostics PATTERN 1.)
-    import urllib.request as _ur, ssl as _ssl
-    _ctx = _ssl.create_default_context(); _ctx.check_hostname = False; _ctx.verify_mode = _ssl.CERT_NONE
+    #     (Confirmed on a client site in 2026-07; the crawler's own
+    #     redirect-follow + rstrip normalization HID this.)
+    import urllib.request as _ur
     class _NR(_ur.HTTPRedirectHandler):
         def redirect_request(self, *a, **k): return None
     def _canon_status(u):
         try:
-            o = _ur.build_opener(*_PXH, _NR, _ur.HTTPSHandler(context=_ctx))
+            o = _ur.build_opener(*_PXH, _NR, _SiteHTTPS)
             r = o.open(_ur.Request(u, method="HEAD", headers=_UA), timeout=12)
             return r.status, ""
         except _ur.HTTPError as e:
@@ -417,11 +419,42 @@ def main():
     # 3. schema
     with_schema = [p for p in P_content if p.get('jsonld_types')]
     print("\n3. STRUCTURED DATA")
-    if not with_schema:
+    # Extract schema 4: JSON-LD that does not parse is BROKEN, not missing (rule sd-jsonld-broken
+    # ships it), and microdata / RDFa naming a real ENTITY (a business, organization, person, product, article,
+    # event ...) is structured data too. Theme page furniture (WPHeader, WPFooter, WebPage, SiteNavigationElement,
+    # CreativeWork, BreadcrumbList) is not: it does not count, so those sites read exactly as before.
+    # Before schema 4 these fields do not exist and nothing changes here. The coverage test still runs.
+    _ENT3 = _LOCAL_SUBTYPES | {'organization', 'corporation', 'ngo', 'educationalorganization', 'person',
+                               'product', 'productgroup', 'article', 'newsarticle', 'blogposting', 'event',
+                               'recipe', 'jobposting', 'course', 'videoobject', 'faqpage', 'service',
+                               'softwareapplication', 'dataset', 'book', 'howto', 'qapage'}
+    def _broken3(p):
+        return any(not b.get('ok') and b.get('error') != 'empty' for b in (p.get('jsonld_blocks') or []))
+    def _ent3(p):
+        return bool({str(t).lower() for t in (p.get('microdata_types') or []) + (p.get('rdfa_types') or [])} & _ENT3)
+    _other3 = [p for p in P_content if not p.get('jsonld_types') and (_broken3(p) or _ent3(p))]
+    def _cov_flag3(n_with, cov):
+        print(f"   🚩 SCHEMA COVERAGE {cov}% — only {n_with} of {len(P_content)} real")
+        print("      page(s) carry any JSON-LD. Service and location pages are the ones that need")
+        print("      it most; without it Google has no structured signal about what each page")
+        print("      offers or where.")
+        print("      FIX at the TEMPLATE so every service/city page emits the right schema for")
+        print("      the business type (Service + a LocalBusiness subtype for local businesses;")
+        print("      Organization/Service for national ones).")
+    if not with_schema and _other3:
+        _brk3 = sum(1 for p in _other3 if _broken3(p))
+        print(f"   note: no readable JSON-LD, but {len(_other3)} page(s) carry structured data: "
+              f"{_brk3} with JSON-LD that does not parse (rule sd-jsonld-broken lists them), "
+              f"{len(_other3) - _brk3} with business/entity microdata or RDFa only. Not reported as missing.")
+        _cov = len(_other3) * 100 // max(1, len(P_content))
+        if len(P_content) >= 20 and _cov < 25:
+            critical = True
+            _cov_flag3(len(_other3), _cov)
+    elif not with_schema:
         print(f"   🚩 {len(P)} page(s) crawled, ZERO with JSON-LD. No LocalBusiness/Service schema anywhere.")
     else:
         types = set(t for p in with_schema for t in (p.get('jsonld_types') or []))
-        _cov = len(with_schema) * 100 // max(1, len(P_content))
+        _cov = (len(with_schema) + len(_other3)) * 100 // max(1, len(P_content))   # broken / microdata pages count
         print(f"   {len(with_schema)}/{len(P_content)} pages have schema ({_cov}%). Types: {sorted(types)}")
         # COVERAGE THRESHOLD (added 2026-07-31): this only ever flagged ZERO schema, so a site with
         # 6 of 453 pages (1%) printed an informational line, raised no flag, and therefore never
@@ -432,13 +465,7 @@ def main():
         # denominators in one sentence, the larger one exaggerating the problem.
         if len(P_content) >= 20 and _cov < 25:
             critical = True
-            print(f"   🚩 SCHEMA COVERAGE {_cov}% — only {len(with_schema)} of {len(P_content)} real")
-            print("      page(s) carry any JSON-LD. Service and location pages are the ones that need")
-            print("      it most; without it Google has no structured signal about what each page")
-            print("      offers or where.")
-            print("      FIX at the TEMPLATE so every service/city page emits the right schema for")
-            print("      the business type (Service + a LocalBusiness subtype for local businesses;")
-            print("      Organization/Service for national ones).")
+            _cov_flag3(len(with_schema) + len(_other3), _cov)
         # schema.org LocalBusiness SUBTYPES are valid local-entity markup — InsuranceAgency,
         # Dentist, Attorney etc. ARE LocalBusiness. Reporting "no LocalBusiness node" on a site with
         # a full InsuranceAgency node + NAP was a false negative (an insurance-agency site, 2026-07-31).
@@ -471,25 +498,11 @@ def main():
         # silently degrading this check where it matters most (a pest-control site, 2026-08-04: homepage 0-bytes
         # from both crawl hosts, yet title = "...Pest Control in <City> & <City>, TX..."). Signal:
         # a "City, ST" string in the homepage title or meta description = local business.
-        _CITY_ST = re.compile(r'\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?,\s*[A-Z]{2}\b')
-        _home3 = next((p for p in P_content
-                       if host(p.get('final_url') or p.get('url') or '') == _strip_www(site_host)
-                       and (p.get('url','').rstrip('/').count('/') <= 2)), None) or (P_content[0] if P_content else None)
-        _looks_local3 = False
-        if _home3:
-            _blob3 = f"{_home3.get('title','')} {_home3.get('meta_description','')}"
-            if _CITY_ST.search(_blob3):
-                _looks_local3 = True
-        if not _looks_local3 and LIVE_OK:
-            # crawl fields inconclusive — try the live homepage (works on non-walled sites; the
-            # tel:+City,ST pair is a stronger signal when the page IS reachable)
-            try:
-                _hp3l = _ur2.urlopen(_ur2.Request(f'https://{site_host}/', headers=_UA), timeout=15
-                                     ).read().decode('utf-8', 'replace')
-                _looks_local3 = bool(re.search(r'tel:\+?[0-9]', _hp3l)
-                                     and _CITY_ST.search(_hp3l))
-            except Exception:
-                pass
+        # LOCALITY = the run's site type (2026-10-15). The live tel:+"City, ST" fetch made
+        # every SaaS with a phone number "local" (two software sites: false "doesn't say you're
+        # a local business"). site_identity.site_type reads the same crawl fields this check used
+        # (home title/meta "City, ST") plus the schema types; unknown is not local.
+        _looks_local3 = SITE_TYPE == 'local'
         if _have & _NAP_TYPES:
             _sub = sorted(_have & _NAP_TYPES)
             print(f"   ok — local entity present via LocalBusiness subtype: {', '.join(_sub)}")
@@ -498,14 +511,16 @@ def main():
                   "Organization alone carries no address, hours, geo or service area. Add a "
                   "LocalBusiness (or the right subtype) node with full NAP.")
         elif 'organization' in _have:
-            print("   ok — Organization present (non-local business); no LocalBusiness expected")
+            print(f"   ok — Organization present; site type {SITE_TYPE} ({SITE_TYPE_BASIS}): "
+                  "no LocalBusiness expected")
         elif _looks_local3:
             print("   🚩 NO LocalBusiness/Organization schema node anywhere — for a local business "
                   "this is a real local-SEO gap: search engines have no machine-readable statement "
                   "of your name, address, phone, hours or service area. Add a LocalBusiness (or the "
                   "right subtype) node with full NAP.")
         else:
-            print("   note: no LocalBusiness/Organization node (or subtype) found — local-entity gap")
+            print(f"   note: no LocalBusiness/Organization node (or subtype) found; site type "
+                  f"{SITE_TYPE} ({SITE_TYPE_BASIS}), so no local-business finding")
 
     # 4. thin site
     uniq = {norm(p['url']) for p in P if p.get('status') == 200}
@@ -540,7 +555,7 @@ def main():
 
     # 6. RESOURCE HOST MISMATCH — asset/link refs on the wrong host variant (www vs non-www,
     # http vs https). Each one 301s; Googlebot's renderer often DROPS redirecting resources
-    # (GSC "redirection error"). Found live: a chiropractor's site — review icons (Star.png,
+    # (GSC "redirection error"). Found live: a client's site — review icons (Star.png,
     # google.png) referenced non-www on a www-canonical site — the review section's own assets
     # failed in Google's render. Scan every page's internal_links + raw image/asset hosts.
     PGS = D.get('pages') or []
@@ -548,7 +563,10 @@ def main():
     def _rawhost(u):
         try: return _up.urlparse(u if '://' in (u or '') else 'http://'+(u or '')).netloc.lower()
         except Exception: return ''
-    site_host = _rawhost(PGS[0]['url']) if PGS else ''
+    # MAIN ADDRESS, not the input host (2026-10-15): six client sites
+    # redirect bare -> www, and this read the bare SEED
+    # host as "canonical": every correct www link became "the WRONG host variant" (backwards).
+    site_host = CANON_HOST if PGS else ''
     mism = {}
     for p in PGS:
         for l in (p.get('internal_links') or []):
@@ -594,11 +612,16 @@ def main():
     # LIVE NO-FOLLOW RE-VERIFY (2026-07-31): the crawl FOLLOWS redirects, so a route that really 302s
     # (e.g. Shopify /checkout -> shop.app) is recorded as 200 and shipped as a false CRITICAL. Re-fetch
     # each candidate WITHOUT following redirects; only a true 200 is indexable.
+    # HIDDEN ON PURPOSE (2026-10-15): a public sign-up / register / cart / checkout page
+    # being indexable is the site's choice, not "login pages can be indexed" (three sites'
+    # /register and /auth/sign-up pages were flagged falsely). Only LOGIN / account /
+    # password routes are candidates (/auth/signin and /d/signin stay).
+    AUTH = _si.LOGIN_ROUTE_RE
     _cand = [p for p in PGS if p.get('status') == 200 and AUTH.search(p.get('url') or '')]
     authpages, _redirected = [], []
     for _p in _cand:
         try:
-            _o2 = _ur2.build_opener(*_PXH, _NR, _ur2.HTTPSHandler(context=_ctx))
+            _o2 = _ur2.build_opener(*_PXH, _NR, _SiteHTTPS)
             _rr = _o2.open(_ur2.Request(_p['url'], method='HEAD', headers=_UA), timeout=12)
             _st = _rr.status
         except _ur2.HTTPError as e:
@@ -630,8 +653,8 @@ def main():
         else:
             print("   ok — no auth/account routes crawlable")
 
-    # 8. PLACEHOLDER / TEMPLATE TITLES (added 2026-07-30 — 58 pages on a cleaning-company site shared the title
-    # "<Brand> V2 Website", incl. all 52 /service-locations/ pages). A build-time placeholder
+    # 8. PLACEHOLDER / TEMPLATE TITLES (added 2026-07-30 — dozens of pages on a client site shared the title
+    # "<Brand> V2 Website", every location page included). A build-time placeholder
     # title means Google sees a generic label on otherwise substantial pages.
     from collections import Counter as _C
     # SOURCE FIX (2026-07-31): this counted PGS (all crawl rows). On a law-firm site the "8 pages
@@ -702,8 +725,8 @@ def main():
         print(f"   (excluded {_dropped8} redirect/canonicalised row(s) — their titles belong to the "
               f"destination, not to a distinct page)")
     # 2-4 pages sharing a title that clearly BELONGS to another page (its slug matches the title
-    # tokens) = copy-pasted template titles (a cleaning-company site, 2026-08-02: /terms-of-service and
-    # /privacy-policy both titled "Standard House Cleaning | ..." — invisible below the >=5 bar)
+    # tokens) = copy-pasted template titles (a client site, 2026-08: the terms page and
+    # the privacy page both carried a service page's title, invisible below the >=5 bar)
     _LANGPREF8 = ('/de/', '/es/', '/fr/', '/nl/', '/hi/', '/pt-br/', '/af/', '/it/', '/ja/',
                   '/zh/', '/pl/', '/ru/', '/pt/', '/ko/')
     def _langroot8(u):
@@ -794,8 +817,8 @@ def main():
     # ===== BUSINESS-INTEGRITY CHECKS (added 2026-07-30) ==========================================
     # WHY THIS BLOCK EXISTS: every check above asks "did the server respond correctly?". None asked
     # "does the page do what it claims for the business?". An independent no-context audit of
-    # a cleaning-company site found the single worst defect on the site that way — a click-to-call
-    # CTA wired to an ARIZONA number on a Tampa company's 12 money pages — which returns a perfectly
+    # a client site found the single worst defect on the site that way — a click-to-call
+    # CTA wired to an out-of-state number on a local company's money pages — which returns a perfectly
     # valid HTTP 200 and passes every status/HTML check ever written. These three checks encode that
     # class: contact integrity, malformed hrefs, placeholder content in body/slug.
     import re as _r2
@@ -803,7 +826,7 @@ def main():
 
     # 9 + 10 MUST read LIVE HTML: the crawl JSON stores neither raw_html (no tel: to extract) nor
     # #-prefixed hrefs (the crawler resolves them as same-page fragments and DISCARDS them). That
-    # discard is exactly why 39 dead nav links went unnoticed until the owner clicked them. So both
+    # discard is exactly why 39 dead nav links went unnoticed until someone clicked them. So both
     # checks fetch a representative SAMPLE of live pages instead of trusting the crawl.
     # (_ur2/_UA are module-level — see top of file)
     def _live(u):
@@ -828,25 +851,13 @@ def main():
     # node anywhere in the crawl = local; store platform markers = commerce; else = organization.
     # §13: single source of truth — see _LOCAL_SUBTYPES at module scope. The gate deliberately
     # EXCLUDES bare 'organization' (an Organization node alone does not make a business local).
-    _LB_GATE = _LOCAL_SUBTYPES
-    _all_types_gate = set()
-    for p in PGS:
-        for t in (p.get('jsonld_types') or []):
-            for x in str(t).split(','):
-                _all_types_gate.add(x.strip().lower())
-    IS_LOCAL_BIZ = bool(_all_types_gate & _LB_GATE)
-    # SCHEMA is not the only local signal (two client sites, 2026-08-04: local painters with NO
-    # LocalBusiness schema were classed as "app publisher" and had the phone check SUPPRESSED — the
-    # missing schema is itself a finding, not grounds to skip local checks). If the homepage shows
-    # a tel: link OR a "City, ST" address string, treat as local regardless of schema.
-    if not IS_LOCAL_BIZ:
-        try:
-            _hpg = _ur2.urlopen(_ur2.Request(f'https://{site_host}/', headers=_UA), timeout=15
-                                ).read().decode('utf-8', 'replace')
-            if re.search(r'tel:\+?[0-9]', _hpg) or re.search(r'\b[A-Z][a-z]+,\s*[A-Z]{2}\b', _hpg):
-                IS_LOCAL_BIZ = True
-        except Exception:
-            pass
+    # ONE decision, made once from the crawl (2026-10-15): IS_LOCAL_BIZ is the run's site
+    # type. The old live fallback (any tel: link or "City, ST" on the live homepage = local) made
+    # software companies "local" (three of them: "no phone", "schema has no
+    # phone/address", "contact only by calling", all dropped as false). The older case
+    # (local painters with no LocalBusiness schema) stays covered: a "City, ST" in the crawled home
+    # title/description makes the site local in site_identity.site_type. Unknown is not local.
+    IS_LOCAL_BIZ = SITE_TYPE == 'local'
 
     # 9. CONTACT INTEGRITY — phone/email consistency (NAP is a local ranking signal)
     TEL = _r2.compile(r'href=["\']tel:([+0-9().\-\s]{7,})["\']', _r2.I)
@@ -854,12 +865,16 @@ def main():
     all_tels, all_mails, multi = _C2(), _C2(), {}
     shown_by_page, all_shown = {}, _C2()
     # DISPLAYED numbers matter as much as tel: hrefs — a wrong number printed in an H2 with no link
-    # is still the number a customer dials. LIVE CATCH: /florida/st-petersburg showed THREE different
-    # numbers, one of them a 727 with no tel: link, which a tel:-only check cannot see.
+    # is still the number a customer dials. LIVE CATCH: a city page showed THREE different
+    # numbers, one of them with no tel: link, which a tel:-only check cannot see.
     # EXCLUSIONS (critique 2026-07-30): form placeholder="(111) 111-1111" and repeated-digit dummies
     # would false-positive a naive version. Strip form attrs and obvious dummies before matching.
     SHOWN = _r2.compile(r'\(?\b([2-9]\d{2})\)?[-.\s]?(\d{3})[-.\s]?(\d{4})\b')
     DUMMY = _r2.compile(r'^(\d)\1{6,}$|^1234567|^5551\d{3}$')
+    # FICTION NUMBERS (2026-10-15): DUMMY matched only a 7-digit 5551xxx, never the
+    # 10-digit (208) 555-0147 that two software sites show inside product demos ("phone numbers
+    # inconsistent", CRITICAL, false). 555-0100..0199 is reserved for fiction: never a real line.
+    _fiction = _si.is_fiction_phone
 
     def _merge_trunk_forms(keys):
         """Collapse `0<national>` onto `+CC<national>` — the SAME subscriber written two ways.
@@ -914,7 +929,7 @@ def main():
             if _d.startswith('0') and len(_d) >= 10:
                 return '0' + _d.lstrip('0')
             return _d[-10:] if len(_d) >= 10 else _d
-        t = _merge_trunk_forms({_norm_tel(x) for x in TEL.findall(h)})
+        t = _merge_trunk_forms({_norm_tel(x) for x in TEL.findall(h) if not _fiction(x)})
         if len(t) > 1: multi[u] = sorted(t)
         for x in t: all_tels[x] += 1
         for m in MAIL.findall(h): all_mails[m.strip().lower()] += 1
@@ -923,7 +938,7 @@ def main():
         _vis = _r2.sub(r'(?i)\s(placeholder|value|aria-label|title|alt)=["\'][^"\']*["\']', ' ', _vis)
         _vis = _r2.sub(r'(?is)<[^>]+>', ' ', _vis)
         _s = {''.join(g) for g in SHOWN.findall(_vis)}
-        _s = {x for x in _s if not DUMMY.search(x)}
+        _s = {x for x in _s if not DUMMY.search(x) and not _fiction(x)}
         if _s:
             shown_by_page[u] = sorted(_s)
             for x in _s: all_shown[x] += 1
@@ -1012,8 +1027,8 @@ def main():
             print("        identically sitewide (main + alternate line). Not flagged.")
         elif len(all_tels) > 1:
             # multi-LOCATION architecture: a shared toll-free on every page + local numbers that
-            # are consistent WITHIN each location subtree = deliberate, not inconsistent (a multi-location garage-door site,
-            # 2026-08-01: 503-Portland / 503-Salem / 208-Boise + one 888, uniform per metro,
+            # are consistent WITHIN each location subtree = deliberate, not inconsistent (a multi-location site,
+            # 2026-08-01: one local number per metro + one toll-free, uniform per metro,
             # shipped as a cover-page CRITICAL). Test: for pages under /locations/-style subtrees,
             # numbers must be uniform per subtree; directory pages listing every branch are exempt.
             # shared line = on a MAJORITY of sampled pages (strict intersection failed on that site:
@@ -1039,7 +1054,7 @@ def main():
                     _prev9 = _sub_local.setdefault(_seg9, _loc9)
                     if _prev9 != _loc9:
                         _viol9.append((_u9, _loc9))
-            # GUARD for the founding catch (a cleaning-company site, 480-ARIZONA): a widely-shared number is
+            # GUARD for the founding catch (an out-of-state number): a widely-shared number is
             # only benign if it is TOLL-FREE or matches the area code of the local numbers. A
             # shared GEOGRAPHIC number foreign to every local area code IS the wrong-state bug —
             # it must never ride the multi-location whitelist.
@@ -1126,7 +1141,7 @@ def main():
       # #/signup (Ghost portal / hash routers). A real path fragment has a dot or 2+ segments.
       'HASH_URL':   _r2.compile(r'^#(?:https?:|[a-z0-9-]+\.[a-z]{2,})', _r2.I),
       'NO_SCHEME':  _r2.compile(r'^www\.', _r2.I),
-      # LOCAL_LEAK is a parsed-host test now (_local_leak, JP-05), not a pattern; see the loop below
+      # LOCAL_LEAK is a parsed-host test now (_local_leak), not a pattern; see the loop below
     }
     hits, examples, per_page = _C2(), {}, _C2()
     # PLACEHOLDER "#" LINKS (a bathroom-remodel site, 2026-08-02): the bare-# exemption is for INTERACTION
@@ -1216,8 +1231,7 @@ def main():
         print("      live site. Legal exposure (FTC fake-testimonial rule) AND trivially")
         print("      detectable by anyone who inspects the page. Remove, or replace with real,")
         print("      permissioned customer content.")
-    # BROKEN LOCALIZATION WIDGET (a Shopify store, 2026-08-02, owner: "why is a majority of the content
-    # currencies?"): Shopify's country/currency form should collapse to a dropdown; with broken
+    # BROKEN LOCALIZATION WIDGET (a Shopify store, 2026-08-02): Shopify's country/currency form should collapse to a dropdown; with broken
     # theme JS/CSS it renders ~240 countries as VISIBLE page text — 952 "(USD $)" strings, half
     # the homepage's words. Count currency tokens OUTSIDE noscript in the visible layer.
     _CURR = _r2.compile(r'\((?:USD|EUR|GBP|CAD|AUD|JPY)\s*[$€£¥]\)')
@@ -1259,7 +1273,7 @@ def main():
                 # walled host it egressed from the crawl host and read 202 for BOTH variants while the proxied
                 # crawl read 200 (a garage-door site, 2026-09-22, run 1 AND run 2). Route it too.
                 _ph = [_ur2.ProxyHandler({'http': _CRAWL_PROXY, 'https': _CRAWL_PROXY})] if _CRAWL_PROXY else []
-                _o = _ur2.build_opener(*_ph, _NR, _ur2.HTTPSHandler(context=_ctx))
+                _o = _ur2.build_opener(*_ph, _NR, _SiteHTTPS)
                 _r3 = _o.open(_ur2.Request(f'https://{_v}/', method='HEAD', headers=_UA), timeout=15)
                 _res[_v] = (_r3.status, '')
             except _ur2.HTTPError as e:
@@ -1297,13 +1311,13 @@ def main():
             _sts12 = "; ".join(f"{k} answered {v[0] if v[0] else 'nothing'}" for k, v in _res.items())
             # §67 a UK Shopify store, 2026-08-06: UNKNOWN used to be a TERMINAL state — everything
             # non-200 was called "a bot challenge or block" and the whole line was suppressed
-            # downstream. That buried a REAL, shippable client problem: www.<store>.co.uk was a
-            # dangling CNAME to shops.myshopify.com serving a CERT THAT EXPIRED 2025-11-15, so
+            # downstream. That buried a REAL, shippable client problem: a store's www. host was a
+            # dangling CNAME to its shop platform serving an EXPIRED certificate, so
             # every visitor who types "www." gets a browser security warning. Suppression must
             # discard the unproven CLAIM, not the INVESTIGATION. Classify the failure: a TLS
             # error or a dead host variant is its own finding, independent of duplication.
             # ACTIVELY RE-PROBE with browser-strict TLS verification. The crawl path uses an
-            # unverified SSL context (right for crawling — a bad cert must not abort an audit),
+            # unverified connection to the audited site (right for crawling — a bad cert must not abort an audit),
             # but that HIDES the exact failure a real visitor gets: that store's www variant
             # reported "403" here while a browser gets CERTIFICATE_VERIFY_FAILED on an expired
             # cert. Escalation means MEASURE the anomaly, not just advise someone to.
@@ -1350,23 +1364,23 @@ def main():
         # SUBDOMAIN-AWARE (2026-08-04): the crawler now crawls legit subdomains (studio./uat./blog.),
         # so restrict the apex-vs-www duplication signal to ONLY the apex and www variants of the seed —
         # a separate subdomain is NOT www/apex duplication and must not be framed as a "301 hop" defect.
-        # HTTP VARIANTS TOO (clean-agent catch 2026-08-05): this check only ever probed the two
+        # HTTP VARIANTS TOO (2026-08-05): this check only ever probed the two
         # HTTPS hosts, so a site reachable at http://apex, http://www, https://apex AND https://www
         # was reported as "two addresses" when it is actually FOUR. An http:// that serves 200
         # instead of redirecting to https is its own defect (insecure copy of every page).
         _http_live = []
         for _hv in (_apex, 'www.' + _apex):
             try:
-                _o4 = _ur2.build_opener(*_PXH, _NR, _ur2.HTTPSHandler(context=_ctx))
+                _o4 = _ur2.build_opener(*_PXH, _NR, _SiteHTTPS)
                 _r4 = _o4.open(_ur2.Request(f'http://{_hv}/', method='HEAD', headers=_UA), timeout=12)
                 if _r4.status == 200:
                     _http_live.append(f'http://{_hv}/')
             except Exception:
                 pass
-        # HSTS CHECK (owner catch 2026-08-05). A site can serve 200 on port 80 to a raw client while
+        # HSTS CHECK (2026-08-05). A site can serve 200 on port 80 to a raw client while
         # NO REAL BROWSER ever reaches it: Strict-Transport-Security tells browsers to rewrite
         # http:// to https:// THEMSELVES before the request leaves the machine. A moving-company site sends
-        # `max-age=31536000; includeSubDomains; preload` — the owner typed the http URL and watched
+        # `max-age=31536000; includeSubDomains; preload` — a person typed the http URL and watched
         # it go straight to https, while our curl (which ignores HSTS) saw a bare 200. Reporting
         # "type this and watch it fail" for something that demonstrably does NOT fail is the exact
         # failure mode §47 exists to prevent — the client disproves the finding in five seconds.
@@ -1390,13 +1404,17 @@ def main():
                   "are served without encryption.")
             print("      FIX: redirect ALL http:// traffic to the chosen https:// host server-side.")
         _apexset12 = {_apex, 'www.' + _apex}
+        # the SEED row is the address we typed, not a link of the site: one site's only bare row was the
+        # seed itself, which printed "links/sitemap reference the non-canonical host" (false)
+        _seed12 = (D.get('seed') or '').rstrip('/')
         _hosts = _C2(h for p in PGS if p.get('status') == 200
+                     and (p.get('url') or '').rstrip('/') != _seed12
                      for h in [_rawhost(p['url'])] if h in _apexset12)
         if _blocked12 or (_nx12 and not _blocked12):
             pass                          # verdict already printed above
         elif _both200:
             critical = True
-            # SCOPE PROOF (owner catch 2026-08-05): probing only the two HOMEPAGES and then
+            # SCOPE PROOF (2026-08-05): probing only the two HOMEPAGES and then
             # asserting "the whole site is served twice" is an unfounded generalisation — a site can
             # answer on both hosts at / while inner pages 404 or redirect on the www variant. SAMPLE
             # real inner pages before making a sitewide claim, and state the sample size in the
@@ -1468,74 +1486,37 @@ def main():
     # 6 auth routes AND the live lorem page, sat on the NON-canonical host, and omitted 35 live pages.
     print("\n13. SITEMAP INTEGRITY")
 
-    def _fetch13(_u13, _timeout=20):
-        """-> (status, body). Never raises; None status = transport failure (§65 degrade-to-UNKNOWN).
-        Follows redirects like a visitor's browser so a 301->200 page reads as reachable."""
-        try:
-            _r13 = _ur2.urlopen(_ur2.Request(_u13, headers=_UA), timeout=_timeout)
-            return getattr(_r13, 'status', _r13.getcode()), _r13.read(400_000).decode('utf-8', 'replace')
-        except Exception as _e13:
-            _b13 = ''
-            try:
-                _b13 = _e13.read(400_000).decode('utf-8', 'replace')
-            except Exception:
-                pass
-            return getattr(_e13, 'code', None), _b13
-
-    _sm_urls, _seen_sm, _q = set(), set(), []
-    _rb = ''
-    try:
-        _rb = _ur2.urlopen(_ur2.Request(f'https://{site_host}/robots.txt', headers=_UA), timeout=15
-                           ).read().decode('utf-8', 'replace')
-    except Exception:
-        pass
-    _q = _r2.findall(r'(?i)^\s*Sitemap:\s*(\S+)', _rb, _r2.M) or \
-         [f'https://{site_host}/sitemap.xml', f'https://{site_host}/sitemap_index.xml']
-    # TRANSPORT-AWARE sitemap walk (a cleaning-company site, 2026-08-07). The old loop did `except: continue`,
-    # so a sitemap that could not be FETCHED was indistinguishable from one that does not EXIST —
-    # and the check then printed the confident negative "no sitemap URLs found". On
-    # that site (shared hosting) our own crawl concurrency pushed the host into HTTP 508
-    # "Resource Limit Is Reached"; every sitemap fetch 508'd and the report shipped "Your site has
-    # no sitemap at all" while Yoast was publishing 4 sitemaps / 59 URLs the whole time. Verified
-    # by hand seconds later: sitemap_index.xml = 200, and /sitemap.xml 301s to it.
-    # §55/§65: a blocked or throttled fetch degrades to UNKNOWN, never to "absent".
-    _sm_transient = {}   # url -> last transient status (5xx/429/timeout) that blocked measurement
-    _sm_any_ok = False
-    while _q:
-        _u = _q.pop()
-        if _u in _seen_sm or len(_seen_sm) > 25: continue
-        _seen_sm.add(_u)
-        _x, _st13 = None, None
-        # transient statuses deserve a retry — 508/503/429 are load signals, not answers
-        for _try13 in range(3):
-            _st13, _body13 = _fetch13(_u, 20)
-            if _st13 == 200 and _body13:
-                _x = _body13
-                break
-            if _st13 in (408, 429, 500, 502, 503, 504, 508, None):
-                _time13.sleep(4 * (_try13 + 1))
-                continue
-            break   # a real answer (404/403/410): stop retrying
-        if _x is None:
-            if _st13 in (408, 429, 500, 502, 503, 504, 508, None):
-                _sm_transient[_u] = _st13
-            continue
-        _sm_any_ok = True
-        for _loc in _r2.findall(r'<loc>\s*([^<\s]+)\s*</loc>', _x):
-            _loc = _sm_unescape(_loc)
-            (_q if _sm_is_index(_loc) else _sm_urls).append(_loc) if _sm_is_index(_loc) \
-                else _sm_urls.add(_loc.split('#')[0].rstrip('/'))
+    # ONE shared parser (sitemap_reader, 2026-10-15). A client site shipped "Your site has no sitemap
+    # at all": robots.txt listed /sitemap.xml, an All in One SEO <sitemapindex> with 4 children,
+    # every <loc> wrapped in CDATA — the old `<loc>\s*([^<\s]+)` regex here read nothing. The
+    # reader handles robots Sitemap: lines, index children (bounded), CDATA/entities, XSL, gzip,
+    # RSS/Atom. It fetches on the crawl's transport with 2 retries on transient answers (a cleaning-company
+    # site, 2026-08-07: 508 "Resource Limit Is Reached" must degrade to UNKNOWN, never to "absent").
+    import sitemap_reader as _smr
+    _base13 = f"{_up.urlparse(PGS[0]['url']).scheme or 'https'}://{site_host}" if PGS else f"https://{site_host}"
+    _w13 = _smr.collect(_base13, retries=2, max_files=60)
+    _rb = _w13.robots_text
+    _sm_transient = dict(_w13.transient)   # url -> status that blocked measurement
+    _sm_any_ok = _w13.any_ok
+    _sm_urls = {u.split('#')[0].rstrip('/') for u in _w13.urls}
     # robots.txt EXISTENCE (a cleaning-company site, 2026-08-02): /robots.txt 404'd and nothing tested it — the
     # sitemap existed but was undeclared to crawlers
     if not _rb.strip():
-        try:
-            _rb_st = _ur2.urlopen(_ur2.Request(f'https://{site_host}/robots.txt',
-                                  headers=_UA), timeout=12).status
-        except Exception:
-            _rb_st = None
-        if _rb_st != 200:
+        _rb_st = _w13.robots_status
+        if _rb_st is None or _rb_st in _smr.TRANSIENT or _rb_st in (401, 403):
+            print(f"   ⚠️ UNKNOWN — robots.txt could not be fetched from here ({_rb_st or 'no answer'}); "
+                  "not judged")
+        elif _rb_st != 200:
             print("   ⚠️ NO robots.txt at all (returns an error) — crawlers get no sitemap")
             print("      declaration and no crawl rules. Publish one with a Sitemap: line.")
+    # A robots.txt 5xx or 429 stays UNKNOWN here (one refusal of this checker proves nothing), but it
+    # is not hidden: the crawl asks again up to 2 more times at least 30 s apart and records every answer
+    # (robots_attempts); the rule tc-robots-txt-error-answer (rules.json) judges them. No emoji: not this check's verdict.
+    _ra13 = [a for a in (D.get('robots_attempts') or []) if isinstance(a, dict)]
+    if any(a.get('status') is None or a.get('status') == 429 or 500 <= int(a.get('status') or 0) <= 599 for a in _ra13):
+        print(f"   operator note: during the crawl robots.txt answered "
+              f"{', '.join(str(a.get('status') or 'no answer') for a in _ra13)} ({len(_ra13)} request(s)); "
+              "judged by the rule tc-robots-txt-error-answer, not by this check")
     if not _sm_urls and _sm_transient:
         # measured NOTHING — say so, and never let the sidecar mint "no sitemap at all" from this
         _codes13 = sorted({str(v) for v in _sm_transient.values()})
@@ -1581,11 +1562,12 @@ def main():
             critical = True
             print(f"   🚩 {len(_bad_ph)} PLACEHOLDER/lorem URL(s) submitted:")
             for u in _bad_ph[:4]: print(f"     {u}")
-        if site_host not in _sm_hosts and _sm_hosts:
+        # compared with the MAIN ADDRESS (seed redirect + home canonical), not the input host
+        if CANON_HOST not in _sm_hosts and _sm_hosts:
             print(f"   🚩 sitemap lists host {list(_sm_hosts)} but the site/canonical host is "
-                  f"{site_host} — the sitemap contradicts your canonical choice.")
+                  f"{CANON_HOST} ({CANON_BASIS}) — the sitemap contradicts your canonical choice.")
             critical = True
-        # TEMPLATE PLACEHOLDERS submitted (a CRM-vendor site, 2026-08-02): /crm-case-studies/[company]/
+        # TEMPLATE PLACEHOLDERS submitted (a client site, 2026-08): /case-studies/[company]/
         # (bracket or %5B forms) return 200 while rendering "page doesn't exist" — soft-404s IN
         # the sitemap
         _placeholders13 = sorted(u for u in _sm_urls if '%5b' in u.lower() or '[' in u)
@@ -1609,7 +1591,7 @@ def main():
         if _missing:
             # §62 — DETECTING ≠ EVALUATING. "Not reached by the crawl" is a fact about OUR crawl,
             # not about the page. A URL can be absent because the crawl hit a transient 403/timeout
-            # (a restoration-company site: /insurance/supplements/ was a live 200 page the crawl 403'd),
+            # (a client site: a live 200 page the crawl got a 403 for once),
             # or because it is genuinely orphaned/stale. Those need OPPOSITE advice, so GO LOOK
             # before saying which. Only URLs that actually fail for a visitor are a client finding;
             # a live page merely missed by the crawl is OUR measurement gap and must not ship.
@@ -1625,18 +1607,23 @@ def main():
             if _sampled13:
                 _rnd13.seed(13); _probe13 = _rnd13.sample(_probe13, 40)
                 print(f"   (live-verifying a random sample of 40 of the {len(_missing)} sitemap URLs the crawl did not reach)")
+            # STATUS ON THE CRAWL'S TRANSPORT, FIRST ANSWER ONLY (2026-10-15, a Shopify store):
+            # a redirect-following re-check read Shopify's "missing product -> 302 /" as a live 200.
+            import crawl_transport as _tx13
             for u in _probe13:
-                _pu = u if u.startswith("http") else "https://" + u
-                try:
-                    _st, _bd = _fetch13(_pu)
-                except Exception:
-                    _st, _bd = None, ""
+                _pu = u if u.startswith("http") else _base13.split("://")[0] + "://" + u
+                _rc = _tx13.status_check(_pu)
+                _st = _rc["status"]
                 _t13.sleep(0.5)
-                if _st is None:
+                if _rc.get("robots_disallowed"):
+                    _orphan_unk.append((u, "robots.txt asks crawlers to stay out, so it was not requested"))
+                elif _st is None:
                     _orphan_unk.append((u, "could not be fetched"))
-                elif 200 <= _st < 300:
+                elif _rc["verdict"] == "ok":
                     _orphan_live.append((u, _st))
-                elif _st in (403, 405, 406, 408, 429, 500, 502, 503, 504, 508):
+                elif _rc["verdict"] == "redirect":
+                    _orphan_unk.append((u, f"HTTP {_st} -> {_rc['location'] or '?'} — redirects; not judged here"))
+                elif _rc["verdict"] == "unknown" or _st in (405, 500, 502, 503, 504, 508):
                     _orphan_unk.append((u, f"HTTP {_st} — a block/throttle or server hiccup, not verified"))
                 else:
                     _orphan_dead.append((u, _st))
@@ -1661,42 +1648,20 @@ def main():
                     print(f"     {u}  -> {_r}")
 
     # 14. THIN CUSTOM-POST-TYPE / INDEX BLOAT — mass near-identical URLs under one path prefix.
-    # LIVE CATCH (a fire-safety training site, 2026-07-31, found by an independent operator, NOT by this tool):
-    # 8,340 indexable /<cpt>_student/<person-name>/ pages — each a past student's full name, HTTP 200,
-    # robots index,follow, listed across 9 sitemaps, ~630-char bodies that are pure navigation. The
+    # LIVE CATCH (a client site, 2026-07, found by a person, NOT by this tool):
+    # thousands of indexable /<type>/<person-name>/ pages — each a person's full name, HTTP 200,
+    # robots index,follow, listed in the sitemaps, with bodies that are pure navigation. The
     # skill surfaced this only as raw log text, never as a titled finding a client would ever read.
     # Mass thin pages dilute crawl budget and site quality; person-name URLs also expose identities.
     print("\n14. THIN / MASS-DUPLICATE URL PREFIXES (index bloat)")
     # DATA SOURCE MATTERS: mass-thin pages are usually ORPHANED (nothing links to them), so a BFS
-    # crawl never reaches them and counting crawl rows finds NOTHING. That site: crawl saw 370 pages
-    # and zero /<cpt>_student/, while the SITEMAP declared 8,340 of them. Count the SITEMAP (the set
+    # crawl never reaches them and counting crawl rows finds NOTHING. That site: the crawl saw a few hundred pages
+    # and none of these, while the SITEMAP declared thousands of them. Count the SITEMAP (the set
     # the owner submits to Google) and fall back to the crawl only if no sitemap is reachable.
     _pref = _C2()
     _words = {}
-    _sm_all = set()
-    try:
-        _rb2 = _ur2.urlopen(_ur2.Request(f'https://{site_host}/robots.txt', headers=_UA), timeout=15
-                            ).read().decode('utf-8', 'replace')
-    except Exception:
-        _rb2 = ''
-    _q2 = _r2.findall(r'(?im)^\s*Sitemap:\s*(\S+)', _rb2) or [f'https://{site_host}/sitemap.xml',
-                                                                f'https://{site_host}/sitemap_index.xml']
-    _seen2 = set()
-    while _q2 and len(_seen2) < 30:
-        _u2 = _q2.pop()
-        if _u2 in _seen2:
-            continue
-        _seen2.add(_u2)
-        try:
-            _x2 = _ur2.urlopen(_ur2.Request(_u2, headers=_UA), timeout=20).read().decode('utf-8', 'replace')
-        except Exception:
-            continue
-        for _loc2 in _r2.findall(r'<loc>\s*([^<\s]+)\s*</loc>', _x2):
-            _loc2 = _sm_unescape(_loc2)
-            if _sm_is_index(_loc2):
-                _q2.append(_loc2)
-            else:
-                _sm_all.add(_loc2)
+    # the SAME walk as check 13 (sitemap_reader, 2026-10-15) — no second fetch, no second parser
+    _sm_all = set(_w13.urls)
     _src = 'sitemap' if len(_sm_all) > len(PGS) else 'crawl'
     if _src == 'sitemap':
         # NEVER fabricate word counts (fixed 2026-07-31, a roofing site): this branch used to
@@ -1722,7 +1687,7 @@ def main():
         for p in PGS:
             if p.get('status') != 200:
                 continue
-            # exclude non-HTML assets (epp 2026-08-04: 112 /wp-content/*.jpg counted as "near-
+            # exclude non-HTML assets (a client site, 2026-08-04: 112 /wp-content/*.jpg counted as "near-
             # identical pages, 83% of the site" — images are not thin HTML pages)
             _ct14 = (p.get('content_type') or '').lower()
             _u14x = (p.get('url') or '').lower()
@@ -1789,7 +1754,7 @@ def main():
             if _avg is not None and _avg >= 350:
                 print(f"      (flagged as MASS-IDENTICAL, not thin: these pages are substantial but")
                 print(f"       near-duplicates of each other — e.g. filter/facet URLs of one page.)")
-            # list the member URLs so the sidecar can enumerate them (owner rule: document affected
+            # list the member URLs so the sidecar can enumerate them (document affected
             # pages IN FULL — a moving-company site, 2026-08-04: the finding cited "47 pages" but listed none)
             _mem14 = [p.get('url') for p in PGS
                       if p.get('status') == 200 and not p.get('redirected')
@@ -1800,7 +1765,7 @@ def main():
         print("      crawl budget, dilute site quality signals, and rarely rank for anything.")
         # only mention identity exposure when the slugs actually LOOK like person names —
         # this sentence shipped verbatim to a roofing company (2026-07-31) as leftover
-        # boilerplate from the student-records case above
+        # boilerplate from the person-name case above
         _slugs = [(_sm_by_seg.get(_seg) or [''])[0] for _seg, _n, _a in _flagged] if _src == 'sitemap' else []
         _namey = sum(1 for _u5 in _slugs
                      if _r2.fullmatch(r'[a-z]{3,12}(-[a-z]{3,12}){1,2}', _u5.rstrip('/').rsplit('/', 1)[-1] or ''))
@@ -1866,6 +1831,17 @@ def main():
                   f"({_share}% of crawl). A few redirect hops are normal.")
     else:
         print("   ok — no internal links point at redirects")
+    # The slash-only and www-only redirects this check leaves out on purpose are not hidden any more.
+    # Those with a REAL network hop recorded (redirect_hops not empty) are counted here for the operator and judged
+    # by the rule lk-link-to-slash-or-host-redirect (rules.json); this check's own verdict above is unchanged.
+    _slash15 = {p['url'].split('#')[0] for p in P if p.get('redirected') and p.get('redirect_hops')
+                and not _real_redirect(p)}
+    if _slash15:
+        _sl_links = sum(1 for p in P_content for l in (p.get('internal_links') or [])
+                        if (l.get('href') or '').split('#')[0] in _slash15)
+        print(f"   operator note: {len(_slash15)} more address(es) redirect only to add or remove a trailing slash or www "
+              f"(a real redirect the crawl received), linked {_sl_links} time(s); judged by the rule "
+              f"lk-link-to-slash-or-host-redirect, not by this check")
 
     # 16. STRUCTURED-DATA CONSISTENCY (added 2026-07-31, a roofing site — found by a
     # clean-context critique agent, missed by check 3 which only tests PRESENCE): the homepage
@@ -1913,7 +1889,7 @@ def main():
             if '&amp;' in _nm or '&#' in _nm:
                 _issues.append(f"business name contains a double-encoded HTML entity: {_nm!r} — "
                                "Google reads this literally; the entity name is corrupted")
-            # aggregateRating is NOT a finding (owner rule 2026-10-15): the self-rating claim was wrong; never state it.
+            # aggregateRating is NOT a finding (2026-10-15): the self-rating claim was wrong; never state it.
             _rvk = next((k for k in n if k.lower() == 'review'), None)
             if _rvk:
                 _rv = n[_rvk] if isinstance(n[_rvk], list) else [n[_rvk]]
@@ -2045,7 +2021,7 @@ def main():
                 print("      If these are genuinely DIFFERENT entities (e.g. a person and the firm")
                 print("      they work for), keep both and LINK them with @id + worksFor/founder.")
         elif _biz:
-            # COMPLETENESS, not just agreement (a multi-location garage-door site, 2026-08-01: homepage Organization node
+            # COMPLETENESS, not just agreement (a multi-location site, 2026-08-01: homepage Organization node
             # had telephone:None address:None while inner pages carried full LocalBusiness NAP —
             # the local entity anchor was EMPTY on the page Google weighs most, and "single
             # consistent entity" passed it)
@@ -2079,9 +2055,16 @@ def main():
     # exclude REDIRECT rows (§16): /wp-admin/ is a 302 whose noindex belongs to the login
     # DESTINATION, not to /wp-admin/ itself (a client site, 2026-08-04). Also drop standard
     # WordPress auth defaults (wp-login) — a noindexed login is correct, not "confirm this".
+    # HIDDEN ON PURPOSE (2026-10-15): login, sign-up, account, cart, checkout, auth,
+    # onboarding, app-shell, search pages, and every page of a subdomain that is a login/app host or
+    # noindexed as a whole, keep noindex on purpose. A quarter of the findings
+    # dropped by hand on 2026-10-15 were these. A real content page with noindex (a /store/ page) stays.
+    _hidden_subs17 = _si.hidden_subdomains(D, CANON_HOST)
     _noidx = [p for p in PGS if p.get('status') == 200 and not p.get('redirected')
               and _is_noindex_tag(p)
-              and not re.search(r'/wp-login\.php|/wp-admin/', p.get('url', ''))]
+              and not re.search(r'/wp-login\.php|/wp-admin/', p.get('url', ''))
+              and not _si.is_hidden_on_purpose(p.get('url'))
+              and _si.bare(host(p.get('url') or '')) not in _hidden_subs17]
     if not _noidx:
         print("   ok — no crawled 200-page is noindexed")
     else:
@@ -2221,7 +2204,7 @@ def main():
                 print("      must be ABSENT before this passes.")
 
     # 20. BRAND TRANSITION / PREVIOUS-DOMAIN EQUITY (added 2026-08-01, an insurance site —
-    # OWNER caught it: the homepage banner said "<OldBrand> is now part of <NewBrand>" and no
+    # a person caught it: the homepage banner said "<OldBrand> is now part of <NewBrand>" and no
     # check looked. The old brand's domain 301s its bare homepage to the site but 404s EVERY deep URL
     # (old backlink equity stranded), its www host is NXDOMAIN, and the schema carries no
     # alternateName bridge. Bonus: the old domain hosted Chinese spam in 2023 — deep-404s
@@ -2248,7 +2231,7 @@ def main():
     _olds = []
     for _d20 in _cands:
         try:
-            _o20 = _ur2.build_opener(*_PXH, _NR, _ur2.HTTPSHandler(context=_ctx))
+            _o20 = _ur2.build_opener(*_PXH, _NR, _SiteHTTPS)
             _r20 = _o20.open(_ur2.Request(f'https://{_d20}/', headers=_UA), timeout=12)
             _loc20 = ''
         except _ur2.HTTPError as e:
@@ -2411,15 +2394,15 @@ def main():
             print("      others dilute the site. FIX: noindex the variants (tag/category archives)")
             print("      or canonical them to ONE address.")
 
-    # 22. RESIDUE SLUGS / SLUG-CONTENT MISMATCH (added 2026-08-02, a Squarespace site: 11 blog posts under
-    # Squarespace duplicate-residue slugs like ...-np4r4-frpjn-c763y whose slug describes a
+    # 22. RESIDUE SLUGS / SLUG-CONTENT MISMATCH (added 2026-08-02, a client site: blog posts under
+    # Squarespace duplicate-residue slugs like ...-xk4r4-brpjn-d763w whose slug describes a
     # DIFFERENT article than the title; all in the submitted sitemap).
     print("\n22. RESIDUE SLUGS / SLUG-CONTENT MISMATCH")
     _RES22 = _r2.compile(r'((?:-[a-z0-9]{5}){3,})/?$')
     def _randomish22(tok):
-        # residue tokens are CMS hashes: digit-bearing or vowel-starved ("np4r4","frpjn","c763y");
+        # residue tokens are CMS hashes: digit-bearing or vowel-starved ("xk4r4","brpjn","d763w");
         # real 5-letter words ("storm","prone","areas") have vowels — a roofing-site FP 2026-08-02.
-        # a Shopify-store FP 2026-09-22: "nylon-solar-cleat-light" (a product name) scored 2 randomish
+        # a store FP 2026-09: "nylon-floor-light" (a product name) scored 2 randomish
         # because "nylon" and "light" have ONE vowel. A hash has NONE (count y as a vowel); a word has ≥1.
         return any(c.isdigit() for c in tok) or sum(c in 'aeiouy' for c in tok) == 0
     _bad22 = []
@@ -2530,7 +2513,7 @@ def main():
             _branch = _mphp.group(1)
             _full = _r2.search(r'PHP/([\d.]+)', _xp, _r2.I).group(1)
             if _branch in _PHP_EOL:
-                _eol_hits.append((f'PHP {_full}', _PHP_EOL[_branch]))
+                _eol_hits.append((f'PHP {_branch}', _PHP_EOL[_branch]))   # the branch: an exact version never reaches the client
             else:
                 print(f"   ok — PHP {_full} is on a supported branch (but see disclosure note below)")
         if _eol_hits:
@@ -2550,9 +2533,7 @@ def main():
             _adv = "; ".join(x for x in (f"x-powered-by: {_xp}" if _xp else "",
                                          f"server: {_srv}" if _r2.search(r'\d+\.\d+', _srv) else "")
                              if x)
-            print(f"   note — the site announces its exact software versions ({_adv}). Harmless on")
-            print("      its own, but it hands an attacker a shortlist of exploits to try. Your host")
-            print("      can suppress these headers.")
+            print(f"   operator note: the site announces its exact software versions ({_adv}); the host can hide these headers")
     except Exception as _e27:
         print(f"   (EOL probe failed: {str(_e27)[:40]})")
 

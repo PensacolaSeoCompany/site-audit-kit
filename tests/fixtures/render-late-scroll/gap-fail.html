@@ -1,0 +1,11 @@
+<!doctype html><html><head><title>Gap fail</title></head>
+<body><h1>Gap fail</h1>
+<p>The main text of this page is written in its HTML on the server, so every crawler reads it.</p>
+<p>A second paragraph of server text about the business, its services and the area it serves.</p>
+<div id="extra"></div>
+<script>
+document.getElementById('extra').innerHTML = '<a href="/pricing/">Pricing</a>';
+var s = document.createElement('script'); s.type = 'application/ld+json';
+s.textContent = '{"@context":"https://schema.org","@type":"LocalBusiness","name":"Gap"}';
+document.head.appendChild(s);
+</script></body></html>

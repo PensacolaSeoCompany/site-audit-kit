@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>CSP page</title>
+</head><body><h1>CSP page</h1><p>Words written in the HTML of this page for the policy test.</p>
+<div id="out"></div>
+<script>document.getElementById('out').innerHTML = '<p>inlineword written by an inline script</p>';</script>
+<button onclick="location='/book'">Book</button>
+<script src="/js/own.js"></script>
+<img src="/nope.png" onload="this.dataset.x=1" alt="">
+</body></html>

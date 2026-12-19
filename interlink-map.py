@@ -3,16 +3,18 @@
 READ-ONLY: this tool only reads (GET/HEAD requests and page loads at most); it never submits a
 form, logs in, or changes anything on a site.
 Outputs a self-contained HTML page: force-directed graph (Screaming Frog-style) where
-node size = inlinks, colour = page class, edges = CONTEXTUAL links only (site-wide nav edges
-would make any graph a hairball — nav targets are shown as labelled hubs instead), plus an
+node size = inlinks, colour = page class, edges = every link except the site-wide header menu and footer
+(when the crawl records link position; older crawls fall back to an inlink cut), plus an
 anchor-text inventory table and weak/orphan lists.
 Usage: interlink-map.py <crawl.json> <out.html> "<Business Name>"
 """
-import json, sys, html, re
+import json, sys, html, re, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from crawl_io import load_crawl   # plain or .gz crawl (2026-10-15)
 from collections import Counter, defaultdict
 
 src, out, name = sys.argv[1], sys.argv[2], sys.argv[3]
-d = json.load(open(src))
+d = load_crawl(src)
 pages = d.get('pages') or []
 def norm(u): return (u or '').split('#')[0].split('?')[0].rstrip('/')
 BASE = re.match(r'https?://[^/]+', pages[0]['url']).group(0)
@@ -33,15 +35,50 @@ for p in pages:
             if a: anchors[t][a] += 1
     outmap[s] = tg
     for t in tg: inl[t] += 1
-for s, tg in outmap.items():
-    for t in tg:
-        if inl[t] < NAVCUT:            # contextual edges only
-            edges.append((s, t))
+# MODE (2026-11-08): show every link that is not the main header or footer navigation, and say so on the
+# page. When the crawl records link position (full-extract.py pos /
+# pos_by, 2026-11-08), a link is hidden only if it sits in the header or footer AND the same link
+# (target + anchor + header/footer) appears on at least half the crawled pages: that is the site-wide
+# menu and footer. Every other internal link is drawn, including header/footer links that appear on
+# fewer pages (a page's own hero button). Older crawls without pos fall back to the inlink cut below.
+HAS_POS = any('pos' in l for p in pages for l in (p.get('internal_links') or []))
+chrome_keys = set(); hidden = Counter(); shown_links = 0; total_links = 0
+if HAS_POS:
+    seen = defaultdict(set)
+    for p in pages:
+        s = norm(p['url'])
+        if s not in urls: continue
+        for l in (p.get('internal_links') or []):
+            if l.get('pos') in ('header', 'footer'):
+                seen[(norm(l.get('href')), re.sub(r'\s+', ' ', l.get('anchor') or '').strip(), l['pos'])].add(s)
+    HALF = max(2, (N + 1) // 2)
+    chrome_keys = {k for k, v in seen.items() if len(v) >= HALF}
+    eset = set()
+    for p in pages:
+        s = norm(p['url'])
+        if s not in urls: continue
+        for l in (p.get('internal_links') or []):
+            t = norm(l.get('href'))
+            if t not in urls or t == s: continue
+            total_links += 1
+            k = (t, re.sub(r'\s+', ' ', l.get('anchor') or '').strip(), l.get('pos'))
+            if k in chrome_keys:
+                hidden[l['pos']] += 1
+            else:
+                shown_links += 1; eset.add((s, t))
+    edges = sorted(eset)
+    NAV_TARGETS = {k[0] for k in chrome_keys}
+else:
+    for s, tg in outmap.items():
+        for t in tg:
+            if inl[t] < NAVCUT:            # contextual edges only
+                edges.append((s, t))
+    NAV_TARGETS = {u for u in urls if inl[u] >= NAVCUT}
 
 def cls(u):
     p = u.replace(BASE, '')
     if not p: return 'home'
-    if inl[u] >= NAVCUT: return 'nav'
+    if u in NAV_TARGETS: return 'nav'
     if p.startswith('/category') or p.startswith('/author') or p.startswith('/blog'): return 'archive'
     return 'content'
 COL = {'home':'#1d4ed8','nav':'#0f172a','archive':'#94a3b8','content':'#dc2626'}
@@ -72,6 +109,18 @@ weak_html = ''.join(f'<li>{inl[u]} inlink{"s" if inl[u]>1 else ""} — {X(u.repl
 orph = [u for u in urls if inl[u] == 0]
 orph_html = ''.join(f'<li>{X(u.replace(BASE,""))}</li>' for u in orph) or '<li><i>none</i></li>'
 
+if HAS_POS:
+    NOTE = (f'<div class="note"><b>What this map shows:</b> every internal link on the {N} crawled pages <b>except the '
+            f'site-wide main header menu and footer navigation</b>. An arrow A&rarr;B means page A links to page B. '
+            f'<br><b>Hidden:</b> {hidden["header"]} header-menu links and {hidden["footer"]} footer links, i.e. links that sit in the '
+            f'site header or footer and appear on at least {HALF} of the {N} pages. '
+            f'<b>Shown:</b> {shown_links} links (as {len(edges)} page-to-page arrows), including header or footer links that appear on fewer pages. '
+            f'Total internal links found: {total_links}. Dark nodes are pages the main menu or footer links to. '
+            f'Node size = links in from all sources. Drag to untangle; hover for the address.</div>')
+else:
+    NOTE = (f'<div class="note">Directed graph of <b>contextual</b> links (an arrow A&rarr;B = page A\'s body links to B). '
+            f'This crawl did not record where links sit on the page, so links to pages with &ge;{NAVCUT} inlinks are omitted '
+            f'as menu/footer links (an estimate). Node size = inlinks. Drag to untangle; hover for URL.</div>')
 page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>{X(name)} — Internal Link Graph</title>
@@ -97,10 +146,8 @@ ul{{margin:10px 0 0 22px}} li{{font-size:14px;margin-top:4px;color:#334155}}
 </style></head><body><div class="wrap">
 <div class="kick">Internal linking &middot; granular phase</div>
 <h1>{X(name)} — link graph &amp; anchors</h1>
-<div class="note">Directed graph of <b>contextual</b> links (an arrow A→B = page A's body links to B).
-Site-wide nav/footer targets (&ge;{NAVCUT} inlinks) are the dark hubs — their edges are omitted so the
-editorial structure is visible instead of a nav hairball. Node size = inlinks. Drag to untangle; hover for URL.</div>
-<div class="legend"><span class=l-home>home</span><span class=l-nav>nav-level hub</span>
+{NOTE}
+<div class="legend"><span class=l-home>home</span><span class=l-nav>linked from main menu / footer</span>
 <span class=l-archive>archive/category</span><span class=l-content>content page</span></div>
 <div id="g"></div><div id="tip"></div>
 <h2>Anchor-text inventory (top pages by inlinks)</h2>{inv}
@@ -137,4 +184,4 @@ sim.on('tick',()=>{{
 }});
 </script></body></html>'''
 open(out, 'w').write(page)
-print(f'link map -> {out}  ({len(nodes)} nodes, {len(links)} contextual edges)')
+print(f'link map -> {out}  ({len(nodes)} nodes, {len(links)} edges; mode=' + ('position: hidden header %d footer %d, shown %d of %d links' % (hidden['header'], hidden['footer'], shown_links, total_links) if HAS_POS else 'inlink-cut (no position data)') + ')')

@@ -1,0 +1,1356 @@
+{
+ "site": "renderbad.example",
+ "seed": "https://renderbad.example/",
+ "pages_crawled": 24,
+ "extract_schema": 7,
+ "extract_oids": [
+  "20261206T120000Z-b5fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 24
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "pages": [
+  {
+   "url": "https://renderbad.example/",
+   "final_url": "https://renderbad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/",
+   "title": "Page /",
+   "meta_description": "About /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/hashbang",
+   "final_url": "https://renderbad.example/hashbang",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/hashbang",
+   "title": "Page /hashbang",
+   "meta_description": "About /hashbang",
+   "headings": {
+    "h1": [
+     "Heading /hashbang"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 2,
+    "samples": [
+     "/#!/shop",
+     "#!/about"
+    ]
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/fragment-meta",
+   "final_url": "https://renderbad.example/fragment-meta",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/fragment-meta",
+   "title": "Page /fragment-meta",
+   "meta_description": "About /fragment-meta",
+   "headings": {
+    "h1": [
+     "Heading /fragment-meta"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": true,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/docwrite",
+   "final_url": "https://renderbad.example/docwrite",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/docwrite",
+   "title": "Page /docwrite",
+   "meta_description": "About /docwrite",
+   "headings": {
+    "h1": [
+     "Heading /docwrite"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 1,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/vp-fixed",
+   "final_url": "https://renderbad.example/vp-fixed",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/vp-fixed",
+   "title": "Page /vp-fixed",
+   "meta_description": "About /vp-fixed",
+   "headings": {
+    "h1": [
+     "Heading /vp-fixed"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=1024",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=1024"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/vp-several",
+   "final_url": "https://renderbad.example/vp-several",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/vp-several",
+   "title": "Page /vp-several",
+   "meta_description": "About /vp-several",
+   "headings": {
+    "h1": [
+     "Heading /vp-several"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1",
+    "width=1200, initial-scale=0.5"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/vp-settings",
+   "final_url": "https://renderbad.example/vp-settings",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/vp-settings",
+   "title": "Page /vp-settings",
+   "meta_description": "About /vp-settings",
+   "headings": {
+    "h1": [
+     "Heading /vp-settings"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "initial-scale=2",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "initial-scale=2"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/imagemap",
+   "final_url": "https://renderbad.example/imagemap",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/imagemap",
+   "title": "Page /imagemap",
+   "meta_description": "About /imagemap",
+   "headings": {
+    "h1": [
+     "Heading /imagemap"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 1,
+    "usemap": 1
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/m-alt-404",
+   "final_url": "https://renderbad.example/m-alt-404",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/m-alt-404",
+   "title": "Page /m-alt-404",
+   "meta_description": "About /m-alt-404",
+   "headings": {
+    "h1": [
+     "Heading /m-alt-404"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": [
+    {
+     "href": "https://m.renderbad.example/m-alt-404",
+     "media": "only screen and (max-width: 640px)"
+    }
+   ]
+  },
+  {
+   "url": "https://renderbad.example/m-alt-nocanon",
+   "final_url": "https://renderbad.example/m-alt-nocanon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/m-alt-nocanon",
+   "title": "Page /m-alt-nocanon",
+   "meta_description": "About /m-alt-nocanon",
+   "headings": {
+    "h1": [
+     "Heading /m-alt-nocanon"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": [
+    {
+     "href": "https://m.renderbad.example/m-alt-nocanon",
+     "media": "only screen and (max-width: 640px)"
+    }
+   ]
+  },
+  {
+   "url": "https://m.renderbad.example/m-alt-404",
+   "final_url": "https://m.renderbad.example/m-alt-404",
+   "status": 404,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": false,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://m.renderbad.example/m-alt-404",
+   "title": "Page /m-alt-404",
+   "meta_description": "About /m-alt-404",
+   "headings": {
+    "h1": [
+     "Heading /m-alt-404"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://m.renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://m.renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://m.renderbad.example/m-alt-nocanon",
+   "final_url": "https://m.renderbad.example/m-alt-nocanon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://m.renderbad.example/m-alt-nocanon",
+   "title": "Page /m-alt-nocanon",
+   "meta_description": "About /m-alt-nocanon",
+   "headings": {
+    "h1": [
+     "Heading /m-alt-nocanon"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://m.renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://m.renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-empty",
+   "final_url": "https://renderbad.example/r-empty",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "",
+   "title": "",
+   "meta_description": "",
+   "headings": {
+    "h1": []
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-title",
+   "final_url": "https://renderbad.example/r-title",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-title",
+   "title": "Raw title",
+   "meta_description": "About /r-title",
+   "headings": {
+    "h1": [
+     "Heading /r-title"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-canon",
+   "final_url": "https://renderbad.example/r-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-canon",
+   "title": "Page /r-canon",
+   "meta_description": "About /r-canon",
+   "headings": {
+    "h1": [
+     "Heading /r-canon"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-noindex",
+   "final_url": "https://renderbad.example/r-noindex",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-noindex",
+   "title": "Page /r-noindex",
+   "meta_description": "About /r-noindex",
+   "headings": {
+    "h1": [
+     "Heading /r-noindex"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-desc",
+   "final_url": "https://renderbad.example/r-desc",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-desc",
+   "title": "Page /r-desc",
+   "meta_description": "About /r-desc",
+   "headings": {
+    "h1": [
+     "Heading /r-desc"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-h1",
+   "final_url": "https://renderbad.example/r-h1",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-h1",
+   "title": "Page /r-h1",
+   "meta_description": "About /r-h1",
+   "headings": {
+    "h1": [
+     "Heading /r-h1"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-csr",
+   "final_url": "https://renderbad.example/r-csr",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-csr",
+   "title": "Page /r-csr",
+   "meta_description": "About /r-csr",
+   "headings": {
+    "h1": [
+     "Heading /r-csr"
+    ]
+   },
+   "word_count": 12,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-links",
+   "final_url": "https://renderbad.example/r-links",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-links",
+   "title": "Page /r-links",
+   "meta_description": "About /r-links",
+   "headings": {
+    "h1": [
+     "Heading /r-links"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-console",
+   "final_url": "https://renderbad.example/r-console",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-console",
+   "title": "Page /r-console",
+   "meta_description": "About /r-console",
+   "headings": {
+    "h1": [
+     "Heading /r-console"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-failed",
+   "final_url": "https://renderbad.example/r-failed",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-failed",
+   "title": "Page /r-failed",
+   "meta_description": "About /r-failed",
+   "headings": {
+    "h1": [
+     "Heading /r-failed"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-redirects",
+   "final_url": "https://renderbad.example/r-redirects",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-redirects",
+   "title": "Page /r-redirects",
+   "meta_description": "About /r-redirects",
+   "headings": {
+    "h1": [
+     "Heading /r-redirects"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://renderbad.example/r-phone",
+   "final_url": "https://renderbad.example/r-phone",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://renderbad.example/r-phone",
+   "title": "Page /r-phone",
+   "meta_description": "About /r-phone",
+   "headings": {
+    "h1": [
+     "Heading /r-phone"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://renderbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://renderbad.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization",
+    "Product"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  }
+ ]
+}

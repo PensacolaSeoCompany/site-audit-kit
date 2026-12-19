@@ -1,0 +1,488 @@
+{
+ "schema": "render.v1",
+ "tool": "render-check.py",
+ "seed": "https://rendergood.example/",
+ "generated": "2026-12-06T12:20:00Z",
+ "complete": true,
+ "transport": {
+  "crawl_proxy": false,
+  "chrome_direct": false
+ },
+ "phone": {
+  "max": 10,
+  "budget_s": 240.0,
+  "used_s": 12.0,
+  "done": 3,
+  "stopped": null
+ },
+ "pages": [
+  {
+   "url": "https://rendergood.example/",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://rendergood.example/",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 1,
+     "failed_n": 1,
+     "failed": [
+      {
+       "url": "https://maps.other.example/api.js",
+       "type": "Script",
+       "status": 403,
+       "error": null
+      }
+     ],
+     "redirected_n": 2,
+     "redirected": [
+      {
+       "url": "https://px.ads.example/sync3.gif",
+       "type": "Image",
+       "status": 200,
+       "error": null,
+       "hops": [
+        {
+         "url": "https://px.ads.example/p.gif",
+         "status": 302
+        },
+        {
+         "url": "https://sync.ads2.example/s",
+         "status": 302
+        },
+        {
+         "url": "https://px.ads.example/sync2.gif",
+         "status": 302
+        }
+       ],
+       "loop": false
+      },
+      {
+       "url": "https://rendergood.example/cdn-cgi/challenge-platform/h/g/main.js",
+       "type": "Script",
+       "status": 200,
+       "error": null,
+       "loop": false,
+       "hops": [
+        {
+         "url": "https://rendergood.example/cdn-cgi/challenge-platform/main.js",
+         "status": 302
+        },
+        {
+         "url": "https://rendergood.example/cdn-cgi/challenge-platform/h/main.js",
+         "status": 302
+        }
+       ]
+      }
+     ]
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://rendergood.example/",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://rendergood.example/about",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /about",
+    "description": "About /about",
+    "has_description": true,
+    "h1": [
+     "Heading /about"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/about",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /about",
+    "description": "About /about",
+    "has_description": true,
+    "h1": [
+     "Heading /about"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/about",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://rendergood.example/about",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 1,
+     "redirected": [
+      {
+       "url": "https://rendergood.example/css/site.css",
+       "type": "Stylesheet",
+       "status": 200,
+       "error": null,
+       "hops": [
+        {
+         "url": "http://rendergood.example/css/site.css",
+         "status": 301
+        }
+       ],
+       "loop": false
+      }
+     ]
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /about",
+    "description": "About /about",
+    "has_description": true,
+    "h1": [
+     "Heading /about"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/about",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://rendergood.example/about",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://rendergood.example/services",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /services",
+    "description": "About /services",
+    "has_description": true,
+    "h1": [
+     "Heading /services"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/services",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /services",
+    "description": "About /services",
+    "has_description": true,
+    "h1": [
+     "Heading /services"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/services",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://rendergood.example/services",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /services",
+    "description": "About /services",
+    "has_description": true,
+    "h1": [
+     "Heading /services"
+    ],
+    "h1_n": 1,
+    "canonical": "https://rendergood.example/services",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://rendergood.example/services",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": [
+     {
+      "el": "div#cookie-consent",
+      "cover": 0.5,
+      "label": "We use cookies Accept"
+     }
+    ]
+   }
+  }
+ ]
+}

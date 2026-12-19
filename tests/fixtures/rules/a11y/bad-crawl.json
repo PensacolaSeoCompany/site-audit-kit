@@ -1,0 +1,2663 @@
+{
+ "site": "a11ybad.example",
+ "seed": "https://a11ybad.example/",
+ "pages_crawled": 55,
+ "extract_schema": 7,
+ "extract_oids": [
+  "20261206T120000Z-b6fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 55
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "pages": [
+  {
+   "url": "https://a11ybad.example/",
+   "final_url": "https://a11ybad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/",
+   "title": "Page /",
+   "meta_description": "About /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-accesskeys",
+   "final_url": "https://a11ybad.example/v-ax-accesskeys",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-accesskeys",
+   "title": "Page /v-ax-accesskeys",
+   "meta_description": "About /v-ax-accesskeys",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-accesskeys"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-aria-attributes",
+   "final_url": "https://a11ybad.example/v-ax-aria-attributes",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-aria-attributes",
+   "title": "Page /v-ax-aria-attributes",
+   "meta_description": "About /v-ax-aria-attributes",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-aria-attributes"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-aria-hidden-focus",
+   "final_url": "https://a11ybad.example/v-ax-aria-hidden-focus",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-aria-hidden-focus",
+   "title": "Page /v-ax-aria-hidden-focus",
+   "meta_description": "About /v-ax-aria-hidden-focus",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-aria-hidden-focus"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-aria-roles",
+   "final_url": "https://a11ybad.example/v-ax-aria-roles",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-aria-roles",
+   "title": "Page /v-ax-aria-roles",
+   "meta_description": "About /v-ax-aria-roles",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-aria-roles"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-aria-structure",
+   "final_url": "https://a11ybad.example/v-ax-aria-structure",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-aria-structure",
+   "title": "Page /v-ax-aria-structure",
+   "meta_description": "About /v-ax-aria-structure",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-aria-structure"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-autocomplete",
+   "final_url": "https://a11ybad.example/v-ax-autocomplete",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-autocomplete",
+   "title": "Page /v-ax-autocomplete",
+   "meta_description": "About /v-ax-autocomplete",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-autocomplete"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-button-names",
+   "final_url": "https://a11ybad.example/v-ax-button-names",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-button-names",
+   "title": "Page /v-ax-button-names",
+   "meta_description": "About /v-ax-button-names",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-button-names"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-color-contrast",
+   "final_url": "https://a11ybad.example/v-ax-color-contrast",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-color-contrast",
+   "title": "Page /v-ax-color-contrast",
+   "meta_description": "About /v-ax-color-contrast",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-color-contrast"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-control-names",
+   "final_url": "https://a11ybad.example/v-ax-control-names",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-control-names",
+   "title": "Page /v-ax-control-names",
+   "meta_description": "About /v-ax-control-names",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-control-names"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-definition-lists",
+   "final_url": "https://a11ybad.example/v-ax-definition-lists",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-definition-lists",
+   "title": "Page /v-ax-definition-lists",
+   "meta_description": "About /v-ax-definition-lists",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-definition-lists"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-duplicate-aria-ids",
+   "final_url": "https://a11ybad.example/v-ax-duplicate-aria-ids",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-duplicate-aria-ids",
+   "title": "Page /v-ax-duplicate-aria-ids",
+   "meta_description": "About /v-ax-duplicate-aria-ids",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-duplicate-aria-ids"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-element-lang",
+   "final_url": "https://a11ybad.example/v-ax-element-lang",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-element-lang",
+   "title": "Page /v-ax-element-lang",
+   "meta_description": "About /v-ax-element-lang",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-element-lang"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-empty-headings",
+   "final_url": "https://a11ybad.example/v-ax-empty-headings",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-empty-headings",
+   "title": "Page /v-ax-empty-headings",
+   "meta_description": "About /v-ax-empty-headings",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-empty-headings"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-fake-table-caption",
+   "final_url": "https://a11ybad.example/v-ax-fake-table-caption",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-fake-table-caption",
+   "title": "Page /v-ax-fake-table-caption",
+   "meta_description": "About /v-ax-fake-table-caption",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-fake-table-caption"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-form-labels",
+   "final_url": "https://a11ybad.example/v-ax-form-labels",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-form-labels",
+   "title": "Page /v-ax-form-labels",
+   "meta_description": "About /v-ax-form-labels",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-form-labels"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-frame-titles",
+   "final_url": "https://a11ybad.example/v-ax-frame-titles",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-frame-titles",
+   "title": "Page /v-ax-frame-titles",
+   "meta_description": "About /v-ax-frame-titles",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-frame-titles"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-frame-titles-unique",
+   "final_url": "https://a11ybad.example/v-ax-frame-titles-unique",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-frame-titles-unique",
+   "title": "Page /v-ax-frame-titles-unique",
+   "meta_description": "About /v-ax-frame-titles-unique",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-frame-titles-unique"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-hidden-body",
+   "final_url": "https://a11ybad.example/v-ax-hidden-body",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-hidden-body",
+   "title": "Page /v-ax-hidden-body",
+   "meta_description": "About /v-ax-hidden-body",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-hidden-body"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-identical-links",
+   "final_url": "https://a11ybad.example/v-ax-identical-links",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-identical-links",
+   "title": "Page /v-ax-identical-links",
+   "meta_description": "About /v-ax-identical-links",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-identical-links"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-image-button-alt",
+   "final_url": "https://a11ybad.example/v-ax-image-button-alt",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-image-button-alt",
+   "title": "Page /v-ax-image-button-alt",
+   "meta_description": "About /v-ax-image-button-alt",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-image-button-alt"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-keyboard",
+   "final_url": "https://a11ybad.example/v-ax-keyboard",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-keyboard",
+   "title": "Page /v-ax-keyboard",
+   "meta_description": "About /v-ax-keyboard",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-keyboard"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-label-in-name",
+   "final_url": "https://a11ybad.example/v-ax-label-in-name",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-label-in-name",
+   "title": "Page /v-ax-label-in-name",
+   "meta_description": "About /v-ax-label-in-name",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-label-in-name"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-landmark-structure",
+   "final_url": "https://a11ybad.example/v-ax-landmark-structure",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-landmark-structure",
+   "title": "Page /v-ax-landmark-structure",
+   "meta_description": "About /v-ax-landmark-structure",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-landmark-structure"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-link-names",
+   "final_url": "https://a11ybad.example/v-ax-link-names",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-link-names",
+   "title": "Page /v-ax-link-names",
+   "meta_description": "About /v-ax-link-names",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-link-names"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-list-structure",
+   "final_url": "https://a11ybad.example/v-ax-list-structure",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-list-structure",
+   "title": "Page /v-ax-list-structure",
+   "meta_description": "About /v-ax-list-structure",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-list-structure"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-main-landmark",
+   "final_url": "https://a11ybad.example/v-ax-main-landmark",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-main-landmark",
+   "title": "Page /v-ax-main-landmark",
+   "meta_description": "About /v-ax-main-landmark",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-main-landmark"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-main-landmark-two",
+   "final_url": "https://a11ybad.example/v-ax-main-landmark-two",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-main-landmark-two",
+   "title": "Page /v-ax-main-landmark-two",
+   "meta_description": "About /v-ax-main-landmark-two",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-main-landmark-two"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-media-motion",
+   "final_url": "https://a11ybad.example/v-ax-media-motion",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-media-motion",
+   "title": "Page /v-ax-media-motion",
+   "meta_description": "About /v-ax-media-motion",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-media-motion"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-media-motion-audio",
+   "final_url": "https://a11ybad.example/v-ax-media-motion-audio",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-media-motion-audio",
+   "title": "Page /v-ax-media-motion-audio",
+   "meta_description": "About /v-ax-media-motion-audio",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-media-motion-audio"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-multiple-labels",
+   "final_url": "https://a11ybad.example/v-ax-multiple-labels",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-multiple-labels",
+   "title": "Page /v-ax-multiple-labels",
+   "meta_description": "About /v-ax-multiple-labels",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-multiple-labels"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-names-other",
+   "final_url": "https://a11ybad.example/v-ax-names-other",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-names-other",
+   "title": "Page /v-ax-names-other",
+   "meta_description": "About /v-ax-names-other",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-names-other"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-object-alt",
+   "final_url": "https://a11ybad.example/v-ax-object-alt",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-object-alt",
+   "title": "Page /v-ax-object-alt",
+   "meta_description": "About /v-ax-object-alt",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-object-alt"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-positive-tabindex",
+   "final_url": "https://a11ybad.example/v-ax-positive-tabindex",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-positive-tabindex",
+   "title": "Page /v-ax-positive-tabindex",
+   "meta_description": "About /v-ax-positive-tabindex",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-positive-tabindex"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-presentation-conflict",
+   "final_url": "https://a11ybad.example/v-ax-presentation-conflict",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-presentation-conflict",
+   "title": "Page /v-ax-presentation-conflict",
+   "meta_description": "About /v-ax-presentation-conflict",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-presentation-conflict"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-redundant-alt",
+   "final_url": "https://a11ybad.example/v-ax-redundant-alt",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-redundant-alt",
+   "title": "Page /v-ax-redundant-alt",
+   "meta_description": "About /v-ax-redundant-alt",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-redundant-alt"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-svg-img-alt",
+   "final_url": "https://a11ybad.example/v-ax-svg-img-alt",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-svg-img-alt",
+   "title": "Page /v-ax-svg-img-alt",
+   "meta_description": "About /v-ax-svg-img-alt",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-svg-img-alt"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-table-headers",
+   "final_url": "https://a11ybad.example/v-ax-table-headers",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-table-headers",
+   "title": "Page /v-ax-table-headers",
+   "meta_description": "About /v-ax-table-headers",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-table-headers"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-table-markup",
+   "final_url": "https://a11ybad.example/v-ax-table-markup",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-table-markup",
+   "title": "Page /v-ax-table-markup",
+   "meta_description": "About /v-ax-table-markup",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-table-markup"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-touch-targets",
+   "final_url": "https://a11ybad.example/v-ax-touch-targets",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-touch-targets",
+   "title": "Page /v-ax-touch-targets",
+   "meta_description": "About /v-ax-touch-targets",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-touch-targets"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-video-captions",
+   "final_url": "https://a11ybad.example/v-ax-video-captions",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-video-captions",
+   "title": "Page /v-ax-video-captions",
+   "meta_description": "About /v-ax-video-captions",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-video-captions"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-video-captions-review",
+   "final_url": "https://a11ybad.example/v-ax-video-captions-review",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-video-captions-review",
+   "title": "Page /v-ax-video-captions-review",
+   "meta_description": "About /v-ax-video-captions-review",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-video-captions-review"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-xml-lang-mismatch",
+   "final_url": "https://a11ybad.example/v-ax-xml-lang-mismatch",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-xml-lang-mismatch",
+   "title": "Page /v-ax-xml-lang-mismatch",
+   "meta_description": "About /v-ax-xml-lang-mismatch",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-xml-lang-mismatch"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-axe-other",
+   "final_url": "https://a11ybad.example/v-ax-axe-other",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-axe-other",
+   "title": "Page /v-ax-axe-other",
+   "meta_description": "About /v-ax-axe-other",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-axe-other"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/v-ax-axe-other-bp",
+   "final_url": "https://a11ybad.example/v-ax-axe-other-bp",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/v-ax-axe-other-bp",
+   "title": "Page /v-ax-axe-other-bp",
+   "meta_description": "About /v-ax-axe-other-bp",
+   "headings": {
+    "h1": [
+     "Heading /v-ax-axe-other-bp"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/d-focus",
+   "final_url": "https://a11ybad.example/d-focus",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/d-focus",
+   "title": "Page /d-focus",
+   "meta_description": "About /d-focus",
+   "headings": {
+    "h1": [
+     "Heading /d-focus"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/d-landmarks",
+   "final_url": "https://a11ybad.example/d-landmarks",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/d-landmarks",
+   "title": "Page /d-landmarks",
+   "meta_description": "About /d-landmarks",
+   "headings": {
+    "h1": [
+     "Heading /d-landmarks"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/d-skip",
+   "final_url": "https://a11ybad.example/d-skip",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/d-skip",
+   "title": "Page /d-skip",
+   "meta_description": "About /d-skip",
+   "headings": {
+    "h1": [
+     "Heading /d-skip"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/d-autocomplete",
+   "final_url": "https://a11ybad.example/d-autocomplete",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/d-autocomplete",
+   "title": "Page /d-autocomplete",
+   "meta_description": "About /d-autocomplete",
+   "headings": {
+    "h1": [
+     "Heading /d-autocomplete"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/d-skip-target",
+   "final_url": "https://a11ybad.example/d-skip-target",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/d-skip-target",
+   "title": "Page /d-skip-target",
+   "meta_description": "About /d-skip-target",
+   "headings": {
+    "h1": [
+     "Heading /d-skip-target"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/c-zoom-no",
+   "final_url": "https://a11ybad.example/c-zoom-no",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/c-zoom-no",
+   "title": "Page /c-zoom-no",
+   "meta_description": "About /c-zoom-no",
+   "headings": {
+    "h1": [
+     "Heading /c-zoom-no"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, user-scalable=no",
+   "viewport_tags": [
+    "width=device-width, user-scalable=no"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/c-zoom-max",
+   "final_url": "https://a11ybad.example/c-zoom-max",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/c-zoom-max",
+   "title": "Page /c-zoom-max",
+   "meta_description": "About /c-zoom-max",
+   "headings": {
+    "h1": [
+     "Heading /c-zoom-max"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1, maximum-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1, maximum-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/c-lang-none",
+   "final_url": "https://a11ybad.example/c-lang-none",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/c-lang-none",
+   "title": "Page /c-lang-none",
+   "meta_description": "About /c-lang-none",
+   "headings": {
+    "h1": [
+     "Heading /c-lang-none"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/c-lang-underscore",
+   "final_url": "https://a11ybad.example/c-lang-underscore",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/c-lang-underscore",
+   "title": "Page /c-lang-underscore",
+   "meta_description": "About /c-lang-underscore",
+   "headings": {
+    "h1": [
+     "Heading /c-lang-underscore"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en_US",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ybad.example/c-lang-template",
+   "final_url": "https://a11ybad.example/c-lang-template",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ybad.example/c-lang-template",
+   "title": "Page /c-lang-template",
+   "meta_description": "About /c-lang-template",
+   "headings": {
+    "h1": [
+     "Heading /c-lang-template"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "{lang}",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  }
+ ]
+}

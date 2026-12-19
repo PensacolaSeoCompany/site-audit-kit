@@ -1,0 +1,23 @@
+<!doctype html><html><head><title>Late edge</title>
+<style>#chat-bubble{position:fixed;right:10px;bottom:10px;width:200px}#cookie-box{position:fixed;left:0;bottom:0;width:100%}</style></head>
+<body><h1>Late edge</h1><p>Words written in the HTML of this page for the test.</p>
+<p id="clock">00:00:00</p><p id="counter">Visitors today: 100</p><div id="slots"></div>
+<script>
+var n = 100, s = 0;
+setInterval(function () {
+  s++; n += 7;
+  document.getElementById('clock').textContent = '00:00:' + (s < 10 ? '0' : '') + s;
+  document.getElementById('counter').textContent = 'Visitors today: ' + n;
+}, 1000);
+setTimeout(function () {             // an ad slot: a frame, no words, no links of the site
+  document.getElementById('slots').innerHTML = '<div class="ad-slot"><iframe src="about:blank" width="300" height="250"></iframe></div>';
+}, 7000);
+setTimeout(function () {             // a chat bubble and a cookie box after 8 s: overlays, not page content
+  var c = document.createElement('div'); c.id = 'chat-bubble';
+  c.innerHTML = '<p>Chat with our friendly team right now</p><a href="/privacy">Privacy</a>';
+  document.body.appendChild(c);
+  var k = document.createElement('div'); k.id = 'cookie-box';
+  k.innerHTML = '<p>We use cookies to improve your visit to this site</p><a href="/cookie-policy">Cookie policy</a>';
+  document.body.appendChild(k);
+}, 8000);
+</script></body></html>

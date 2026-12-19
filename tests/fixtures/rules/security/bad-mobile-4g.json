@@ -1,0 +1,203 @@
+{
+ "summary_of": "lighthouse",
+ "lighthouseVersion": "12.8.2",
+ "requestedUrl": "https://securitybad.example/",
+ "finalDisplayedUrl": "https://securitybad.example/",
+ "fetchTime": "2026-12-06T12:40:00.000Z",
+ "categories": {
+  "performance": {
+   "score": 0.4
+  }
+ },
+ "audits": {
+  "largest-contentful-paint": {
+   "numericValue": 5200,
+   "displayValue": "5.2 s"
+  },
+  "first-contentful-paint": {
+   "numericValue": 2500,
+   "displayValue": "2.5 s"
+  },
+  "cumulative-layout-shift": {
+   "numericValue": 0.31,
+   "displayValue": "0.31"
+  },
+  "total-blocking-time": {
+   "numericValue": 100,
+   "displayValue": "100 ms"
+  }
+ },
+ "rule_audits": {
+  "server-response-time": {
+   "score": 0,
+   "mode": "metricSavings",
+   "num": 1000,
+   "disp": "Root document took 1000 ms",
+   "n": 1,
+   "top": []
+  },
+  "lcp-lazy-loaded": {
+   "score": 0,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 1,
+   "top": []
+  },
+  "prioritize-lcp-image": {
+   "score": 0.5,
+   "mode": "metricSavings",
+   "num": 300,
+   "disp": "Est savings of 300 ms",
+   "n": 1,
+   "top": [
+    {
+     "url": "https://securitybad.example/img/hero.jpg",
+     "wasted_bytes": 40000,
+     "wasted_ms": null,
+     "total_bytes": 90000
+    }
+   ]
+  },
+  "font-display": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "render-blocking-resources": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "unused-javascript": {
+   "score": 0,
+   "mode": "metricSavings",
+   "num": 300,
+   "disp": "Est savings of 120 KiB",
+   "n": 2,
+   "top": [
+    {
+     "url": "https://securitybad.example/js/big.js",
+     "wasted_bytes": 40000,
+     "wasted_ms": null,
+     "total_bytes": 90000
+    }
+   ]
+  },
+  "unused-css-rules": {
+   "score": 0,
+   "mode": "metricSavings",
+   "num": 300,
+   "disp": "Est savings of 120 KiB",
+   "n": 2,
+   "top": [
+    {
+     "url": "https://securitybad.example/js/big.js",
+     "wasted_bytes": 40000,
+     "wasted_ms": null,
+     "total_bytes": 90000
+    }
+   ]
+  },
+  "uses-long-cache-ttl": {
+   "score": 0,
+   "mode": "metricSavings",
+   "num": 300,
+   "disp": "Est savings of 120 KiB",
+   "n": 2,
+   "top": [
+    {
+     "url": "https://securitybad.example/js/big.js",
+     "wasted_bytes": 40000,
+     "wasted_ms": null,
+     "total_bytes": 90000
+    }
+   ]
+  },
+  "uses-text-compression": {
+   "score": 0,
+   "mode": "metricSavings",
+   "num": 300,
+   "disp": "Est savings of 120 KiB",
+   "n": 2,
+   "top": [
+    {
+     "url": "https://securitybad.example/js/big.js",
+     "wasted_bytes": 40000,
+     "wasted_ms": null,
+     "total_bytes": 90000
+    }
+   ]
+  },
+  "unminified-css": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "unminified-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "legacy-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "duplicated-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "efficient-animated-content": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "uses-optimized-images": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "modern-image-formats": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "uses-rel-preconnect": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  }
+ }
+}

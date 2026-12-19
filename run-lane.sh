@@ -8,7 +8,8 @@
 # Line format: one site per line, fields separated by "|":  slug|url|Business Name|flags
 #   flags: CSR    -> client-rendered site: continue past a thin raw crawl (CSR=1); verify on rendered pages
 #          PROXY  -> proxy recipe for bot-walled sites: needs CRAWL_PROXY in the env or config.env
-#                    (http://user:pass@host:port, never printed); adds a Safari UA, delay >= 3, concurrency 2
+#                    (http://user:pass@host:port, never printed); adds delay >= 3, concurrency 2. The user agent
+#                    stays the kit's own: the kit says who it is in every mode
 # Defaults: AUDIT_MIN_FREE_GB from env or 2. Render pages are the 2nd and
 # 8th URLs of the site's sitemap. Each run's stdin is an empty file (children cannot eat the lane file).
 # Per run (2026-10-14 review):
@@ -27,19 +28,18 @@ CASE_ROOT="${AUDIT_CASE_ROOT:-$CASES_DIR}"
 QDIR="${QUEUE_DIR:-$KIT_HOME/queue}"
 EMPTY="$EMPTY_STDIN"
 export AUDIT_MIN_FREE_GB="${AUDIT_MIN_FREE_GB:-2}"
-UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"
 
 # Same rule as run-full-audit.sh stage 0: free GB where KIT_WORK lives (integer, rounded down) vs AUDIT_MIN_FREE_GB.
 free_gb() { df -P "$KIT_WORK" | awk 'NR==2{print int($4/1048576)}'; }
 disk_ok() { [ "$(free_gb)" -ge "$AUDIT_MIN_FREE_GB" ]; }
 
 pick() {
-  local u="$1" sm
-  sm=$(curl -4 -sL -m 20 -A "$UA" "${u}sitemap.xml" | grep -oE '<loc>[^<]*' | sed 's/<loc>//')
-  if echo "$sm" | grep -qE '\.xml$'; then
-    sm=$(curl -4 -sL -m 20 -A "$UA" "$(echo "$sm" | grep -E 'page|post' | head -1)" | grep -oE '<loc>[^<]*' | sed 's/<loc>//')
-  fi
-  echo "$sm" | grep -vE '\.(xml|jpg|png|webp|pdf)$' | grep -vE "^${u%/}/?$" | sed -n '2p;8p' | tr '\n' ' '
+  # Sitemap read by the shared reader (sitemap_reader.py, 2026-10-15): the old grep '<loc>[^<]*'
+  # picked nothing on CDATA locs and picked Shopify child sitemaps as pages.
+  local u="$1"
+  case "$u" in http://*|https://*) ;; *) return 0 ;; esac   # not a web address: nothing to pick
+  ( cd "$KIT_HOME" && CRAWL_AUDITED_URL="$u" "$PY" -c 'import sys, sitemap_reader as s; print("\n".join(s.collect(sys.argv[1].rstrip("/"), max_files=8).urls))' "$u" ) \
+    | grep -vE '\.(xml|jpg|png|webp|pdf)$' | grep -vE "^${u%/}/?$" | sed -n '2p;8p' | tr '\n' ' '
 }
 
 # new_run_log <case dir>: create a fresh run-<UTC>.log (noclobber), point run1.log at it. Prints the path.
@@ -81,7 +81,6 @@ run_site() {
     if [[ "${flags:-}" == *PROXY* ]]; then
       [ -n "${CRAWL_PROXY:-}" ] || { echo "LANE-NO-PROXY $slug: flag PROXY needs CRAWL_PROXY (env or config.env)" > "$RUN_SITE_LOG"; exit 78; }
       export CRAWL_PROXY \
-             CRAWL_UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15" \
              CRAWL_DELAY="$(awk -v d="${CRAWL_DELAY:-3}" 'BEGIN{print (d<3)?3:d}')" CRAWL_CONCURRENCY="${CRAWL_CONCURRENCY:-2}"   # proxy pool: at least 3 s
     fi
     [[ "${flags:-}" == *CSR* ]] && export CSR=1

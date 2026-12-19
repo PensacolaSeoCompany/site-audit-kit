@@ -9,7 +9,7 @@ WHY THIS EXISTS
 ---------------
 Until now CMS knowledge lived as scattered one-off special cases inside audit-checks.py (a Shopify
 branch here, a WordPress robots.txt aside there). That means platform-specific DEFECT CLASSES — the
-ones that only exist because of the CMS — were never systematically checked. The owner's directive
+ones that only exist because of the CMS — were never systematically checked. So
 (2026-08-05): detect the CMS, then fire the matching deep-dive module.
 
     detect-cms.py  ->  cms.json {platform, confidence, theme, plugins, seo_plugin, ...}
@@ -24,11 +24,13 @@ transport beat the WAF) and only falls back to a live fetch when the crawl lacks
 Honors CRAWL_PROXY + CRAWL_UA so it works on bot-walled hosts (AUDIT-PROBLEMS §43/§45).
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import crawl_io   # plain or .gz crawl (2026-10-15)
 import urllib.request as _ur
 from urllib.parse import urlparse
 from collections import Counter
 
-# polite layer (owner safety rule 2026-10-14): bot UA, pacing, robots.txt for every urllib request
+# polite layer (2026-10-14): bot UA, pacing, robots.txt for every urllib request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crawl_transport as _tx
 UA = _tx.UA
@@ -90,7 +92,7 @@ def main():
     if len(sys.argv) < 2:
         sys.exit("usage: detect-cms.py <crawl.json> [homepage-url]")
     crawl_path = sys.argv[1]
-    D = json.load(open(crawl_path))
+    D = crawl_io.load_crawl(crawl_path)
     pages = D.get("pages") or []
     site = D.get("site") or ""
     home = sys.argv[2] if len(sys.argv) > 2 else (f"https://{site}/" if site else "")
@@ -194,7 +196,7 @@ def main():
     }
 
     # ---- write the machine-readable verdict next to the crawl json ----
-    slug = re.sub(r"-full\.json$", "", os.path.basename(crawl_path))
+    slug = crawl_io.slug_of(crawl_path)
     outp = os.path.join(os.path.dirname(crawl_path) or ".", f"{slug}-cms.json")
     with open(outp, "w") as f:
         json.dump(out, f, indent=2)

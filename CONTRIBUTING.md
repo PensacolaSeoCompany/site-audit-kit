@@ -5,7 +5,7 @@ Short rules. Every one exists because breaking it once shipped a wrong report.
 ## Run the tests
 
     ./install.sh                         # once
-    for t in tests/test_*.py; do python3 "$t" || echo "FAILED: $t"; done
+    for t in tests/test_*.py; do python3 -I "$t" || echo "FAILED: $t"; done
 
 Each test file runs on its own (`python3 tests/test_publish_gate.py`). Tests need no network and write only
 under `tests/_out/` (rebuilt on every run). Real crawl data and real client HTML never go in `tests/`:
@@ -26,8 +26,7 @@ matches nothing) is the most common way this goes wrong.
 ## The rules file
 
 The rules file is the list of text that must never appear in a published report: `report-rules.json`
-(the older name `owner-rules.json` is still read; `KIT_RULES` points at another file). (confirm: final
-file name) `publish-run.sh` reads it and refuses (exit 3) to publish a page that breaks a rule;
+(the older name `owner-rules.json` is still read; `KIT_RULES` points at another file). `publish-run.sh` reads it and refuses (exit 3) to publish a page that breaks a rule;
 `./audit.sh` prints the same matches as warnings.
 
 - `page_forbidden`: refused anywhere in the page.
@@ -36,6 +35,17 @@ file name) `publish-run.sh` reads it and refuses (exit 3) to publish a page that
 
 Add a test in `tests/test_publish_gate.py` for every new rule: one page that must be refused and one
 near-miss page that must still publish.
+
+## Add a rule (first choice)
+
+Most new checks are rules: they read what the audit already saved and make no request.
+
+1. Add a function with a `@rule(...)` entry to the module of its subject in `rules/`. Fill in every field: what it checks,
+   why, the fix, the audience (`client` or `operator`), the most severe level it may reach, and how it can be wrong.
+2. Raise `NotMeasured("why")` when the input is missing. Never return a pass for something you could not read.
+3. Name an existing check in `overlaps` when that check already ships the fact, so the client reads it once.
+4. Test it on synthetic records: one that fails, one that passes, one that is not measured.
+5. Run `python3 -I rules/doc.py RULES.md`. A test compares the rule counts in README.md, SKILL.md and docs/03 with the catalog.
 
 ## Add a check
 
@@ -51,7 +61,7 @@ near-miss page that must still publish.
 5. Document it: one card in `docs/03-CHECKS-AND-FALSE-POSITIVES.md` (what it finds, how it misfires,
    how to verify), and an entry in `docs/KNOWN-PITFALLS.md` if it guards a real failure.
 
-Never add a check that reports title or meta description LENGTH. Never report a 403/429/bot wall as a
+Never add a check that reports title or meta description LENGTH, several H1s, or a site's own star-rating markup. Never report a 403/429/bot wall as a
 broken page.
 
 ## Code rules

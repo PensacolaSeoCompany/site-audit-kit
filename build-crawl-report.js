@@ -15,8 +15,8 @@
  *   → pages grouped by URL structure (one parent accordion, one accordion per path segment)
  *   → condensed performance accordion at the bottom. No external-links section.
  */
-const fs = require('fs'), path = require('path');
-const [,, inPath, outPath, nameArg] = process.argv;
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
+let [,, inPath, outPath, nameArg] = process.argv;
 if (!inPath || !outPath) { console.error('usage: build-crawl-report.js <in.json> <out.html|out.md> [name]'); process.exit(1); }
 /* §61 (a restoration-company run, 2026-08-06): passing the display name in position 2 wrote a file
    literally named after the business (no extension, in the cwd) and exited 0. A misordered
@@ -28,15 +28,33 @@ if (!AS_MD && !/\.html?$/i.test(outPath)) {
                 `       usage: build-crawl-report.js <in.json> <out.html|out.md> [name]`);
   process.exit(2);
 }
-if (!/\.json$/i.test(inPath)) {
-  console.error(`ERROR: input must be the crawl JSON (<slug>-full.json) — got ${JSON.stringify(inPath)}.`);
+if (!/\.json(\.gz)?$/i.test(inPath)) {
+  console.error(`ERROR: input must be the crawl JSON (<slug>-full.json or <slug>-full.json.gz) — got ${JSON.stringify(inPath)}.`);
   process.exit(2);
 }
-if (!fs.existsSync(inPath)) {
-  console.error(`ERROR: input file does not exist: ${inPath}`);
+/* A closed case keeps its crawl as <slug>-full.json.gz (2026-10-15). Read either;
+   a <slug>-full.json that is gone is read from its .gz, so a rebuild command still works. */
+/* full-extract.py writes $CRAWL_DIR/<slug>/<oid>.pages.jsonl.gz (page rows + one crawl_meta row); the last row of
+   $CRAWL_DIR/<slug>/crawls.jsonl names the oid and decides (as in crawl_io.py); sidecars stay keyed by <slug>. */
+let dataPath = inPath; const _cdir = inPath.replace(/(-full)?\.json(\.gz)?$/i, '');
+try { dataPath = path.join(_cdir, JSON.parse(fs.readFileSync(path.join(_cdir, 'crawls.jsonl'), 'utf8').trim().split('\n').pop()).crawl_oid + '.pages.jsonl.gz'); } catch (e) {}
+if (dataPath === inPath && !fs.existsSync(inPath) && !/\.gz$/i.test(inPath) && fs.existsSync(inPath + '.gz')) dataPath = inPath = inPath + '.gz';
+if (!fs.existsSync(dataPath)) {
+  console.error(`ERROR: input file does not exist: ${dataPath}`);
   process.exit(2);
 }
-const D = JSON.parse(fs.readFileSync(inPath, 'utf8'));
+const _rawIn = fs.readFileSync(dataPath);
+const _crawlBytes = /\.gz$/i.test(dataPath) ? zlib.gunzipSync(_rawIn) : _rawIn;
+const D = (() => { if (!/\.pages\.jsonl\.gz$/.test(dataPath)) return JSON.parse(_crawlBytes.toString('utf8'));
+  const pages = _crawlBytes.toString('utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)), m = pages.pop() || {};
+  if (!m.crawl_meta || m.crawl_meta.pages_crawled !== pages.length) { console.error(`FATAL: ${dataPath}: ${pages.length} page rows, meta says ${m.crawl_meta && m.crawl_meta.pages_crawled}`); process.exit(3); }
+  (m.inlinks || []).forEach((n, i) => { pages[i].inlinks = n; });
+  return Object.assign({}, m.crawl_meta, { pages }); })();
+/* the crawl file this page was built from (basename + sha256 of its JSON bytes): publish-run.sh
+   publishes exactly that file as the download, so a scrubbed build input stays scrubbed and
+   a re-crawl after the build is refused instead of shipping data that does not match the page */
+const CRAWL_SRC = path.basename(dataPath).replace(/\.json\.gz$/i, '.json');
+const CRAWL_SHA = crypto.createHash('sha256').update(_crawlBytes).digest('hex');
 const NAME = nameArg || D.site || 'Site Audit';
 const dir = path.dirname(inPath);
 /* SLUG RESOLUTION (2026-08-05 — cross-run collision, found by a clean-agent critique).
@@ -46,20 +64,21 @@ const dir = path.dirname(inPath);
    run2 file were ignored because the builder was reading the host-keyed name.
    FIX: prefer the RUN slug taken from the input filename (`<slug>-full.json`), which is unique per
    run, and fall back to the host only if that sidecar does not exist. */
-const runSlug = path.basename(inPath).replace(/-full\.json$/, '');
+const runSlug = path.basename(inPath).replace(/-full\.json(\.gz)?$/i, '');
 const slug = fs.existsSync(path.join(dir, `${runSlug}-findings.json`)) ? runSlug : D.site;
 const lh = {};
-/* Perf JSONs are written by perf-audit.sh keyed on the FETCHED HOST, not the run slug, and some
-   runs also produce `<runSlug>-<host>-<tier>.json`. Try every spelling so a slug-keyed report still
-   finds host-keyed perf files (the §52/collision fix must not silently drop the perf section). */
+/* Since 2026-10-15 perf-audit.sh writes `<runSlug>-<tier>.json` (a ~2 KB summary from lh-summary.py:
+   score, LCP/FCP/TBT/CLS, runtimeError), so that name is tried first. Runs before that wrote
+   host-keyed files and `<runSlug>-<host>-<tier>.json` copies; those spellings stay as fallbacks so an
+   old case still rebuilds with its perf section. */
 /* 2026-10-14 (smoke test): with a port in the audited URL (http://127.0.0.1:8080/) perf-audit.sh
-   writes `127.0.0.1:8080-<tier>.json`; D.site has no port, so the report showed 0 perf tiers.
+   wrote `127.0.0.1:8080-<tier>.json`; D.site has no port, so the report showed 0 perf tiers.
    Also try the seed page's host:port (and without a leading www.). */
 const seedHosts = (() => { const out = []; for (const u of [D.seed, (D.pages||[])[0] && D.pages[0].url]) {
   try { const h = new URL(u).host; out.push(h, h.replace(/^www\./, '')); } catch (e) {} } return [...new Set(out)]; })();
 for (const t of ['mobile-3g','mobile-4g','desktop']) {
-  for (const cand of [`${slug}-${t}.json`, `${D.site}-${t}.json`,
-                      `${runSlug}-${D.site}-${t}.json`, `${runSlug}-${t}.json`,
+  for (const cand of [`${runSlug}-${t}.json`, `${slug}-${t}.json`, `${D.site}-${t}.json`,
+                      `${runSlug}-${D.site}-${t}.json`,
                       ...seedHosts.flatMap(h => [`${h}-${t}.json`, `${runSlug}-${h}-${t}.json`])]) {
     const f = path.join(dir, cand);
     if (fs.existsSync(f)) { try { lh[t] = JSON.parse(fs.readFileSync(f,'utf8')); break; } catch(e){} }
@@ -77,7 +96,7 @@ if (fs.existsSync(ff)) { try {
   // 2026-10-14 (research lesson): steps the run skipped are declared here and shown to the client as
   // "What we could not check"; publish-run.sh refuses an INCOMPLETE run whose skips are not declared.
   notMeasured = (!Array.isArray(j) && Array.isArray(j.not_measured)) ? j.not_measured : [];
-  // 2026-10-14 (owner safety rule): run scripts mark an incomplete run with "partial": {"reason": "..."}
+  // 2026-10-14: run scripts mark an incomplete run with "partial": {"reason": "..."}
   // and list anything else they could not check in "could_not_check" ([{what, why}] or strings).
   couldNotCheck = (!Array.isArray(j) && Array.isArray(j.could_not_check)) ? j.could_not_check.map(x => typeof x === 'string' ? {what: x, why: ''} : x) : [];
   sidecarPartial = (!Array.isArray(j) && j.partial) ? j.partial : null;
@@ -112,7 +131,7 @@ const siteHost = hostOf(pages[0] ? pages[0].url : ('https://'+(D.site||'')));
 // so a subdomain page's self-canonical is on-domain, not off-domain. sameReg treats the audited host
 // AND any subdomain of it as in-scope (2026-08-04). siteHost already has www. stripped.
 const sameReg = h => h && (h === siteHost || h.endsWith('.' + siteHost));
-/* One noindex definition for every stage (DE-04, 2026-10-14): same regex as crawl_transport.NOINDEX_RE.
+/* One noindex definition for every stage (2026-10-14): same regex as crawl_transport.NOINDEX_RE.
    The crawler's stored verdict wins when present (it also reads every X-Robots-Tag header). */
 const NOINDEX_RE = /(?:^|[\s,:])(?:noindex|none)(?=[\s,;]|$)/i;
 const noindexed = p => (typeof p.noindex === 'boolean') ? p.noindex
@@ -159,7 +178,7 @@ const p200 = pages.filter(p=>p.status===200 && !p.redirected && /html/i.test(p.c
    §68.1: absence/failure in OUR crawl is a fact about the crawl, not about the page. Transient
    statuses (429/5xx/508) are re-probed here ONCE; anything still failing stays reported (fail
    closed), and genuine 404/403/410 are never re-probed. Uses the crawl's own transport. */
-/* POLITE RE-CHECKS (owner safety rule 2026-10-14): the few live re-checks below send the kit's bot
+/* POLITE RE-CHECKS (2026-10-14): the few live re-checks below send the kit's bot
    UA and wait CRAWL_DELAY seconds (default 1) between requests. They only re-check URLs the crawl
    already fetched, so robots.txt allowed them. */
 const BOT_UA = process.env.CRAWL_UA || 'GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)';
@@ -176,7 +195,7 @@ const _recovered = [];
 {
   const {execFileSync} = require('child_process');
   const _px = process.env.CRAWL_PROXY || '';
-  const _ua = BOT_UA;   // the kit's bot UA (owner safety rule 2026-10-14)
+  const _ua = BOT_UA;   // the kit's bot UA (2026-10-14)
   for (const p of _rawErrs){
     if (!_TRANSIENT_ST.has(p.status)) continue;
     let live=null;
@@ -200,7 +219,11 @@ const _recovered = [];
 const BLOCKED_ST = new Set([0,401,403,406,429]);
 const isBlocked = p => p.status==null || BLOCKED_ST.has(p.status);
 const blockedRows = pages.filter(p=>p.status!==200 && isBlocked(p));
-const errs = pages.filter(p=>p.status!==200 && !isBlocked(p));
+/* 2026-10-15: Cloudflare's /cdn-cgi/l/email-protection is a working mailto: for
+   every visitor with JavaScript; a crawler reads 404. Never an error row, never a broken link.
+   Same rule as crawl_transport.is_cf_email_protection. */
+const CF_EMAIL_RE = /\/cdn-cgi\/l\/email-protection/i;
+const errs = pages.filter(p=>p.status!==200 && !isBlocked(p) && !CF_EMAIL_RE.test(p.url||''));
 const reverifiedOK = new Set();   // 2026-10-14 (a client site): URLs a live re-check found working leave the errors table too
 const findings = [];   // {severity,title,detail,urls:[]}
 
@@ -217,7 +240,7 @@ function codeFormsFor(targetUrl, sources){
       const h = (typeof l==='string'?l:l.href)||'';
       /* suffix fallback (a garage-door site, 2026-08-01): when the broken row is the FINAL url of a 301
          chain, links point at the PRE-redirect spelling and the exact match finds nothing —
-         the owner rule ("show the href as written") then silently fails */
+         the "show the href as written" rule then silently fails */
       const hPath = h.split('#')[0].replace(/\/$/,'');
       const tPath = targetUrl.replace(/\/$/,'');
       if ((hPath!==tPath && !hPath.endsWith(tPath.replace(/^https?:\/\/[^/]+/,''))) || typeof l==='string') continue;
@@ -238,7 +261,14 @@ const sidecarText = JSON.stringify(manual);
    copy and gets rewritten (2026-08-05 plain-language pass changed "point to pages that do not
    exist" → "lead to pages that aren't there"), which silently broke this matcher and shipped the
    SAME defect as two findings. Keep this tolerant of future wording changes. */
-const sidecarBroken = manual.find(f=>/do(es)? not exist|doesn'?t exist|aren'?t there|isn'?t there|broken (internal )?link/i.test(f.title||''));
+/* 2026-11-11 (a client site): the FIRST title match won, and "8 free-quote links ... an address that
+   isn't there" (a finding about a subdomain) received the 15 broken-link groups of the real
+   broken-link finding: the 8-link accordion showed 15 more blocks. Among the matching titles, pick the
+   one whose own urls name the most of this crawl's error targets; ties keep the first match. */
+const _brokenCands = manual.filter(f=>/do(es)? not exist|doesn'?t exist|aren'?t there|isn'?t there|broken (internal )?link/i.test(f.title||''));
+const _errSet = errs.map(p=>String(p.url||'').replace(/\/$/,''));
+const _overlap = f=>{ const s=JSON.stringify(f.urls||[]); return _errSet.filter(u=>u && s.includes(u)).length; };
+const sidecarBroken = _brokenCands.slice().sort((a,b)=>_overlap(b)-_overlap(a))[0];
 let brokenTargets = errs.map(p=>({p, src: sourcesOf(p.url)})).filter(x=>x.src.length)
   .filter(x=>!x.p.url.includes('/cdn-cgi/l/email-protection'))
   /* status 0 = OUR transport failed (no HTTP answer at all) and 406 = the origin refused a
@@ -250,15 +280,15 @@ let brokenTargets = errs.map(p=>({p, src: sourcesOf(p.url)})).filter(x=>x.src.le
 /* 🔴 RE-VERIFY BEFORE SHIPPING (2026-08-06, a restoration-company run). checks-to-findings.py has
    re-checked crawl-time non-200s since 2026-07-31 ("a crawl-time 5xx is often a transient
    hiccup") — but THIS file never did, so a transient status shipped as a HIGH "broken internal
-   link" from the builder even when the sidecar had already dropped it. Sucuri 403'd
-   /insurance/supplements/ once mid-crawl; it returned 200 on 7/7 live probes minutes later.
+   link" from the builder even when the sidecar had already dropped it. A firewall answered 403
+   for one page once mid-crawl; it returned 200 on every live probe minutes later.
    Rule 13 (fix the RULE, not the instance): the same re-verification must run in BOTH producers.
    Uses the crawl's own transport env (CRAWL_PROXY/CRAWL_UA) so a WAF'd host is re-probed the same
    way it was crawled. A URL we cannot reach at all stays reported (fail closed). */
 if (brokenTargets.length){
   const {execFileSync} = require('child_process');
   const _px = process.env.CRAWL_PROXY || '';
-  const _ua = BOT_UA;   // the kit's bot UA (owner safety rule 2026-10-14)
+  const _ua = BOT_UA;   // the kit's bot UA (2026-10-14)
   brokenTargets = brokenTargets.filter(x=>{
     let live = null;
     for (let attempt=0; attempt<2 && live===null; attempt++){
@@ -344,7 +374,7 @@ if (mismatch.length) findings.push({severity:'MEDIUM', title:`${mismatch.length}
 
 /* duplicate query-string pages with no canonical */
 const cleanSet = new Set(p200.filter(p=>!p.url.includes('?')).map(p=>p.url.replace(/\/$/,'')));
-/* AUTH/UTILITY ROUTES ARE NOT DUPLICATE CONTENT (clean-agent catch, a client run 2026-08-05).
+/* AUTH/UTILITY ROUTES ARE NOT DUPLICATE CONTENT (a client run 2026-08-05).
    This check fired on a single URL — /wp-login.php?action=lostpassword — and shipped the standard
    "filter, sort option, or add-to-cart button" copy telling the client to add canonical tags. A
    password-reset form is not a duplicate of the login page, is not content, and must never be
@@ -388,7 +418,16 @@ const isShell = p => shellFinding && (
   (!(p.title||'').trim() && !((p.headings||{}).h1||[]).length && (p.word_count||0) < 400)
   || (csrShell && (p.word_count||0) < 200)   // CSR curl-crawl: thin rows are unrendered shells
 );
-const noH1 = p200.filter(p=>!((p.heading_counts||{}).h1) && !noindexed(p) && !isShell(p));
+/* LISTING PAGES (2026-11-16, a client site): category, tag, author and paged list pages are
+   lists of links out to posts. A missing headline or description there matters little;
+   the concern is that the page is light on text (the verifier writes that finding, with the fix:
+   pull a longer preview of each post). Counting them here repeated the same 54 category pages in the
+   no-H1 and no-meta-description findings. */
+const isListing = p => { let u=''; try { u=new URL(p.url).pathname; } catch(e) { u=String(p.url||''); }
+  return /\/(category|tag|author)\//i.test(u) || /\/page\/\d+\/?$/i.test(u); };
+const _listingN = p200.filter(p=>isListing(p) && !noindexed(p)).length;
+if (_listingN) console.log(`listing pages (category/tag/author/paged) left out of the no-H1 and no-meta-description findings: ${_listingN}`);
+const noH1 = p200.filter(p=>!((p.heading_counts||{}).h1) && !noindexed(p) && !isShell(p) && !isListing(p));
 // EXTRACTION-GAP GUARD (a client site, 2026-08-04): page builders like Elementor emit the H1 in markup the
 // raw-HTML crawler sometimes doesn't parse, so it records h1:null on nearly every page while the H1
 // is plainly present live. When the missing-H1 rate is very high AND some pages DID yield an H1
@@ -402,13 +441,13 @@ if (noH1.length && h1ExtractionGap) findings.push({severity:'MEDIUM',
   detail:`Our crawler read no H1 headline on ${noH1.length} of ${p200.length} pages. That rate is high enough that it may be a reading limitation on our side rather than a real gap: some page builders (e.g. Elementor) place the H1 in markup our raw-HTML crawl doesn't always capture, and a few of your pages DID return an H1, which shows the site uses them. Before treating this as a sitewide fix, open two or three of the listed pages and check whether a large headline is actually present. Where it genuinely is missing, add one clear H1 per page; where it's present, this is a crawl artifact you can ignore.`,
   urls: noH1.map(p=>withProv(p))});
 else if (noH1.length) findings.push({severity:'MEDIUM', title:`${noH1.length} page${noH1.length>1?'s':''} missing a main headline (H1)`,
-  detail:'Every page should have one main text headline (H1). These pages load fine but have none in their HTML — usually listing/pagination templates. "Found on" shows which pages link to each.',
+  detail:'These pages have no main text headline (H1) at all. They load fine. (Category, tag and paged list pages are left out: on a list page a missing headline is not the concern.) "Found on" shows which pages link to each.',
   urls: noH1.map(p=>withProv(p))});
 // Only SELF-CANONICAL pages own their meta description — a row whose canonical points elsewhere is
 // a duplicate whose snippet belongs to the target (a Shopify store 2026-09-22: 97 of 124 'missing' were
 // Shopify collection-scoped product copies). Mirrors check 8's canonicalised-row exclusion.
 const selfCanon = p => { const c=(p.canonical||'').replace(/\/$/,''); return !c || c===p.url.replace(/\/$/,'') || c===p.url.split('?')[0].replace(/\/$/,''); };
-const noMd = p200.filter(p=>!p.meta_description && !noindexed(p) && !isShell(p) && selfCanon(p));
+const noMd = p200.filter(p=>!p.meta_description && !noindexed(p) && !isShell(p) && selfCanon(p) && !isListing(p));
 if (noMd.length) findings.push({severity:'MEDIUM',
   /* A cleaning-company run 2026-08-07: the verb and pronoun were not pluralised with the noun, so a
      single-page case shipped as "1 page don't tell Google ... underneath them". Client-facing
@@ -544,7 +583,7 @@ function findingCard(f){
      a roofing site 2026-07-31: "1 link…" wore a "5 URLs" chip and read as a contradiction */
   const isSubject = u => typeof u === 'object' ? true : /^(https?:\/\/|\/)/.test(String(u).trim());
   const total = urls.filter(isSubject).length || (urls.length + groups.reduce((a,g)=>a+g.urls.length,0));
-  /* WALK-THROUGH BODY (owner directive 2026-08-05). The reader knows their business, not DNS,
+  /* WALK-THROUGH BODY (2026-08-05). The reader knows their business, not DNS,
      hosting, files, code, URLs or linking. A finding must not state a conclusion — it must walk
      them through seeing it themselves: what's happening → open this exact address → what you'll
      see when you do → why it matters → how to fix it. Findings that supply the structured fields
@@ -638,24 +677,37 @@ const perfTable = Object.keys(lh).length? `<table class="perf"><tr><th>Tier</th>
   </table><p class="muted">Targets: LCP&lt;2.5s · FCP&lt;1.8s · TBT&lt;200ms · CLS&lt;0.1. Lighthouse default = mobile Slow-4G.</p>${perfNote?`<p class=pnote>${esc(perfNote)}</p>`:''}`:'';
 
 /* ---- raw recursive (external_links removed per report spec) ---- */
-const RAW = Object.assign({}, D); delete RAW.external_links;
+/* The exact version of the server's software never goes in a client document (it hands an attacker a list of known
+   holes): the header keeps the name only. audit-lib/crawl_export.py does the same for the download. */
+const VERSION_HEADERS = ['server', 'x-powered-by', 'x-generator', 'x-aspnet-version', 'x-aspnetmvc-version'];
+const noVersion = v => Array.isArray(v) ? v.map(noVersion)
+  : (String(v).replace(/(^|[\/\s;,(-])v?\d[\w.+~-]*/g, '$1').replace(/\/(?=\s|$|[;,)])/g, '').replace(/\s+/g, ' ').trim() || 'present');
+const hideVersions = p => { if (!p || !p.resp_headers || typeof p.resp_headers !== 'object') return p;
+  const h = Object.assign({}, p.resp_headers);
+  for (const k of Object.keys(h)) if (VERSION_HEADERS.includes(k.toLowerCase()) && h[k] != null) h[k] = noVersion(h[k]);
+  return Object.assign({}, p, {resp_headers: h}); };
+const RAW = Object.assign({}, D, {pages: (D.pages||[]).map(hideVersions)}); delete RAW.external_links;
 /* The Raw tab used to render the ENTIRE crawl JSON as nested HTML tables — on a big site
    (one client site: 426 pages / 12.8MB / 35k images) that is a multi-million-node DOM that hangs or
-   CRASHES the browser tab when clicked (owner 2026-08-04). For large crawls, do NOT inline it:
+   CRASHES the browser tab when clicked (2026-08-04). For large crawls, do NOT inline it:
    write the full JSON to a sibling file and link it, and show only a compact summary. */
 const RAW_PAGES = (RAW.pages||[]).length;
 const RAW_BYTES = Buffer.byteLength(JSON.stringify(D));
 const RAW_HEAVY = RAW_PAGES > 60 || RAW_BYTES > 2_000_000;
 let rawPane;
 if (RAW_HEAVY) {
-  const jsonName = path.basename(outPath).replace(/\.html$/, '') + '-raw.json';
-  if (!AS_MD) try { fs.writeFileSync(path.join(path.dirname(outPath), jsonName), JSON.stringify(D)); } catch(e){}
+  /* 2026-10-15: the builder used to write site-audit-raw.json (a full copy of the
+     crawl, up to 9 MB) into the case folder, and publish-run.sh never published it, so this link was
+     dead on every big published report. Now nothing is written here: publish-run.sh and audit.sh
+     write ONE gzipped copy of the crawl to <slug>-site-audit-raw.json.gz next to the page. */
+  const jsonName = `${runSlug}-site-audit-raw.json.gz`;
   const sizeMB = (RAW_BYTES/1048576).toFixed(1);
   rawPane = `<div class=sec><h3>Raw crawl data</h3>
     <p>This crawl covers <b>${RAW_PAGES.toLocaleString()} pages</b> (${sizeMB} MB of data). Rendering
     that much on this page would freeze or crash your browser, so it is provided as a download
     instead.</p>
-    <p style="margin-top:10px"><a href="${esc(jsonName)}" download><b>⬇ Download the full crawl data (JSON, ${sizeMB} MB)</b></a></p>
+    <p style="margin-top:10px"><a href="${esc(jsonName)}" download><b>⬇ Download the full crawl data (gzipped JSON, ${sizeMB} MB unpacked)</b></a></p>
+    <!-- crawl-data-source: ${esc(CRAWL_SRC)} sha256=${CRAWL_SHA} -->
     <p class=muted style="margin-top:10px">Everything you need to act on is in the <b>Audit</b> tab.
     The JSON is the complete per-page technical export for developers.</p></div>`;
 } else {
@@ -669,7 +721,7 @@ function rraw(v){ if(v==null||v===''||(Array.isArray(v)&&!v.length))return '<spa
 const nErr = errs.filter(q=>!reverifiedOK.has(q.url)).length;
 /* "What we could not check" (2026-10-14, research lesson + a client site): declared skipped steps first,
    then addresses that refused our checker. Unknown is said out loud, never shown as an error or a pass. */
-/* PARTIAL REPORT (owner safety rule 2026-10-14): never a fake complete report. Any of these makes
+/* PARTIAL REPORT (2026-10-14): never a fake complete report. Any of these makes
    the report PARTIAL: steps not measured, things the run could not check, a sidecar "partial"
    reason, robots.txt blocking pages or not answering, the page cap, an unfinished crawl, or
    addresses that refused our checker. The reasons go in a banner at the top and in the title. */
@@ -681,7 +733,9 @@ if (s.robots_txt === 'unreachable') partialReasons.push('the site\'s robots.txt 
 if (D.partial || s.partial) partialReasons.push('the crawl did not finish');
 if (s.page_cap_hit) partialReasons.push(`the crawl stopped at the ${s.max_pages || ''}-page limit`.replace(' -page', ' page'));
 if (nRobots) partialReasons.push(`the site's robots.txt asked us not to read ${nRobots} page${nRobots>1?'s':''}`);
-if (notMeasured.length) partialReasons.push('not measured: ' + notMeasured.map(n => n.what || n.step).join(', '));
+/* an entry marked minor (a locked-down WordPress user list) is listed, but does not make the report PARTIAL */
+const _nmMajor = notMeasured.filter(n => !n.minor);
+if (_nmMajor.length) partialReasons.push('not measured: ' + _nmMajor.map(n => n.what || n.step).join(', '));
 if (couldNotCheck.length) partialReasons.push('could not check: ' + couldNotCheck.map(n => n.what || n.step).join(', '));
 if (blockedRows.length) partialReasons.push(`${blockedRows.length} address${blockedRows.length>1?'es':''} refused our checker`);
 const PARTIAL = partialReasons.length > 0;
@@ -701,6 +755,53 @@ const notCheckedHtml = (notMeasured.length || couldNotCheck.length || blockedRow
   ${nRobots?`<div class=nm><b>${nRobots} page${nRobots>1?'s':''} we were asked not to read</b> — the site's robots.txt tells crawlers to stay out, and we obey it. These pages were not checked.${robotsBlocked.length?ulist(robotsBlocked.map(p=>rel(p.url))):''}</div>`:''}
   ${blockedRows.length?`<div class=nm><b>${blockedRows.length} address${blockedRows.length>1?'es':''} refused our checker</b> — the site's security answered "Forbidden" or "too many requests", or did not answer. A real visitor may see these pages fine, so we do not call them broken.${ulist(blockedRows.map(p=>`${rel(p.url)}  (${p.status==null?'no answer':p.status})`))}</div>`:''}
 </div>` : '';
+/* TECHNICAL CHECKLIST: every CLIENT-audience rule of <case>/rules.json (rules/run.py, step 2a)
+   with pass / problem / warning / not measured and its counts. Operator rules never appear here. The file
+   sits beside the output page; one made from a different crawl than this page is not shown (warned). */
+let checklistHtml = ''; const checklistMd = [];   // the HTML section and its Markdown twin
+{ const rf = path.join(path.dirname(outPath), 'rules.json');
+  if (fs.existsSync(rf)) { try {
+    const RJ = JSON.parse(fs.readFileSync(rf, 'utf8'));
+    const sameCrawl = !RJ.crawl || path.basename(String(RJ.crawl)) === path.basename(dataPath);
+    if (!sameCrawl) console.error(`checklist: ${rf} was made from ${path.basename(String(RJ.crawl))}, not ${path.basename(dataPath)}; not shown (re-run rules/run.py)`);
+    /* the Accessibility rules get their own table under an "Accessibility" heading (most of them judge
+       a sample of rendered pages; each row's count says of how many) */
+    const allClient = (RJ.rules || []).filter(r => r.audience === 'client');
+    const rows = allClient.filter(r => r.category !== 'Accessibility');
+    const a11yRows = allClient.filter(r => r.category === 'Accessibility');
+    if (sameCrawl && RJ.run_status !== 'ok') {
+      checklistHtml = `<div class=sec><h3>Technical checklist</h3><p class=muted>Not measured on this run: our rule check could not read the crawl.</p></div>`;
+      checklistMd.push({head: 'Technical checklist', counts: 'Not measured on this run: our rule check could not read the crawl.', rows: []});
+    } else if (sameCrawl && (rows.length || a11yRows.length)) {
+      const lab = {pass:['Pass','s200'], fail:['Problem found','HIGH'], warn:['Worth a look','MEDIUM'], not_measured:['Not measured','NOTE']};
+      const plainWhy = w => String(w||'').replace(/\s*\(made before extract schema \d+\)/g, '');
+      const cnt = r => r.status === 'not_measured' ? '<span class=muted>—</span>'
+        : (r.checked ? `${(r.affected||0).toLocaleString('en-US')} of ${(r.checked||0).toLocaleString('en-US')}` : '<span class=muted>nothing to check</span>');
+      const note = r => r.status === 'not_measured' ? esc(plainWhy(r.why_not_measured))
+        : (r.status === 'pass' ? esc(r.note || '') : esc((r.examples||[]).slice(0,3).map(x => rel(x.url) + (x.note ? ` (${x.note})` : '')).join(' · ')) + ((r.affected||0) > 3 ? ` <span class=muted>and ${(r.affected-3).toLocaleString('en-US')} more</span>` : ''));
+      const ord = {fail:0, warn:1, not_measured:2, pass:3};
+      const table = (rs, head) => {
+        const sorted = rs.slice().sort((a,b) => (ord[a.status]??9) - (ord[b.status]??9));
+        const n = s => rs.filter(r => r.status === s).length;
+        return `<div class=sec><h3>${head}</h3>
+  <details class=grp><summary><span class=gt>${n('pass')} pass · ${n('fail')} problem${n('fail')!==1?'s':''} · ${n('warn')} worth a look · ${n('not_measured')} not measured</span></summary><div class=grpb>
+  <table class=perf><tr><th>What we checked</th><th>Result</th><th>Affected</th><th>Details</th></tr>
+  ${sorted.map(r => `<tr><td><b>${esc(r.name)}</b><div class=muted style="font-size:.8rem">${esc(r.checks||'')}</div></td><td><span class="sev ${lab[r.status]?lab[r.status][1]:'NOTE'}">${lab[r.status]?lab[r.status][0]:esc(r.status)}</span></td><td>${cnt(r)}</td><td style="font-size:.82rem;word-break:break-word">${note(r)}</td></tr>`).join('')}
+  </table></div></details></div>`;
+      };
+      /* Markdown: the counts, then only the rules that found something (a 300-row table helps nobody in a text file) */
+      const mdPart = (rs, head) => { const n = st => rs.filter(r => r.status === st).length;
+        checklistMd.push({head, counts: `${n('pass')} pass · ${n('fail')} problem${n('fail')!==1?'s':''} · ${n('warn')} worth a look · ${n('not_measured')} not measured`,
+          rows: rs.filter(r => r.status === 'fail' || r.status === 'warn').sort((a,b) => ord[a.status] - ord[b.status])
+            .map(r => ({name: r.name, result: lab[r.status][0], affected: `${r.affected||0} of ${r.checked||0}`,
+                        examples: (r.examples||[]).slice(0,3).map(x => x.url)}))}); };
+      if (rows.length) mdPart(rows, `Technical checklist (${rows.length} checks)`);
+      if (a11yRows.length) mdPart(a11yRows, `Accessibility (${a11yRows.length} checks, most on a sample of pages)`);
+      checklistHtml = (rows.length ? table(rows, `Technical checklist <span class=muted>(${rows.length} checks of how Google reaches and reads your pages)</span>`) : '')
+        + (a11yRows.length ? table(a11yRows, `Accessibility <span class=muted>(${a11yRows.length} checks; most on a sample of pages our browser opened at phone width, the count says of how many)</span>`) : '');
+    }
+  } catch (e) { console.error(`checklist: ${rf} not readable (${e.message}); section left out`); } }
+}
 /* Book-a-call box: OFF unless CTA_URL is set (CTA_TEL adds a phone button, CTA_TEL_TXT its label).
    When shown it sits above the findings and again at the bottom. REPORT_BRAND is the footer text. */
 const CTA_URL = process.env.CTA_URL || '';
@@ -799,6 +900,7 @@ ${PARTIAL?`<div class=partial role=alert>${esc(partialText)}</div>`:''}
   <div class=sec><h3>What needs fixing <span class=muted>(${allFindings.length} finding${allFindings.length!==1?'s':''} — click each to expand)</span></h3>
    ${allFindings.map(findingCard).join('')||'<span class=muted>No issues found.</span>'}</div>
   ${notCheckedHtml}
+  ${checklistHtml}
   ${errSections?`<div class=sec><h3>Errors by status code <span class=muted>(every non-200 URL, with the pages that link to it)</span></h3>${errSections}</div>`:''}
   <div class=sec><h3>All pages</h3>
    <details class=grp><summary><span class=gt>Pages by site section</span><span class=cnt>${p200.length} pages</span></summary><div class=grpb>${pageSections}</div></details></div>
@@ -884,6 +986,11 @@ function writeMarkdown(){
       }
       L.push('');
     }
+  }
+  for (const c of checklistMd) {
+    L.push(`## ${mdEsc(c.head)}`, '', mdEsc(c.counts), '');
+    if (c.rows.length) L.push('| What we checked | Result | Affected | Examples |', '|---|---|---|---|',
+      ...c.rows.map(r => `| ${mdEsc(r.name)} | ${r.result} | ${r.affected} | ${r.examples.map(u => code(rel(u)).replace(/\|/g, '\\|')).join(' · ')} |`), '');
   }
   if (Object.keys(lh).length) {
     L.push('## Page-load performance (reference, not a priority fix)', '', '| Tier | Score | LCP | FCP | TBT | CLS |', '|---|---|---|---|---|---|');

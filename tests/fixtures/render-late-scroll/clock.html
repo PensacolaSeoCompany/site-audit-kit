@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset=utf-8><title>clock page</title></head><body><header><a href="/">Home</a> <a href="/about/">About</a></header><main><h1>Heading for clock</h1>
+<p>Filler paragraph number 1 talks about roofing services in plain words.</p>
+<p>Filler paragraph number 2 talks about roofing services in plain words.</p>
+<p>Filler paragraph number 3 talks about roofing services in plain words.</p>
+<p id=clk>Local time 10:00:00 in Springfield today</p><p id=cnt>1200 happy customers served so far</p><script>let c=1200,s=0;setInterval(()=>{s++;c+=3;document.getElementById('clk').textContent='Local time 10:00:'+String(s%60).padStart(2,'0')+' in Springfield today';document.getElementById('cnt').textContent=c+' happy customers served so far';},1000);</script>
+</main><footer><a href="/privacy/">Privacy</a></footer></body></html>

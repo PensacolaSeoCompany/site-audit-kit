@@ -1,0 +1,1717 @@
+{
+ "schema": "render.v1",
+ "tool": "render-check.py",
+ "seed": "https://renderbad.example/",
+ "generated": "2026-12-06T12:20:00Z",
+ "complete": true,
+ "transport": {
+  "crawl_proxy": false,
+  "chrome_direct": false
+ },
+ "phone": {
+  "max": 10,
+  "budget_s": 240.0,
+  "used_s": 12.0,
+  "done": 12,
+  "stopped": null
+ },
+ "pages": [
+  {
+   "url": "https://renderbad.example/r-empty",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "",
+    "description": "",
+    "has_description": false,
+    "h1": [],
+    "h1_n": 0,
+    "canonical": "",
+    "has_canonical": false,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "",
+    "description": "",
+    "has_description": false,
+    "h1": [],
+    "h1_n": 0,
+    "canonical": "",
+    "has_canonical": false,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-empty",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "",
+    "description": "",
+    "has_description": false,
+    "h1": [],
+    "h1_n": 0,
+    "canonical": "",
+    "has_canonical": false,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-empty",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-title",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Raw title",
+    "description": "About /r-title",
+    "has_description": true,
+    "h1": [
+     "Heading /r-title"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-title",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Rewritten by a script",
+    "description": "About /r-title",
+    "has_description": true,
+    "h1": [
+     "Heading /r-title"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-title",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-title",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Rewritten by a script",
+    "description": "About /r-title",
+    "has_description": true,
+    "h1": [
+     "Heading /r-title"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-title",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-title",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-canon",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-canon",
+    "description": "About /r-canon",
+    "has_description": true,
+    "h1": [
+     "Heading /r-canon"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-canon",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-canon",
+    "description": "About /r-canon",
+    "has_description": true,
+    "h1": [
+     "Heading /r-canon"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/other",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-canon",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-canon",
+    "description": "About /r-canon",
+    "has_description": true,
+    "h1": [
+     "Heading /r-canon"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/other",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-canon",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-noindex",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-noindex",
+    "description": "About /r-noindex",
+    "has_description": true,
+    "h1": [
+     "Heading /r-noindex"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-noindex",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-noindex",
+    "description": "About /r-noindex",
+    "has_description": true,
+    "h1": [
+     "Heading /r-noindex"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-noindex",
+    "has_canonical": true,
+    "robots": [
+     "noindex, follow"
+    ],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-noindex",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-noindex",
+    "description": "About /r-noindex",
+    "has_description": true,
+    "h1": [
+     "Heading /r-noindex"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-noindex",
+    "has_canonical": true,
+    "robots": [
+     "noindex, follow"
+    ],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-noindex",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-desc",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-desc",
+    "description": "About /r-desc",
+    "has_description": true,
+    "h1": [
+     "Heading /r-desc"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-desc",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-desc",
+    "description": "A description written by a script",
+    "has_description": true,
+    "h1": [
+     "Heading /r-desc"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-desc",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-desc",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-desc",
+    "description": "A description written by a script",
+    "has_description": true,
+    "h1": [
+     "Heading /r-desc"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-desc",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-desc",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-h1",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-h1",
+    "description": "About /r-h1",
+    "has_description": true,
+    "h1": [
+     "Heading /r-h1"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-h1",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-h1",
+    "description": "About /r-h1",
+    "has_description": true,
+    "h1": [
+     "Typed by a script"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-h1",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-h1",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-h1",
+    "description": "About /r-h1",
+    "has_description": true,
+    "h1": [
+     "Typed by a script"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-h1",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-h1",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-csr",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "CSR",
+   "words_ratio": 0.02,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 12,
+   "words_rendered": 640,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-csr",
+    "description": "About /r-csr",
+    "has_description": true,
+    "h1": [
+     "Heading /r-csr"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-csr",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 12,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-csr",
+    "description": "About /r-csr",
+    "has_description": true,
+    "h1": [
+     "Heading /r-csr"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-csr",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 640,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-csr",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-csr",
+    "description": "About /r-csr",
+    "has_description": true,
+    "h1": [
+     "Heading /r-csr"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-csr",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 640,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-csr",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-links",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-links",
+    "description": "About /r-links",
+    "has_description": true,
+    "h1": [
+     "Heading /r-links"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-links",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-links",
+    "description": "About /r-links",
+    "has_description": true,
+    "h1": [
+     "Heading /r-links"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-links",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 40,
+    "links_internal": 40,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-links",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-links",
+    "description": "About /r-links",
+    "has_description": true,
+    "h1": [
+     "Heading /r-links"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-links",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 40,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-links",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-console",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-console",
+    "description": "About /r-console",
+    "has_description": true,
+    "h1": [
+     "Heading /r-console"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-console",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-console",
+    "description": "About /r-console",
+    "has_description": true,
+    "h1": [
+     "Heading /r-console"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-console",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-console",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 1,
+     "errors": 2,
+     "samples": [
+      "uncaught: TypeError: x is undefined"
+     ]
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-console",
+    "description": "About /r-console",
+    "has_description": true,
+    "h1": [
+     "Heading /r-console"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-console",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-console",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 1,
+     "errors": 2,
+     "samples": [
+      "uncaught: TypeError: x is undefined"
+     ]
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-failed",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-failed",
+    "description": "About /r-failed",
+    "has_description": true,
+    "h1": [
+     "Heading /r-failed"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-failed",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-failed",
+    "description": "About /r-failed",
+    "has_description": true,
+    "h1": [
+     "Heading /r-failed"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-failed",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-failed",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 3,
+     "failed": [
+      {
+       "url": "https://renderbad.example/js/app.js",
+       "type": "Script",
+       "status": 404,
+       "error": null
+      },
+      {
+       "url": "https://fonts.other.example/x.woff2",
+       "type": "Font",
+       "status": null,
+       "error": "net::ERR_NAME_NOT_RESOLVED"
+      },
+      {
+       "url": "https://renderbad.example/js/vendor.js",
+       "type": "Script",
+       "status": 429,
+       "error": null
+      }
+     ],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-failed",
+    "description": "About /r-failed",
+    "has_description": true,
+    "h1": [
+     "Heading /r-failed"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-failed",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-failed",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-redirects",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-redirects",
+    "description": "About /r-redirects",
+    "has_description": true,
+    "h1": [
+     "Heading /r-redirects"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-redirects",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-redirects",
+    "description": "About /r-redirects",
+    "has_description": true,
+    "h1": [
+     "Heading /r-redirects"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-redirects",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-redirects",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 1,
+     "failed": [
+      {
+       "url": "https://renderbad.example/img/missing.png",
+       "type": "Image",
+       "status": 404,
+       "error": null
+      }
+     ],
+     "redirected_n": 3,
+     "redirected": [
+      {
+       "url": "https://renderbad.example/css/c.css",
+       "type": "Stylesheet",
+       "status": 200,
+       "error": null,
+       "loop": false,
+       "hops": [
+        {
+         "url": "https://renderbad.example/css/a.css",
+         "status": 301
+        },
+        {
+         "url": "https://renderbad.example/css/b.css",
+         "status": 301
+        }
+       ]
+      },
+      {
+       "url": "https://renderbad.example/img/missing.png",
+       "type": "Image",
+       "status": 404,
+       "error": null,
+       "loop": false,
+       "hops": [
+        {
+         "url": "https://renderbad.example/img/gone.png",
+         "status": 301
+        }
+       ]
+      },
+      {
+       "url": "https://renderbad.example/img/loop.png",
+       "type": "Image",
+       "status": null,
+       "loop": true,
+       "error": "net::ERR_TOO_MANY_REDIRECTS",
+       "hops": [
+        {
+         "url": "https://renderbad.example/img/loop.png",
+         "status": 302
+        },
+        {
+         "url": "https://renderbad.example/img/loop2.png",
+         "status": 302
+        }
+       ]
+      }
+     ]
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Page /r-redirects",
+    "description": "About /r-redirects",
+    "has_description": true,
+    "h1": [
+     "Heading /r-redirects"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-redirects",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-redirects",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 200,
+    "overlays": []
+   }
+  },
+  {
+   "url": "https://renderbad.example/r-phone",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 3.1,
+   "raw": {
+    "title": "Page /r-phone",
+    "description": "About /r-phone",
+    "has_description": true,
+    "h1": [
+     "Heading /r-phone"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-phone",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization",
+     "Product"
+    ]
+   },
+   "desktop": {
+    "title": "Page /r-phone",
+    "description": "About /r-phone",
+    "has_description": true,
+    "h1": [
+     "Heading /r-phone"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/r-phone",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization",
+     "Product"
+    ],
+    "final_url": "https://renderbad.example/r-phone",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    }
+   },
+   "phone": {
+    "title": "Phone title",
+    "description": "About /r-phone",
+    "has_description": true,
+    "h1": [
+     "Heading /r-phone"
+    ],
+    "h1_n": 1,
+    "canonical": "https://renderbad.example/m/r-phone",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 0,
+    "links_internal": 0,
+    "words": 100,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://renderbad.example/r-phone",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 300,
+     "read_ms": 5000,
+     "budget_spent": true
+    },
+    "viewport_width": 412,
+    "scroll_width": 800,
+    "inner_width": 412,
+    "scroll_x": 388,
+    "wide": [
+     {
+      "right": 800,
+      "el": "table.prices"
+     }
+    ],
+    "text_chars": 1000,
+    "small_chars": 700,
+    "overlays": [
+     {
+      "el": "div#promo",
+      "cover": 0.8,
+      "label": "Get 10% off Sign up now"
+     }
+    ]
+   }
+  }
+ ]
+}

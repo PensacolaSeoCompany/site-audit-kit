@@ -1,0 +1,2765 @@
+{
+ "site": "markupgood.example",
+ "seed": "https://markupgood.example/",
+ "pages_crawled": 12,
+ "extract_schema": 4,
+ "extract_oids": [
+  "20261206T120000Z-b2fixture"
+ ],
+ "max_pages": 1000,
+ "stage_counters": {
+  "stage4.rows": 12
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "_doc": "Fixture: every Structured Data / HTML Validation / Content rule passes (tests/test_rules_markup_content.py; written by make-fixtures.py).",
+ "pages": [
+  {
+   "url": "https://markupgood.example/",
+   "final_url": "https://markupgood.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/",
+   "canonical_all": [
+    "https://markupgood.example/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about home | Good Plumbing",
+   "title_outside_svg": "Page about home | Good Plumbing",
+   "meta_description": "What you get on / from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /"
+    ],
+    "h2": [
+     "Section one of /",
+     "Section two of /"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "Plumber",
+    "BreadcrumbList",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       },
+       "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://markupgood.example/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+       }
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about home | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on / from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "5494a43e4cfa1ff2",
+   "text_simhash": "2f7c904c44d63ef8",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/a/",
+   "final_url": "https://markupgood.example/a/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/a/",
+   "canonical_all": [
+    "https://markupgood.example/a/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/a/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about a | Good Plumbing",
+   "title_outside_svg": "Page about a | Good Plumbing",
+   "meta_description": "What you get on /a/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /a/"
+    ],
+    "h2": [
+     "Section one of /a/",
+     "Section two of /a/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "Plumber",
+    "BreadcrumbList",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about a | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /a/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "18ff5515ca0e9c03",
+   "text_simhash": "6433a9f2fc55af6e",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/b/",
+   "final_url": "https://markupgood.example/b/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/b/",
+   "canonical_all": [
+    "https://markupgood.example/b/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/b/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about b | Good Plumbing",
+   "title_outside_svg": "Page about b | Good Plumbing",
+   "meta_description": "What you get on /b/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /b/"
+    ],
+    "h2": [
+     "Section one of /b/",
+     "Section two of /b/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "Plumber",
+    "BreadcrumbList",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "b"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about b | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /b/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "2f8b41f62a9f1ff1",
+   "text_simhash": "b4127143fb446904",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/c/",
+   "final_url": "https://markupgood.example/c/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/c/",
+   "canonical_all": [
+    "https://markupgood.example/c/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/c/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about c | Good Plumbing",
+   "title_outside_svg": "Page about c | Good Plumbing",
+   "meta_description": "What you get on /c/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /c/"
+    ],
+    "h2": [
+     "Section one of /c/",
+     "Section two of /c/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "Plumber",
+    "BreadcrumbList",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "c"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about c | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /c/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "476237edff47e568",
+   "text_simhash": "2f0402f1757a4c69",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/blog/2026/fix-a-leak/",
+   "final_url": "https://markupgood.example/blog/2026/fix-a-leak/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/blog/2026/fix-a-leak/",
+   "canonical_all": [
+    "https://markupgood.example/blog/2026/fix-a-leak/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/blog/2026/fix-a-leak/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about blog/2026/fix-a-leak | Good Plumbing",
+   "title_outside_svg": "Page about blog/2026/fix-a-leak | Good Plumbing",
+   "meta_description": "What you get on /blog/2026/fix-a-leak/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /blog/2026/fix-a-leak/"
+    ],
+    "h2": [
+     "Section one of /blog/2026/fix-a-leak/",
+     "Section two of /blog/2026/fix-a-leak/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "BlogPosting",
+    "BreadcrumbList",
+    "Plumber",
+    "WebSite"
+   ],
+   "internal_links": [
+    {
+     "href": "https://markupgood.example/a/",
+     "anchor": "a",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://markupgood.example/a/",
+     "anchor": "a",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://markupgood.example/a/",
+     "anchor": "a",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://markupgood.example/a/",
+     "anchor": "a",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://markupgood.example/a/",
+     "anchor": "a",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "blog/2026/fix-a-leak"
+        }
+       ]
+      },
+      {
+       "@type": "BlogPosting",
+       "headline": "Fix a leak",
+       "author": {
+        "@type": "Person",
+        "name": "Ann"
+       },
+       "datePublished": "2026-01-05",
+       "dateModified": "2026-02-01T09:30:00+00:00",
+       "image": "https://markupgood.example/leak.jpg",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about blog/2026/fix-a-leak | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /blog/2026/fix-a-leak/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "2fdbbb590f0b5b7b",
+   "text_simhash": "df5230610b9ae1bb",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": "2026-01-05",
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/product/",
+   "final_url": "https://markupgood.example/product/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/product/",
+   "canonical_all": [
+    "https://markupgood.example/product/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/product/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about product | Good Plumbing",
+   "title_outside_svg": "Page about product | Good Plumbing",
+   "meta_description": "What you get on /product/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /product/"
+    ],
+    "h2": [
+     "Section one of /product/",
+     "Section two of /product/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Plumber",
+    "Product",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "product"
+        }
+       ]
+      },
+      {
+       "@type": "Product",
+       "name": "Valve",
+       "offers": {
+        "@type": "Offer",
+        "price": "19.00",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+       }
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about product | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /product/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "0fe98ba5e938f04a",
+   "text_simhash": "8464751cabf3fded",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/video/",
+   "final_url": "https://markupgood.example/video/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/video/",
+   "canonical_all": [
+    "https://markupgood.example/video/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/video/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about video | Good Plumbing",
+   "title_outside_svg": "Page about video | Good Plumbing",
+   "meta_description": "What you get on /video/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /video/"
+    ],
+    "h2": [
+     "Section one of /video/",
+     "Section two of /video/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Plumber",
+    "VideoObject",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "video"
+        }
+       ]
+      },
+      {
+       "@type": "VideoObject",
+       "name": "How to",
+       "thumbnailUrl": "https://markupgood.example/t.jpg",
+       "uploadDate": "2026-01-01",
+       "duration": "PT1M30S"
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about video | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /video/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "7f56d12d1b272f3b",
+   "text_simhash": "da2d95c49159ea8c",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/event/",
+   "final_url": "https://markupgood.example/event/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/event/",
+   "canonical_all": [
+    "https://markupgood.example/event/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/event/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about event | Good Plumbing",
+   "title_outside_svg": "Page about event | Good Plumbing",
+   "meta_description": "What you get on /event/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /event/"
+    ],
+    "h2": [
+     "Section one of /event/",
+     "Section two of /event/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Event",
+    "Plumber",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "event"
+        }
+       ]
+      },
+      {
+       "@type": "Event",
+       "name": "Open day",
+       "startDate": "2026-05-01",
+       "location": {
+        "@type": "Place",
+        "name": "Shop"
+       }
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about event | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /event/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "df778d39e9f32e09",
+   "text_simhash": "4eabacefabc8bed1",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/faq/",
+   "final_url": "https://markupgood.example/faq/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/faq/",
+   "canonical_all": [
+    "https://markupgood.example/faq/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/faq/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about faq | Good Plumbing",
+   "title_outside_svg": "Page about faq | Good Plumbing",
+   "meta_description": "What you get on /faq/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /faq/"
+    ],
+    "h2": [
+     "Section one of /faq/",
+     "Section two of /faq/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "BreadcrumbList",
+    "FAQPage",
+    "Plumber",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "faq"
+        }
+       ]
+      },
+      {
+       "@type": "FAQPage",
+       "mainEntity": [
+        {
+         "@type": "Question",
+         "name": "Do you?",
+         "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes."
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about faq | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /faq/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "49eb2960833b5ef5",
+   "text_simhash": "fd62abe0c493ad86",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/about/",
+   "final_url": "https://markupgood.example/about/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/about/",
+   "canonical_all": [
+    "https://markupgood.example/about/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/about/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about about | Good Plumbing",
+   "title_outside_svg": "Page about about | Good Plumbing",
+   "meta_description": "What you get on /about/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /about/"
+    ],
+    "h2": [
+     "Section one of /about/",
+     "Section two of /about/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "BreadcrumbList",
+    "Organization",
+    "Plumber",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "about"
+        }
+       ]
+      },
+      {
+       "@type": "Organization",
+       "@id": "https://parent.example/#org",
+       "name": "Parent Co",
+       "logo": "https://parent.example/l.png",
+       "url": "https://parent.example/",
+       "sameAs": [
+        "https://x.com/parent"
+       ]
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about about | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /about/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "b1e1b5cd1ded93e5",
+   "text_simhash": "8bb82e7b60e4c7ca",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/micro/",
+   "final_url": "https://markupgood.example/micro/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/micro/",
+   "canonical_all": [
+    "https://markupgood.example/micro/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/micro/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about micro | Good Plumbing",
+   "title_outside_svg": "Page about micro | Good Plumbing",
+   "meta_description": "What you get on /micro/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /micro/"
+    ],
+    "h2": [
+     "Section one of /micro/",
+     "Section two of /micro/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [],
+   "jsonld_data": [],
+   "microdata_types": [
+    "BreadcrumbList",
+    "LocalBusiness"
+   ],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": 2,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about micro | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /micro/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "f92a85c5b6247947",
+   "text_simhash": "be9f4dfacd0c7320",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": false,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  },
+  {
+   "url": "https://markupgood.example/vue-app/",
+   "final_url": "https://markupgood.example/vue-app/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://markupgood.example/vue-app/",
+   "canonical_all": [
+    "https://markupgood.example/vue-app/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://markupgood.example/vue-app/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page about vue-app | Good Plumbing",
+   "title_outside_svg": "Page about vue-app | Good Plumbing",
+   "meta_description": "What you get on /vue-app/ from Good Plumbing.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Heading for /vue-app/"
+    ],
+    "h2": [
+     "Section one of /vue-app/",
+     "Section two of /vue-app/"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 600,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 12
+   },
+   "jsonld_types": [
+    "Plumber",
+    "BreadcrumbList",
+    "WebSite"
+   ],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 20000,
+   "response_ms": 300,
+   "fetch_error": null,
+   "header_bytes": 400,
+   "past_cut": null,
+   "jsonld_blocks": [
+    {
+     "ok": true,
+     "error": null,
+     "lenient": false,
+     "bytes": 900,
+     "in_head": true
+    }
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "Plumber",
+       "@id": "https://markupgood.example/#business",
+       "name": "Good Plumbing",
+       "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1 Main St",
+        "addressLocality": "Austin",
+        "addressRegion": "TX",
+        "postalCode": "78701",
+        "addressCountry": "US"
+       },
+       "telephone": "+1 512 555 0100",
+       "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.27,
+        "longitude": -97.74
+       },
+       "logo": "https://markupgood.example/logo.png"
+      },
+      {
+       "@type": "WebSite",
+       "@id": "https://markupgood.example/#site",
+       "name": "Good Plumbing",
+       "url": "https://markupgood.example/",
+       "publisher": {
+        "@id": "https://markupgood.example/#business"
+       }
+      },
+      {
+       "@type": "BreadcrumbList",
+       "itemListElement": [
+        {
+         "@type": "ListItem",
+         "position": 1,
+         "name": "Home",
+         "item": "https://markupgood.example/"
+        },
+        {
+         "@type": "ListItem",
+         "position": 2,
+         "name": "vue-app"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "microdata_types": [],
+   "rdfa_types": [],
+   "markup_breadcrumb_items": null,
+   "doctype": "html",
+   "charset_meta": [
+    {
+     "charset": "utf-8",
+     "offset": 20,
+     "how": "charset"
+    }
+   ],
+   "head_scan": {
+    "heads": 1,
+    "bodies": 1,
+    "htmls": 1,
+    "explicit_head": true,
+    "body_before_html": false,
+    "before_head": [],
+    "invalid_in_head": [],
+    "moved": [],
+    "noscript_bad": []
+   },
+   "title_tags": [
+    {
+     "in_head": true,
+     "text": "Page about vue-app | Good Plumbing"
+    }
+   ],
+   "meta_descriptions": [
+    {
+     "content": "What you get on /vue-app/ from Good Plumbing.",
+     "in_head": true
+    }
+   ],
+   "base_tags": [],
+   "body_head_tags": [],
+   "heading_seq": [
+    1,
+    2,
+    3,
+    2
+   ],
+   "visible_words": 600,
+   "visible_chars": 3600,
+   "text_hash": "20df175bf7d1dd53",
+   "text_simhash": "d6b2f1441d186820",
+   "readability": {
+    "flesch": 65.0,
+    "words": 600,
+    "sentences": 40
+   },
+   "top_words": [
+    [
+     "pipes",
+     10
+    ]
+   ],
+   "text_markers": {
+    "mojibake": [],
+    "template": [
+     "Hello {{ user.name }}"
+    ],
+    "todo": [],
+    "markdown": [],
+    "lorem": 0
+   },
+   "client_template": true,
+   "copyright_years": [
+    2026
+   ],
+   "time_first": null,
+   "hidden_text": {
+    "count": 0,
+    "samples": []
+   },
+   "id_dupes": []
+  }
+ ]
+}

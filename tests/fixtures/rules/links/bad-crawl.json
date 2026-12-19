@@ -1,0 +1,8915 @@
+{
+ "site": "linksbad.example",
+ "seed": "https://linksbad.example/",
+ "pages_crawled": 70,
+ "extract_schema": 5,
+ "extract_oids": [
+  "20261206T120000Z-b3fixture"
+ ],
+ "max_pages": 1000,
+ "stage_counters": {
+  "stage4.rows": 70
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "external_checked": true,
+ "external_links": [
+  {
+   "url": "https://other.example/dead",
+   "status": 404,
+   "linked_from": [
+    "https://linksbad.example/ext-dead/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://other.example/refused",
+   "status": 403,
+   "linked_from": [
+    "https://linksbad.example/ext-dead/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://other.example/down",
+   "status": 503,
+   "linked_from": [
+    "https://linksbad.example/ext-5xx/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "http://localhost:3000/preview",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/localhost/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://brand.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/paid/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site0.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site1.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site2.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site3.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site4.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site5.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site6.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site7.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site8.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site9.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site10.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site11.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site12.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site13.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site14.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site15.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site16.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site17.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site18.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site19.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site20.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site21.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site22.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site23.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site24.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site25.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site26.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site27.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site28.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site29.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site30.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site31.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site32.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site33.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site34.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site35.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site36.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site37.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site38.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site39.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site40.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site41.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site42.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site43.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site44.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site45.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site46.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site47.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site48.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site49.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site50.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site51.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site52.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site53.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site54.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site55.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site56.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site57.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site58.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site59.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site60.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site61.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site62.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site63.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site64.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site65.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site66.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site67.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site68.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site69.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site70.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site71.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site72.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site73.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site74.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site75.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site76.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site77.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site78.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site79.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site80.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site81.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site82.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site83.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site84.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site85.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site86.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site87.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site88.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site89.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site90.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site91.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site92.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site93.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site94.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site95.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site96.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site97.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site98.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site99.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  },
+  {
+   "url": "https://site100.example/",
+   "status": 200,
+   "linked_from": [
+    "https://linksbad.example/many-ext/"
+   ],
+   "count": 1
+  }
+ ],
+ "image_checks": {
+  "cap": 200,
+  "candidates": 68,
+  "checked": [
+   {
+    "url": "https://linksbad.example/img/12345-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/12345-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/?s=pipes-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/?s=pipes-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/About-Us-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/About-Us-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/IMG_1234.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/IMG_1234.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/a-?PHPSESSID=0123456789abcdef0123-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/a-?PHPSESSID=0123456789abcdef0123-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/a-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/a-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/b-?utm_source=menu-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/b-?utm_source=menu-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/b-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/b-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/bg-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/bg-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/big-roof.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 307200,
+    "final": "https://linksbad.example/img/big-roof.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/blog-blog-post-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/blog-blog-post-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/caf%C3%A9-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/caf%C3%A9-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/contact-bad-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/contact-bad-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/copy-linked-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/copy-linked-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/copy-src-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/copy-src-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/d1-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/d1-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/d2-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/d2-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/d3-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/d3-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/d4-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/d4-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/dbl--slash-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/dbl--slash-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/deck-photo.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/deck-photo.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/ext-5xx-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/ext-5xx-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/ext-dead-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/ext-dead-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/figure-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/figure-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/fragment-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/fragment-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/ftp-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/ftp-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/generic-target-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/generic-target-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/hidden-target-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/hidden-target-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/home-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/home-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/hotlinked-roof.webp",
+    "status": 403,
+    "content_type": "image/webp",
+    "bytes": null,
+    "final": "https://linksbad.example/img/hotlinked-roof.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/http-link-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/http-link-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/invalid-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/invalid-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/js-link-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/js-link-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/links-broken-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/links-broken-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/list-?a=1&a=2-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/list-?a=1&a=2-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/local-file-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/local-file-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/localhost-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/localhost-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/login-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/login-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/long-address-long-address-long-address-long-address-long-address-long-address-end-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/long-address-long-address-long-address-long-address-long-address-long-address-end-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/long-alt-roof.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/long-alt-roof.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/many-0.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/many-0.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/many-1.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/many-1.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/many-2.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/many-2.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/many-3.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/many-3.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/many-4.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/many-4.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/many-ext-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/many-ext-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/missing-photo.webp",
+    "status": 404,
+    "content_type": "image/webp",
+    "bytes": null,
+    "final": "https://linksbad.example/img/missing-photo.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/mixed-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/mixed-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/my%20page-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/my%20page-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/my_page-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/my_page-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/nav-only-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/nav-only-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/nf-only-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/nf-only-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/no-links-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/no-links-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/nodim-photo.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/nodim-photo.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/old-format-roof.jpg",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/old-format-roof.jpg"
+   },
+   {
+    "url": "https://linksbad.example/img/onclick-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/onclick-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/paid-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/paid-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/picture-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/picture-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/porch-photo.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/porch-photo.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/svg-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/svg-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/tel-bad-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/tel-bad-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/the-art-of-the-deal-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/the-art-of-the-deal-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/to-chain-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/to-chain-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/to-redirect-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/to-redirect-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/to-slash-redirect-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/to-slash-redirect-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/track-src-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/track-src-front-door.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/wide-roof.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/wide-roof.webp"
+   },
+   {
+    "url": "https://linksbad.example/img/ws-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksbad.example/img/ws-front-door.webp"
+   }
+  ],
+  "stopped": null
+ },
+ "_doc": "Fixture: every Links / Images / URL Structure rule fails or warns, one page per case (tests/test_rules_links.py; written by make-fixtures.py).",
+ "pages": [
+  {
+   "url": "https://linksbad.example/",
+   "final_url": "https://linksbad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/",
+   "title": "Page /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/d1/",
+     "anchor": "Depth one guide",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/to-chain/",
+     "anchor": "Old offers",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/home-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/home-front-door.webp",
+     "alt": "Front door of the home project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/a/",
+   "final_url": "https://linksbad.example/a/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/a/",
+   "title": "Page /a/",
+   "headings": {
+    "h1": [
+     "Heading /a/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/nf-only/",
+     "anchor": "Hidden offer",
+     "rel": "nofollow",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/login/",
+     "anchor": "Log in",
+     "rel": "nofollow",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/generic-target/",
+     "anchor": "click here",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/mixed/",
+     "anchor": "Mixed page",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/copy-src/",
+     "anchor": "Copy source page",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/nav-only/",
+     "anchor": "Nav only page",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/a-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/a-front-door.webp",
+     "alt": "Front door of the a project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/b/",
+   "final_url": "https://linksbad.example/b/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/b/",
+   "title": "Page /b/",
+   "headings": {
+    "h1": [
+     "Heading /b/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/mixed/",
+     "anchor": "Mixed page",
+     "rel": "nofollow",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/b-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/b-front-door.webp",
+     "alt": "Front door of the b project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/links-broken/",
+   "final_url": "https://linksbad.example/links-broken/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/links-broken/",
+   "title": "Page /links-broken/",
+   "headings": {
+    "h1": [
+     "Heading /links-broken/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/gone/",
+     "anchor": "Old page",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/refused/",
+     "anchor": "Members",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/cdn-cgi/l/email-protection#abc",
+     "anchor": "Email",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/links-broken-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/links-broken-front-door.webp",
+     "alt": "Front door of the links-broken project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/gone/",
+   "final_url": "https://linksbad.example/gone/",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  },
+  {
+   "url": "https://linksbad.example/refused/",
+   "final_url": "https://linksbad.example/refused/",
+   "status": 403,
+   "redirected": false,
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  },
+  {
+   "url": "https://linksbad.example/cdn-cgi/l/email-protection",
+   "final_url": "https://linksbad.example/cdn-cgi/l/email-protection",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  },
+  {
+   "url": "https://linksbad.example/ext-dead/",
+   "final_url": "https://linksbad.example/ext-dead/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/ext-dead/",
+   "title": "Page /ext-dead/",
+   "headings": {
+    "h1": [
+     "Heading /ext-dead/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://other.example/dead",
+     "anchor": "A dead guide",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://other.example/refused",
+     "anchor": "Refused guide",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/ext-dead-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/ext-dead-front-door.webp",
+     "alt": "Front door of the ext-dead project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/ext-5xx/",
+   "final_url": "https://linksbad.example/ext-5xx/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/ext-5xx/",
+   "title": "Page /ext-5xx/",
+   "headings": {
+    "h1": [
+     "Heading /ext-5xx/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://other.example/down",
+     "anchor": "A broken site",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/ext-5xx-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/ext-5xx-front-door.webp",
+     "alt": "Front door of the ext-5xx project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/no-links/",
+   "final_url": "https://linksbad.example/no-links/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/no-links/",
+   "title": "Page /no-links/",
+   "headings": {
+    "h1": [
+     "Heading /no-links/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/no-links/",
+     "anchor": "Myself",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/no-links-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/no-links-front-door.webp",
+     "alt": "Front door of the no-links project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/http-link/",
+   "final_url": "https://linksbad.example/http-link/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/http-link/",
+   "title": "Page /http-link/",
+   "headings": {
+    "h1": [
+     "Heading /http-link/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "http://linksbad.example/a/",
+     "anchor": "Roofs",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/http-link-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/http-link-front-door.webp",
+     "alt": "Front door of the http-link project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/invalid/",
+   "final_url": "https://linksbad.example/invalid/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/invalid/",
+   "title": "Page /invalid/",
+   "headings": {
+    "h1": [
+     "Heading /invalid/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/invalid-front-door.webp"
+    ]
+   },
+   "href_odd": [
+    {
+     "kind": "malformed",
+     "href": "http//linksbad.example/x",
+     "text": "x"
+    }
+   ],
+   "href_odd_n": {
+    "malformed": 1
+   },
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/invalid-front-door.webp",
+     "alt": "Front door of the invalid project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/js-link/",
+   "final_url": "https://linksbad.example/js-link/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/js-link/",
+   "title": "Page /js-link/",
+   "headings": {
+    "h1": [
+     "Heading /js-link/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/js-link-front-door.webp"
+    ]
+   },
+   "href_odd": [
+    {
+     "kind": "javascript",
+     "href": "javascript:void(0)",
+     "text": "Menu"
+    }
+   ],
+   "href_odd_n": {
+    "javascript": 1
+   },
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/js-link-front-door.webp",
+     "alt": "Front door of the js-link project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/contact-bad/",
+   "final_url": "https://linksbad.example/contact-bad/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/contact-bad/",
+   "title": "Page /contact-bad/",
+   "headings": {
+    "h1": [
+     "Heading /contact-bad/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/contact-bad-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [
+    {
+     "href": "mailto:info@",
+     "text": "Email"
+    }
+   ],
+   "contact_links_n": 1,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/contact-bad-front-door.webp",
+     "alt": "Front door of the contact-bad project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/tel-bad/",
+   "final_url": "https://linksbad.example/tel-bad/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/tel-bad/",
+   "title": "Page /tel-bad/",
+   "headings": {
+    "h1": [
+     "Heading /tel-bad/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/tel-bad-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [
+    {
+     "href": "tel:CALL-NOW",
+     "text": "Call"
+    }
+   ],
+   "contact_links_n": 1,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/tel-bad-front-door.webp",
+     "alt": "Front door of the tel-bad project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/to-redirect/",
+   "final_url": "https://linksbad.example/to-redirect/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/to-redirect/",
+   "title": "Page /to-redirect/",
+   "headings": {
+    "h1": [
+     "Heading /to-redirect/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/old/",
+     "anchor": "Old",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/to-redirect-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/to-redirect-front-door.webp",
+     "alt": "Front door of the to-redirect project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/old/",
+   "final_url": "https://linksbad.example/a/",
+   "status": 200,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://linksbad.example/old/",
+     "status": 301
+    }
+   ],
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  },
+  {
+   "url": "https://linksbad.example/to-chain/",
+   "final_url": "https://linksbad.example/to-chain/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/to-chain/",
+   "title": "Page /to-chain/",
+   "headings": {
+    "h1": [
+     "Heading /to-chain/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/old-chain/",
+     "anchor": "Older",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/to-chain-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/to-chain-front-door.webp",
+     "alt": "Front door of the to-chain project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/old-chain/",
+   "final_url": "https://linksbad.example/b/",
+   "status": 200,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://linksbad.example/old-chain/",
+     "status": 301
+    },
+    {
+     "url": "https://linksbad.example/old-chain-2/",
+     "status": 301
+    }
+   ],
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  },
+  {
+   "url": "https://linksbad.example/to-slash-redirect/",
+   "final_url": "https://linksbad.example/to-slash-redirect/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/to-slash-redirect/",
+   "title": "Page /to-slash-redirect/",
+   "headings": {
+    "h1": [
+     "Heading /to-slash-redirect/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b",
+     "anchor": "Gutters",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/to-slash-redirect-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/to-slash-redirect-front-door.webp",
+     "alt": "Front door of the to-slash-redirect project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/b",
+   "final_url": "https://linksbad.example/b/",
+   "status": 200,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://linksbad.example/b",
+     "status": 301
+    }
+   ],
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  },
+  {
+   "url": "https://linksbad.example/localhost/",
+   "final_url": "https://linksbad.example/localhost/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/localhost/",
+   "title": "Page /localhost/",
+   "headings": {
+    "h1": [
+     "Heading /localhost/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "http://localhost:3000/preview",
+     "anchor": "Preview",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/localhost-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/localhost-front-door.webp",
+     "alt": "Front door of the localhost project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/local-file/",
+   "final_url": "https://linksbad.example/local-file/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/local-file/",
+   "title": "Page /local-file/",
+   "headings": {
+    "h1": [
+     "Heading /local-file/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/local-file-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [
+    {
+     "attr": "src",
+     "value": "file:///C:/Users/bob/Desktop/logo.png"
+    }
+   ],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/local-file-front-door.webp",
+     "alt": "Front door of the local-file project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/fragment/",
+   "final_url": "https://linksbad.example/fragment/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/fragment/",
+   "title": "Page /fragment/",
+   "headings": {
+    "h1": [
+     "Heading /fragment/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/fragment-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 2,
+    "missing": [
+     "pricing"
+    ]
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/fragment-front-door.webp",
+     "alt": "Front door of the fragment project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/onclick/",
+   "final_url": "https://linksbad.example/onclick/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/onclick/",
+   "title": "Page /onclick/",
+   "headings": {
+    "h1": [
+     "Heading /onclick/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/onclick-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [
+    {
+     "tag": "div",
+     "href": null,
+     "target": "/hidden-target/",
+     "text": "Our prices"
+    }
+   ],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/onclick-front-door.webp",
+     "alt": "Front door of the onclick project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 1
+  },
+  {
+   "url": "https://linksbad.example/hidden-target/",
+   "final_url": "https://linksbad.example/hidden-target/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/hidden-target/",
+   "title": "Page /hidden-target/",
+   "headings": {
+    "h1": [
+     "Heading /hidden-target/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/hidden-target-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/hidden-target-front-door.webp",
+     "alt": "Front door of the hidden-target project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/ftp/",
+   "final_url": "https://linksbad.example/ftp/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/ftp/",
+   "title": "Page /ftp/",
+   "headings": {
+    "h1": [
+     "Heading /ftp/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/ftp-front-door.webp"
+    ]
+   },
+   "href_odd": [
+    {
+     "kind": "scheme",
+     "href": "ftp://files.linksbad.example/x.zip",
+     "text": "Download"
+    },
+    {
+     "kind": "scheme",
+     "href": "sms:+15125550100",
+     "text": "Text"
+    }
+   ],
+   "href_odd_n": {
+    "scheme": 2
+   },
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/ftp-front-door.webp",
+     "alt": "Front door of the ftp project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/nf-only/",
+   "final_url": "https://linksbad.example/nf-only/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/nf-only/",
+   "title": "Page /nf-only/",
+   "headings": {
+    "h1": [
+     "Heading /nf-only/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/nf-only-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/nf-only-front-door.webp",
+     "alt": "Front door of the nf-only project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/copy-src/",
+   "final_url": "https://linksbad.example/copy-src/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/a/",
+   "title": "Page /copy-src/",
+   "headings": {
+    "h1": [
+     "Heading /copy-src/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/copy-linked/",
+     "anchor": "Copy linked page",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/copy-src-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/copy-src-front-door.webp",
+     "alt": "Front door of the copy-src project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/copy-linked/",
+   "final_url": "https://linksbad.example/copy-linked/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/copy-linked/",
+   "title": "Page /copy-linked/",
+   "headings": {
+    "h1": [
+     "Heading /copy-linked/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/copy-linked-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/copy-linked-front-door.webp",
+     "alt": "Front door of the copy-linked project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/generic-target/",
+   "final_url": "https://linksbad.example/generic-target/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/generic-target/",
+   "title": "Page /generic-target/",
+   "headings": {
+    "h1": [
+     "Heading /generic-target/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/generic-target-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/generic-target-front-door.webp",
+     "alt": "Front door of the generic-target project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/mixed/",
+   "final_url": "https://linksbad.example/mixed/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/mixed/",
+   "title": "Page /mixed/",
+   "headings": {
+    "h1": [
+     "Heading /mixed/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/mixed-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/mixed-front-door.webp",
+     "alt": "Front door of the mixed project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/nav-only/",
+   "final_url": "https://linksbad.example/nav-only/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/nav-only/",
+   "title": "Page /nav-only/",
+   "headings": {
+    "h1": [
+     "Heading /nav-only/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/nav-only-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/nav-only-front-door.webp",
+     "alt": "Front door of the nav-only project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/paid/",
+   "final_url": "https://linksbad.example/paid/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/paid/",
+   "title": "Page /paid/",
+   "headings": {
+    "h1": [
+     "Heading /paid/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://brand.example/",
+     "anchor": "Sponsored: Acme tools",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/paid-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/paid-front-door.webp",
+     "alt": "Front door of the paid project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/d1/",
+   "final_url": "https://linksbad.example/d1/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/d1/",
+   "title": "Page /d1/",
+   "headings": {
+    "h1": [
+     "Heading /d1/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/d2/",
+     "anchor": "Depth two guide",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/d1-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/d1-front-door.webp",
+     "alt": "Front door of the d1 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/d2/",
+   "final_url": "https://linksbad.example/d2/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/d2/",
+   "title": "Page /d2/",
+   "headings": {
+    "h1": [
+     "Heading /d2/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/d3/",
+     "anchor": "Depth three guide",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/d2-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/d2-front-door.webp",
+     "alt": "Front door of the d2 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/d3/",
+   "final_url": "https://linksbad.example/d3/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/d3/",
+   "title": "Page /d3/",
+   "headings": {
+    "h1": [
+     "Heading /d3/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/d4/",
+     "anchor": "Depth four guide",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/d3-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/d3-front-door.webp",
+     "alt": "Front door of the d3 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/d4/",
+   "final_url": "https://linksbad.example/d4/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/d4/",
+   "title": "Page /d4/",
+   "headings": {
+    "h1": [
+     "Heading /d4/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/d4-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/d4-front-door.webp",
+     "alt": "Front door of the d4 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/many-ext/",
+   "final_url": "https://linksbad.example/many-ext/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/many-ext/",
+   "title": "Page /many-ext/",
+   "headings": {
+    "h1": [
+     "Heading /many-ext/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://site0.example/",
+     "anchor": "Site number 0",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site1.example/",
+     "anchor": "Site number 1",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site2.example/",
+     "anchor": "Site number 2",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site3.example/",
+     "anchor": "Site number 3",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site4.example/",
+     "anchor": "Site number 4",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site5.example/",
+     "anchor": "Site number 5",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site6.example/",
+     "anchor": "Site number 6",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site7.example/",
+     "anchor": "Site number 7",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site8.example/",
+     "anchor": "Site number 8",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site9.example/",
+     "anchor": "Site number 9",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site10.example/",
+     "anchor": "Site number 10",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site11.example/",
+     "anchor": "Site number 11",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site12.example/",
+     "anchor": "Site number 12",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site13.example/",
+     "anchor": "Site number 13",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site14.example/",
+     "anchor": "Site number 14",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site15.example/",
+     "anchor": "Site number 15",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site16.example/",
+     "anchor": "Site number 16",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site17.example/",
+     "anchor": "Site number 17",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site18.example/",
+     "anchor": "Site number 18",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site19.example/",
+     "anchor": "Site number 19",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site20.example/",
+     "anchor": "Site number 20",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site21.example/",
+     "anchor": "Site number 21",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site22.example/",
+     "anchor": "Site number 22",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site23.example/",
+     "anchor": "Site number 23",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site24.example/",
+     "anchor": "Site number 24",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site25.example/",
+     "anchor": "Site number 25",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site26.example/",
+     "anchor": "Site number 26",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site27.example/",
+     "anchor": "Site number 27",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site28.example/",
+     "anchor": "Site number 28",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site29.example/",
+     "anchor": "Site number 29",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site30.example/",
+     "anchor": "Site number 30",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site31.example/",
+     "anchor": "Site number 31",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site32.example/",
+     "anchor": "Site number 32",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site33.example/",
+     "anchor": "Site number 33",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site34.example/",
+     "anchor": "Site number 34",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site35.example/",
+     "anchor": "Site number 35",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site36.example/",
+     "anchor": "Site number 36",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site37.example/",
+     "anchor": "Site number 37",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site38.example/",
+     "anchor": "Site number 38",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site39.example/",
+     "anchor": "Site number 39",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site40.example/",
+     "anchor": "Site number 40",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site41.example/",
+     "anchor": "Site number 41",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site42.example/",
+     "anchor": "Site number 42",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site43.example/",
+     "anchor": "Site number 43",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site44.example/",
+     "anchor": "Site number 44",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site45.example/",
+     "anchor": "Site number 45",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site46.example/",
+     "anchor": "Site number 46",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site47.example/",
+     "anchor": "Site number 47",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site48.example/",
+     "anchor": "Site number 48",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site49.example/",
+     "anchor": "Site number 49",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site50.example/",
+     "anchor": "Site number 50",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site51.example/",
+     "anchor": "Site number 51",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site52.example/",
+     "anchor": "Site number 52",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site53.example/",
+     "anchor": "Site number 53",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site54.example/",
+     "anchor": "Site number 54",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site55.example/",
+     "anchor": "Site number 55",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site56.example/",
+     "anchor": "Site number 56",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site57.example/",
+     "anchor": "Site number 57",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site58.example/",
+     "anchor": "Site number 58",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site59.example/",
+     "anchor": "Site number 59",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site60.example/",
+     "anchor": "Site number 60",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site61.example/",
+     "anchor": "Site number 61",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site62.example/",
+     "anchor": "Site number 62",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site63.example/",
+     "anchor": "Site number 63",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site64.example/",
+     "anchor": "Site number 64",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site65.example/",
+     "anchor": "Site number 65",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site66.example/",
+     "anchor": "Site number 66",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site67.example/",
+     "anchor": "Site number 67",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site68.example/",
+     "anchor": "Site number 68",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site69.example/",
+     "anchor": "Site number 69",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site70.example/",
+     "anchor": "Site number 70",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site71.example/",
+     "anchor": "Site number 71",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site72.example/",
+     "anchor": "Site number 72",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site73.example/",
+     "anchor": "Site number 73",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site74.example/",
+     "anchor": "Site number 74",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site75.example/",
+     "anchor": "Site number 75",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site76.example/",
+     "anchor": "Site number 76",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site77.example/",
+     "anchor": "Site number 77",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site78.example/",
+     "anchor": "Site number 78",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site79.example/",
+     "anchor": "Site number 79",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site80.example/",
+     "anchor": "Site number 80",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site81.example/",
+     "anchor": "Site number 81",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site82.example/",
+     "anchor": "Site number 82",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site83.example/",
+     "anchor": "Site number 83",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site84.example/",
+     "anchor": "Site number 84",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site85.example/",
+     "anchor": "Site number 85",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site86.example/",
+     "anchor": "Site number 86",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site87.example/",
+     "anchor": "Site number 87",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site88.example/",
+     "anchor": "Site number 88",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site89.example/",
+     "anchor": "Site number 89",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site90.example/",
+     "anchor": "Site number 90",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site91.example/",
+     "anchor": "Site number 91",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site92.example/",
+     "anchor": "Site number 92",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site93.example/",
+     "anchor": "Site number 93",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site94.example/",
+     "anchor": "Site number 94",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site95.example/",
+     "anchor": "Site number 95",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site96.example/",
+     "anchor": "Site number 96",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site97.example/",
+     "anchor": "Site number 97",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site98.example/",
+     "anchor": "Site number 98",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site99.example/",
+     "anchor": "Site number 99",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://site100.example/",
+     "anchor": "Site number 100",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/many-ext-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/many-ext-front-door.webp",
+     "alt": "Front door of the many-ext project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/ws/",
+   "final_url": "https://linksbad.example/ws/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/ws/",
+   "title": "Page /ws/",
+   "headings": {
+    "h1": [
+     "Heading /ws/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/ws-front-door.webp"
+    ]
+   },
+   "href_odd": [
+    {
+     "kind": "whitespace",
+     "href": " /a/ ",
+     "text": "Roofs"
+    }
+   ],
+   "href_odd_n": {
+    "whitespace": 1
+   },
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/ws-front-door.webp",
+     "alt": "Front door of the ws project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-noalt/",
+   "final_url": "https://linksbad.example/img-noalt/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-noalt/",
+   "title": "Page /img-noalt/",
+   "headings": {
+    "h1": [
+     "Heading /img-noalt/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 1,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-noalt-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/porch-photo.webp",
+     "alt": null,
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-generic-alt/",
+   "final_url": "https://linksbad.example/img-generic-alt/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-generic-alt/",
+   "title": "Page /img-generic-alt/",
+   "headings": {
+    "h1": [
+     "Heading /img-generic-alt/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-generic-alt-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/porch-photo.webp",
+     "alt": "image",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksbad.example/img/deck-photo.webp",
+     "alt": "IMG_1234.jpg",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-broken/",
+   "final_url": "https://linksbad.example/img-broken/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-broken/",
+   "title": "Page /img-broken/",
+   "headings": {
+    "h1": [
+     "Heading /img-broken/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-broken-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/missing-photo.webp",
+     "alt": "A missing photo",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-refused/",
+   "final_url": "https://linksbad.example/img-refused/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-refused/",
+   "title": "Page /img-refused/",
+   "headings": {
+    "h1": [
+     "Heading /img-refused/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-refused-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/hotlinked-roof.webp",
+     "alt": "A roof behind hotlink protection",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/picture/",
+   "final_url": "https://linksbad.example/picture/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/picture/",
+   "title": "Page /picture/",
+   "headings": {
+    "h1": [
+     "Heading /picture/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/picture-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/picture-front-door.webp",
+     "alt": "Front door of the picture project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 1,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-nodim/",
+   "final_url": "https://linksbad.example/img-nodim/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-nodim/",
+   "title": "Page /img-nodim/",
+   "headings": {
+    "h1": [
+     "Heading /img-nodim/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-nodim-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/nodim-photo.webp",
+     "alt": "A deck",
+     "w": null,
+     "h": null,
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-many/",
+   "final_url": "https://linksbad.example/img-many/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-many/",
+   "title": "Page /img-many/",
+   "headings": {
+    "h1": [
+     "Heading /img-many/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-many-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/many-0.webp",
+     "alt": "Photo of deck 0",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksbad.example/img/many-1.webp",
+     "alt": "Photo of deck 1",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksbad.example/img/many-2.webp",
+     "alt": "Photo of deck 2",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksbad.example/img/many-3.webp",
+     "alt": "Photo of deck 3",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksbad.example/img/many-4.webp",
+     "alt": "Photo of deck 4",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-jpg/",
+   "final_url": "https://linksbad.example/img-jpg/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-jpg/",
+   "title": "Page /img-jpg/",
+   "headings": {
+    "h1": [
+     "Heading /img-jpg/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-jpg-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/old-format-roof.jpg",
+     "alt": "A roof in an old format",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-big/",
+   "final_url": "https://linksbad.example/img-big/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-big/",
+   "title": "Page /img-big/",
+   "headings": {
+    "h1": [
+     "Heading /img-big/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-big-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/big-roof.webp",
+     "alt": "A big roof",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-nosrcset/",
+   "final_url": "https://linksbad.example/img-nosrcset/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-nosrcset/",
+   "title": "Page /img-nosrcset/",
+   "headings": {
+    "h1": [
+     "Heading /img-nosrcset/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-nosrcset-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/wide-roof.webp",
+     "alt": "A wide roof",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": false,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/figure/",
+   "final_url": "https://linksbad.example/figure/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/figure/",
+   "title": "Page /figure/",
+   "headings": {
+    "h1": [
+     "Heading /figure/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/figure-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/figure-front-door.webp",
+     "alt": "Front door of the figure project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 2,
+    "no_caption": 1
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-camera/",
+   "final_url": "https://linksbad.example/img-camera/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-camera/",
+   "title": "Page /img-camera/",
+   "headings": {
+    "h1": [
+     "Heading /img-camera/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-camera-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/IMG_1234.webp",
+     "alt": "A porch",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/svg/",
+   "final_url": "https://linksbad.example/svg/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/svg/",
+   "title": "Page /svg/",
+   "headings": {
+    "h1": [
+     "Heading /svg/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/svg-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/svg-front-door.webp",
+     "alt": "Front door of the svg project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     8000
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/img-long-alt/",
+   "final_url": "https://linksbad.example/img-long-alt/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/img-long-alt/",
+   "title": "Page /img-long-alt/",
+   "headings": {
+    "h1": [
+     "Heading /img-long-alt/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/img-long-alt-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/long-alt-roof.webp",
+     "alt": "A very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long alt",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/bg/",
+   "final_url": "https://linksbad.example/bg/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/bg/",
+   "title": "Page /bg/",
+   "headings": {
+    "h1": [
+     "Heading /bg/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/bg-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/bg-front-door.webp",
+     "alt": "Front door of the bg project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 3,
+    "samples": [
+     "/img/hero.jpg"
+    ]
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/dbl//slash/",
+   "final_url": "https://linksbad.example/dbl//slash/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/dbl//slash/",
+   "title": "Page /dbl//slash/",
+   "headings": {
+    "h1": [
+     "Heading /dbl//slash/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/dbl--slash-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/dbl--slash-front-door.webp",
+     "alt": "Front door of the dbl//slash project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/blog/blog/post/",
+   "final_url": "https://linksbad.example/blog/blog/post/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/blog/blog/post/",
+   "title": "Page /blog/blog/post/",
+   "headings": {
+    "h1": [
+     "Heading /blog/blog/post/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/blog-blog-post-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/blog-blog-post-front-door.webp",
+     "alt": "Front door of the blog/blog/post project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/a/?PHPSESSID=0123456789abcdef0123",
+   "final_url": "https://linksbad.example/a/?PHPSESSID=0123456789abcdef0123",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/a/?PHPSESSID=0123456789abcdef0123",
+   "title": "Page /a/?PHPSESSID=0123456789abcdef0123",
+   "headings": {
+    "h1": [
+     "Heading /a/?PHPSESSID=0123456789abcdef0123"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/a-?PHPSESSID=0123456789abcdef0123-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/a-?PHPSESSID=0123456789abcdef0123-front-door.webp",
+     "alt": "Front door of the a/?PHPSESSID=0123456789abcdef0123 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/track-src/",
+   "final_url": "https://linksbad.example/track-src/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/track-src/",
+   "title": "Page /track-src/",
+   "headings": {
+    "h1": [
+     "Heading /track-src/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/?utm_source=menu",
+     "anchor": "Gutters",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/track-src-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/track-src-front-door.webp",
+     "alt": "Front door of the track-src project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/b/?utm_source=menu",
+   "final_url": "https://linksbad.example/b/?utm_source=menu",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "",
+   "title": "Page /b/?utm_source=menu",
+   "headings": {
+    "h1": [
+     "Heading /b/?utm_source=menu"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/b-?utm_source=menu-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/b-?utm_source=menu-front-door.webp",
+     "alt": "Front door of the b/?utm_source=menu project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/?s=pipes",
+   "final_url": "https://linksbad.example/?s=pipes",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "",
+   "title": "Page /?s=pipes",
+   "headings": {
+    "h1": [
+     "Heading /?s=pipes"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/?s=pipes-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/?s=pipes-front-door.webp",
+     "alt": "Front door of the ?s=pipes project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/12345/",
+   "final_url": "https://linksbad.example/12345/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/12345/",
+   "title": "Page /12345/",
+   "headings": {
+    "h1": [
+     "Heading /12345/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/12345-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/12345-front-door.webp",
+     "alt": "Front door of the 12345 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/the-art-of-the-deal/",
+   "final_url": "https://linksbad.example/the-art-of-the-deal/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/the-art-of-the-deal/",
+   "title": "Page /the-art-of-the-deal/",
+   "headings": {
+    "h1": [
+     "Heading /the-art-of-the-deal/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/the-art-of-the-deal-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/the-art-of-the-deal-front-door.webp",
+     "alt": "Front door of the the-art-of-the-deal project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/About-Us/",
+   "final_url": "https://linksbad.example/About-Us/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/About-Us/",
+   "title": "Page /About-Us/",
+   "headings": {
+    "h1": [
+     "Heading /About-Us/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/About-Us-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/About-Us-front-door.webp",
+     "alt": "Front door of the About-Us project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/my_page/",
+   "final_url": "https://linksbad.example/my_page/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/my_page/",
+   "title": "Page /my_page/",
+   "headings": {
+    "h1": [
+     "Heading /my_page/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/my_page-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/my_page-front-door.webp",
+     "alt": "Front door of the my_page project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/my%20page/",
+   "final_url": "https://linksbad.example/my%20page/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/my%20page/",
+   "title": "Page /my%20page/",
+   "headings": {
+    "h1": [
+     "Heading /my%20page/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/my%20page-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/my%20page-front-door.webp",
+     "alt": "Front door of the my%20page project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/caf%C3%A9/",
+   "final_url": "https://linksbad.example/caf%C3%A9/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/caf%C3%A9/",
+   "title": "Page /caf%C3%A9/",
+   "headings": {
+    "h1": [
+     "Heading /caf%C3%A9/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/caf%C3%A9-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/caf%C3%A9-front-door.webp",
+     "alt": "Front door of the caf%C3%A9 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/long-address-long-address-long-address-long-address-long-address-long-address-end/",
+   "final_url": "https://linksbad.example/long-address-long-address-long-address-long-address-long-address-long-address-end/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/long-address-long-address-long-address-long-address-long-address-long-address-end/",
+   "title": "Page /long-address-long-address-long-address-long-address-long-address-long-address-end/",
+   "headings": {
+    "h1": [
+     "Heading /long-address-long-address-long-address-long-address-long-address-long-address-end/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/long-address-long-address-long-address-long-address-long-address-long-address-end-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/long-address-long-address-long-address-long-address-long-address-long-address-end-front-door.webp",
+     "alt": "Front door of the long-address-long-address-long-address-long-address-long-address-long-address-end project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/list/?a=1&a=2",
+   "final_url": "https://linksbad.example/list/?a=1&a=2",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/list/?a=1&a=2",
+   "title": "Page /list/?a=1&a=2",
+   "headings": {
+    "h1": [
+     "Heading /list/?a=1&a=2"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/list-?a=1&a=2-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/list-?a=1&a=2-front-door.webp",
+     "alt": "Front door of the list/?a=1&a=2 project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksbad.example/login/",
+   "final_url": "https://linksbad.example/login/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "indexable": false,
+   "meta_robots": "",
+   "canonical": "https://linksbad.example/login/",
+   "title": "Page /login/",
+   "headings": {
+    "h1": [
+     "Heading /login/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksbad.example/a/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksbad.example/b/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksbad.example/img/login-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksbad.example/img/login-front-door.webp",
+     "alt": "Front door of the login project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  }
+ ]
+}

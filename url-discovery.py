@@ -3,19 +3,19 @@
 READ-ONLY: this tool only reads (GET/HEAD requests and page loads at most); it never submits a
 form, logs in, or changes anything on a site.
 
-WHY THIS EXISTS (owner question, 2026-07-31): "besides me manually searching site: in Google and
+WHY THIS EXISTS (2026-07-31): "besides me manually searching site: in Google and
 getting lucky, how else could we have found those URLs?" A BFS crawl only reaches LINKED pages, so
 orphaned content — injected hack files, abandoned sections, staging hosts — is invisible to it.
 There is NO request that makes a server enumerate itself (HTTP has no such verb, and a server that
 offered one would be a security hole). But five INDEPENDENT channels each know about URLs the crawl
 does not, and their union is far larger than any single one.
 
-MEASURED on a chiropractic site (the pharma-hacked site):
+MEASURED on a client site (the pharma-hacked site):
   · CT logs      -> dev. / dev1. / old. / blog. subdomains  (no crawl or site: would see these)
   · Wayback CDX  -> 2,245 URLs incl. whole orphaned sections; found ZERO pharma (too recent)
   · WP REST API  -> fully open, self-enumerating (/wp-json/ = 256KB of route definitions)
   · sitemaps     -> 5 sub-sitemaps
-  · path probe   -> /autodiscover/ed/ = HTTP 200, 184KB German pharma page  <- THE ONE THAT HITS
+  · path probe   -> /autodiscover/ed/ = HTTP 200, a large injected pharma page  <- THE ONE THAT HITS
 KEY LESSON: injected pages are FILES, not CMS content — WordPress doesn't know they exist, nothing
 links to them, and archives are too slow. They live only on the filesystem, in Google's index, and
 in the attacker's own sitemap. That is why `site:` worked and every content channel failed, and why
@@ -28,21 +28,16 @@ from urllib.parse import urlparse
 # Shared transport (2026-08-06): installs the CRAWL_PROXY opener globally (see crawl_transport.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crawl_transport as _tx
-import kit_env
+import crawl_io   # the crawl, in any shape it is kept in
 
-# SITEMAP CHILD URLS WITH ESCAPED QUERY STRINGS (a Shopify store 2026-09-22): Shopify's index
-# lists children as sitemap_products_1.xml?from=…&amp;to=… — XML-escaped, and with a query after
-# .xml. `loc.endswith('.xml')` was False so the children were treated as PAGES (5 "orphans"), and the
-# un-unescaped URL fetched with a literal &amp; returned 0 <loc>s (sitemap count 26 instead of 2,285).
-import html as _html_sm
-from urllib.parse import urlparse as _up_sm
-def _sm_unescape(u): return _html_sm.unescape((u or "").strip())
-def _sm_is_index(u): return _up_sm(_sm_unescape(u)).path.lower().endswith(".xml")
+# Sitemap reading lives in sitemap_reader.py (one parser for every stage); it keeps the rule that child URLs like
+# sitemap_products_1.xml?from=…&amp;to=… are unescaped.
 
 raw = sys.argv[1]
 dom = urlparse(raw if "://" in raw else "https://" + raw).netloc or raw
 SCHEME = urlparse(raw).scheme if "://" in raw else "https"   # keep the given scheme (http fixtures, http-only sites)
 BASE = f"{SCHEME}://{dom}"
+_tx.set_audited(BASE)
 # KIT_NO_THIRD_PARTY=1 skips the outside services (crt.sh, the Wayback Machine): offline runs and tests
 NO_THIRD = bool(os.environ.get("KIT_NO_THIRD_PARTY"))
 apex = re.sub(r"^www\.", "", dom)
@@ -108,9 +103,19 @@ else:
 
 # --- 2. WAYBACK CDX: everything the Internet Archive ever saw --------------------------------
 print("\n2. Wayback CDX (orphaned / deleted / never-linked pages)")
-wb = "" if NO_THIRD else get(f"http://web.archive.org/cdx/search/cdx?url={apex}*&output=text&fl=original"
-         f"&collapse=urlkey&limit=5000", 60)
-wb_urls = [l.strip() for l in wb.splitlines() if l.strip()]
+# The Archive once answered with its HTML outage page and its 14 lines were counted as "14 URLs ever archived, 0 dead",
+# a failed check printed as a clean one. Keep only lines that are addresses; an answer with none (or HTML) is UNKNOWN.
+# Two tries, 180 s each (a whole-domain list took 25 s on a good day and timed out at 60 s on a slow one).
+wb_urls = []
+for _try in range(0 if NO_THIRD else 2):
+    wb = get(f"https://web.archive.org/cdx/search/cdx?url={apex}*&output=text&fl=original"
+             f"&collapse=urlkey&limit=5000", 180) or ""
+    _lines = [l.strip() for l in wb.splitlines() if l.strip()]
+    wb_urls = [l for l in _lines if re.match(r"^(https?://)?[a-z0-9.-]+\.[a-z]{2,}(:\d+)?(/|$)", l, re.I)]
+    if wb_urls: break
+if not wb_urls:
+    print("   ⚠️ Wayback CDX returned no address list (outage page, timeout or empty) — this is")
+    print("      UNKNOWN, not clean. Re-run the Wayback step before reporting history.")
 for u in wb_urls:
     add(u, "wayback")
 print(f"   {len(wb_urls)} URL(s) ever archived")
@@ -181,26 +186,22 @@ else:
 
 # --- 4. SITEMAPS (follow the index) ----------------------------------------------------------
 print("\n4. Sitemaps")
-sm_seen, q, sm_n = set(), [], 0
-rb = get(f"{BASE}/robots.txt", 20)
-q = re.findall(r"(?im)^\s*Sitemap:\s*(\S+)", rb) or \
-    [f"{BASE}/sitemap.xml", f"{BASE}/sitemap_index.xml"]
-while q and len(sm_seen) < 30:
-    s = q.pop()
-    if s in sm_seen:
-        continue
-    sm_seen.add(s)
-    for loc in re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", get(s, 25)):
-        loc = _sm_unescape(loc)
-        if _sm_is_index(loc):
-            q.append(loc)
-        else:
-            add(loc, "sitemap"); sm_n += 1
+# ONE shared parser (sitemap_reader): a CDATA-wrapped index read "0 URL(s) across 3 sitemap file(s)" here; robots
+# lines, index children, gzip, XSL, RSS all handled.
+import sitemap_reader as _smr
+_smw = _smr.collect(BASE)
+sm_seen = [f for f, *_ in _smw.files]
+sm_n = 0
+for loc in _smw.urls:
+    add(loc, "sitemap"); sm_n += 1
+if _smw.transient and not sm_n:
+    print(f"   ⚠️ UNKNOWN: {len(_smw.transient)} sitemap file(s) could not be fetched "
+          f"({sorted(set(map(str, _smw.transient.values())))}) — not 'no sitemap'")
 print(f"   {sm_n} URL(s) across {len(sm_seen)} sitemap file(s)")
 
 # --- 5. PATH PROBE: the ONLY channel that finds a live injection ------------------------------
 # Injected pages are FILES, not CMS content: unlinked, un-archived, invisible to any API. Probe the
-# directories attack kits actually use. /autodiscover/ed/ on a chiropractic site returned 200 + 184KB.
+# directories attack kits actually use. /autodiscover/ed/ on a hacked client site returned 200 and a large page.
 print("\n5. Hack/staging path probe (finds live injections nothing else can)")
 PROBE = ["autodiscover/", "autodiscover/ed/", ".well-known/", "wp-content/uploads/", "tmp/",
          "cache/", "old/", "backup/", "staging/", "dev/", "test/", "new/", "_vti_bin/",
@@ -215,9 +216,9 @@ for p in PROBE:
             # DISTINGUISH two very different 3xx cases (learned the hard way 2026-07-31):
             #  (a) SAME PATH on a host variant (apex->www, http->https) = canonicalisation. The
             #      resource EXISTS; follow it and keep probing. Suppressing these hid the REAL
-            #      a chiropractic site's pharma injection (/autodiscover/ed/ -> www/autodiscover/ed/).
+            #      a hacked client site's pharma injection (/autodiscover/ed/ -> www/autodiscover/ed/).
             #  (b) DIFFERENT PATH = CMS fuzzy-slug matching to unrelated content (WordPress sends
-            #      /dev/ -> /<cpt>_student/<name>.../). That IS a false positive; skip it.
+            #      /dev/ -> /<type>/<name>.../). That IS a false positive; skip it.
             _tp = re.sub(r"^https?://[^/]+", "", _loc or "").rstrip("/").lower()
             _sp = "/" + p.rstrip("/").lower()
             if _tp == _sp:
@@ -252,8 +253,8 @@ if not hits:
 
 # --- DIFF vs the crawl ------------------------------------------------------------------------
 print("\n" + "=" * 78)
-if crawl_json and os.path.exists(crawl_json):
-    crawled = {norm(p["url"]) for p in (json.load(open(crawl_json)).get("pages") or [])}
+if crawl_json and crawl_io.exists(crawl_json):
+    crawled = {norm(p["url"]) for p in (crawl_io.load_crawl(crawl_json).get("pages") or [])}
     missed = {u: c for u, c in found.items() if u not in crawled}
     print(f"DISCOVERY DIFF: {len(found)} URLs found across channels · {len(crawled)} crawled · "
           f"{len(missed)} NOT REACHED BY THE CRAWL")
@@ -266,9 +267,8 @@ if crawl_json and os.path.exists(crawl_json):
             print(f"     {u}")
         if len(us) > 12:
             print(f"     … +{len(us) - 12} more")
-    out = (crawl_json.rsplit("-full.json", 1)[0] + "-discovery.json") if crawl_json.endswith("-full.json") \
-        else str(kit_env.CRAWL_DIR / "url-discovery.json")
-    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    # next to the crawl: <slug>-full.json(.gz) -> <slug>-discovery.json
+    out = os.path.join(os.path.dirname(crawl_json) or ".", crawl_io.slug_of(crawl_json) + "-discovery.json")
     json.dump({"domain": dom, "found": {u: sorted(c) for u, c in found.items()},
                "not_crawled": sorted(missed)}, open(out, "w"), indent=1)
     print(f"\n  -> {out}")

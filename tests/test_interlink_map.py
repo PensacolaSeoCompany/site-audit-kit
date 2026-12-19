@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Tests for interlink-map.py (the public link-graph page). Run: python3 tests/test_interlink_map.py
+"""Tests for interlink-map.py (the public link-graph page). Run: python3 -I tests/test_interlink_map.py
 
-Guards objections/SYNTHESIS.md A2 / B4 (RU-02, UA-04): crawled URLs and anchor text were written
+Crawled URLs and anchor text were once written
 raw into a <script> block (json.dumps) and into tip.innerHTML, so a link such as
 /a</script><img src=x onerror=alert(1)> ran script on the published report host.
 Outputs only under tests/_out/linkmap/ (rebuilt on every run, a few KB)."""
@@ -61,6 +61,32 @@ class LinkMap(unittest.TestCase):
 
     def test_lists_escape_crawled_text(self):
         self.assertIn('&lt;/script&gt;&lt;img', self.page, 'crawled text not escaped in lists')
+
+class WhichLinksAreShown(unittest.TestCase):
+    """With link positions recorded, only the site-wide header menu and footer are left out, and the page says so."""
+    def _map(self, name, with_pos):
+        os.makedirs(OUT, exist_ok=True)
+        pages = []
+        for p in ('', '/a', '/b', '/c'):
+            links = [('/a', 'Menu A', 'header'), ('/b', 'Terms', 'footer')] + ([('/c', 'Start now', 'header'), ('/b', 'read b', 'main')] if p == '' else [])
+            pages.append({'url': BASE + p, 'internal_links': [dict({'href': BASE + t, 'anchor': a}, **({'pos': pos} if with_pos else {}))
+                                                              for t, a, pos in links if t != p]})
+        src, out = os.path.join(OUT, name + '.json'), os.path.join(OUT, name + '.html')
+        with open(src, 'w') as f: json.dump({'pages': pages}, f)
+        r = subprocess.run(['python3', TOOL, src, out, 'Acme'], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        with open(out, encoding='utf-8') as f: return f.read(), r.stdout
+
+    def test_menu_and_footer_are_hidden_and_counted(self):
+        page, out = self._map('pos', True)
+        self.assertIn('hidden header 3 footer 3, shown 2 of 8 links', out)
+        self.assertIn('except the', page)
+        self.assertIn('<b>Shown:</b> 2 links', page)
+
+    def test_an_older_crawl_says_it_is_an_estimate(self):
+        page, out = self._map('nopos', False)
+        self.assertIn('no position data', out)
+        self.assertIn('did not record where links sit', page)
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

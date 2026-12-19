@@ -4,7 +4,7 @@
 Each test names the incident it guards. The gate's folders are redirected into tests/_out/ through
 REPORTS_DIR (publish target) / CASES_DIR / KIT_WORK (backups) / CRAWL_DIR (findings sidecar), so the
 kit's real reports/ and work/ are never touched. tests/_out/ is rebuilt on every run (a few KB)."""
-import json, os, shutil, subprocess, unittest
+import gzip, hashlib, json, os, shutil, subprocess, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 GATE = os.path.join(HERE, '..', 'publish-run.sh')
 OUT = os.path.join(HERE, '_out', 'gate')
@@ -55,7 +55,7 @@ class Gate(unittest.TestCase):
         src = self.make_case('acme', html=page('<span class=ft>Trackers fire before visitors can consent</span>'))
         self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
 
-    def test_backups_leave_web_root(self):  # RU-01 / UA-03: backups were public
+    def test_backups_leave_web_root(self):  # backups were public
         src = self.make_case('acme')
         self.run_gate('acme', 'report', src)
         open(src, 'a').write('<!-- v2 -->')
@@ -65,12 +65,12 @@ class Gate(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(os.path.join(self.web, 'acme'))), ['site-audit.html'])
         self.assertTrue(os.listdir(os.path.join(self.bak, 'acme')), 'no backup written to the backup root')
 
-    def test_refuses_source_of_other_slug(self):  # RU-04: wrong client's page under a slug
+    def test_refuses_source_of_other_slug(self):  # wrong client's page under a slug
         self.make_case('acme'); other = self.make_case('other')
         r = self.run_gate('acme', 'report', other)
         self.assertEqual(r.returncode, 3, r.stdout)
 
-    def test_refuses_unverified(self):  # UA-05: published before any verification
+    def test_refuses_unverified(self):  # published before any verification
         src = self.make_case('acme', verified=False)
         self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
 
@@ -95,7 +95,7 @@ class Gate(unittest.TestCase):
         src = self.make_case('acme', html=page('<p class=muted>Title (64 characters)</p>'))
         self.assertEqual(self.run_gate('acme', 'report', src).returncode, 0)
 
-    def test_linkmap_kind(self):  # RU-02 / UA-04: link maps went public without the gate
+    def test_linkmap_kind(self):  # link maps went public without the gate
         self.make_case('acme')
         lm = os.path.join(self.case, 'acme', 'linkmap.html'); open(lm, 'w').write('<html>map</html>')
         r = self.run_gate('acme', 'linkmap', lm)
@@ -170,9 +170,54 @@ class Gate(unittest.TestCase):
         self.assertEqual(r.returncode, 3, r.stdout)
         self.assertIn('detailed', r.stdout)
 
-    def test_refuses_self_rating_finding(self):  # owner 2026-10-15: aggregateRating is never a finding
+    def test_refuses_self_rating_finding(self):
         src = self.make_case('acme', html=page('<span class=ft>Your website publishes its own star rating to Google</span>'))
         self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
+
+    def test_refuses_llms_txt_in_sitemap_finding(self):
+        src = self.make_case('acme', html=page('<span class=ft>Your sitemap lists a text file as a page</span>'))
+        self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
+        src = self.make_case('acme', html=page('<div class=wbody>FIX: remove /llms.txt from the sitemap and keep the file.</div>'))
+        self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
+
+    def test_llms_txt_in_a_page_table_is_fine(self):
+        src = self.make_case('acme', html=page('<p class=muted>https://acme.com/llms.txt 200</p>'))
+        self.assertEqual(self.run_gate('acme', 'report', src).returncode, 0)
+
+    def test_refuses_multiple_h1_finding(self):
+        src = self.make_case('acme', html=page('<span class=ft>21 posts still carry several main headlines</span>'))
+        self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
+        src = self.make_case('acme', html=page('<div class=wbody>Every page should have one main text headline (H1).</div>'))
+        self.assertEqual(self.run_gate('acme', 'report', src).returncode, 3)
+
+    def test_missing_h1_finding_is_fine(self):
+        src = self.make_case('acme', html=page('<span class=ft>57 pages missing a main headline (H1)</span>'))
+        self.assertEqual(self.run_gate('acme', 'report', src).returncode, 0)
+
+    # a big crawl: the page links its raw data as <slug>-site-audit-raw.json.gz (audit-lib/crawl_export.py)
+    def big_case(self, crawl=b'{"site": "acme", "pages": [{"url": "https://acme.test/"}]}', stamp=None):
+        open(os.path.join(self.rep, 'acme-full.json'), 'wb').write(crawl)
+        sha = stamp or hashlib.sha256(crawl).hexdigest()
+        return self.make_case('acme', html=page(f'<a href="acme-site-audit-raw.json.gz" download>data</a>'
+                                                f'<!-- crawl-data-source: acme-full.json sha256={sha} -->'))
+
+    def test_crawl_data_is_published_beside_the_page(self):  # the link was dead on every big report
+        src = self.big_case()
+        r = self.run_gate('acme', 'report', src, 'acme')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with gzip.open(self.pub('acme-site-audit-raw.json.gz')) as f:
+            self.assertEqual(json.load(f)['pages'][0]['url'], 'https://acme.test/')
+
+    def test_crawl_replaced_after_the_build_is_refused(self):
+        src = self.big_case(stamp='0' * 64)
+        r = self.run_gate('acme', 'report', src, 'acme')
+        self.assertEqual(r.returncode, 3, r.stdout)
+        self.assertFalse(os.path.exists(self.pub('site-audit.html')))
+
+    def test_missing_crawl_is_refused_not_a_dead_link(self):
+        src = self.big_case()
+        os.remove(os.path.join(self.rep, 'acme-full.json'))
+        self.assertEqual(self.run_gate('acme', 'report', src, 'acme').returncode, 3)
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)

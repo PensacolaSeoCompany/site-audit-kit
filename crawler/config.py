@@ -18,13 +18,9 @@ KIT_WORK = Path(os.environ.get("KIT_WORK") or (KIT_HOME / "work"))
 SQLITE_PATH = Path(os.environ.get("CRAWLER_SQLITE") or (KIT_WORK / "crawler.sqlite"))
 
 
-# Default Googlebot mobile user-agent
-GOOGLEBOT_MOBILE_UA = (
-    "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/131.0.6778.69 Mobile Safari/537.36 "
-    "(compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-)
+# The kit says who it is: the same user agent as every other tool (env CRAWL_UA overrides it)
+DEFAULT_UA = (os.environ.get("CRAWL_UA")
+              or "GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)")
 
 
 def _env(name: str, default: str = "") -> str:
@@ -67,7 +63,7 @@ class CrawlConfig:
     timeout_seconds: int = 20
 
     # User-agent
-    user_agent: str = GOOGLEBOT_MOBILE_UA
+    user_agent: str = DEFAULT_UA
 
     # Robots / link policy
     respect_robots: bool = True

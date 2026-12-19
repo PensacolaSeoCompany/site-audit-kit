@@ -1,0 +1,1269 @@
+{
+ "site": "linksgood.example",
+ "seed": "https://linksgood.example/",
+ "pages_crawled": 8,
+ "extract_schema": 5,
+ "extract_oids": [
+  "20261206T120000Z-b3fixture"
+ ],
+ "max_pages": 1000,
+ "stage_counters": {
+  "stage4.rows": 8
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "external_checked": true,
+ "external_links": [
+  {
+   "url": "https://other.example/roof-guide",
+   "status": 200,
+   "linked_from": [
+    "https://linksgood.example/"
+   ],
+   "count": 1
+  }
+ ],
+ "image_checks": {
+  "cap": 200,
+  "candidates": 12,
+  "checked": [
+   {
+    "url": "https://linksgood.example/img/about-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/about-front-door.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/contact-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/contact-front-door.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/gutters-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/gutters-front-door.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/login-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/login-front-door.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/roof-0.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/roof-0.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/roof-1.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/roof-1.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/roof-2.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/roof-2.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/roof-3.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/roof-3.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/roof-4.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/roof-4.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/roofs-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/roofs-front-door.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/search-?s=metal-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/search-?s=metal-front-door.webp"
+   },
+   {
+    "url": "https://linksgood.example/img/siding-front-door.webp",
+    "status": 200,
+    "content_type": "image/webp",
+    "bytes": 40000,
+    "final": "https://linksgood.example/img/siding-front-door.webp"
+   }
+  ],
+  "stopped": null
+ },
+ "_doc": "Fixture: every Links / Images / URL Structure rule passes (tests/test_rules_links.py; written by make-fixtures.py).",
+ "pages": [
+  {
+   "url": "https://linksgood.example/",
+   "final_url": "https://linksgood.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/",
+   "title": "Page /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://other.example/roof-guide",
+     "anchor": "Roof care guide",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "images_total": 5,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/roof-0.webp",
+     "https://linksgood.example/img/roof-1.webp",
+     "https://linksgood.example/img/roof-2.webp",
+     "https://linksgood.example/img/roof-3.webp",
+     "https://linksgood.example/img/roof-4.webp"
+    ]
+   },
+   "href_odd": [
+    {
+     "kind": "scheme",
+     "href": "sms:+15125550100",
+     "text": "Text us"
+    },
+    {
+     "kind": "scheme",
+     "href": "whatsapp://send?phone=1",
+     "text": "WhatsApp"
+    }
+   ],
+   "href_odd_n": {
+    "scheme": 2
+   },
+   "contact_links": [
+    {
+     "href": "tel:+15125550100",
+     "text": "Call"
+    },
+    {
+     "href": "mailto:info@linksgood.example?subject=Hi",
+     "text": "Email"
+    },
+    {
+     "href": "mailto:?subject=Look&body=x",
+     "text": "Share"
+    }
+   ],
+   "contact_links_n": 3,
+   "fragment_links": {
+    "n": 2,
+    "missing": []
+   },
+   "onclick_nav": [
+    {
+     "tag": "button",
+     "href": null,
+     "target": "/roofs/",
+     "text": "Roofs"
+    }
+   ],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/roof-0.webp",
+     "alt": "Finished roof number 0",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksgood.example/img/roof-1.webp",
+     "alt": "Finished roof number 1",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksgood.example/img/roof-2.webp",
+     "alt": "Finished roof number 2",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksgood.example/img/roof-3.webp",
+     "alt": "Finished roof number 3",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": true,
+     "srcset": true,
+     "pic": false
+    },
+    {
+     "src": "https://linksgood.example/img/roof-4.webp",
+     "alt": "Finished roof number 4",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": true,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 1
+  },
+  {
+   "url": "https://linksgood.example/roofs/",
+   "final_url": "https://linksgood.example/roofs/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/roofs/",
+   "title": "Page /roofs/",
+   "headings": {
+    "h1": [
+     "Heading /roofs/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/roofs-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/roofs-front-door.webp",
+     "alt": "Front door of the roofs project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksgood.example/gutters/",
+   "final_url": "https://linksgood.example/gutters/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/gutters/",
+   "title": "Page /gutters/",
+   "headings": {
+    "h1": [
+     "Heading /gutters/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/gutters-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/gutters-front-door.webp",
+     "alt": "Front door of the gutters project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksgood.example/siding/",
+   "final_url": "https://linksgood.example/siding/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/siding/",
+   "title": "Page /siding/",
+   "headings": {
+    "h1": [
+     "Heading /siding/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/siding-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/siding-front-door.webp",
+     "alt": "Front door of the siding project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksgood.example/about/",
+   "final_url": "https://linksgood.example/about/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/about/",
+   "title": "Page /about/",
+   "headings": {
+    "h1": [
+     "Heading /about/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/about-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/about-front-door.webp",
+     "alt": "Front door of the about project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksgood.example/contact/",
+   "final_url": "https://linksgood.example/contact/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/contact/",
+   "title": "Page /contact/",
+   "headings": {
+    "h1": [
+     "Heading /contact/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/login/",
+     "anchor": "Log in",
+     "rel": "nofollow",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/contact-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/contact-front-door.webp",
+     "alt": "Front door of the contact project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksgood.example/login/",
+   "final_url": "https://linksgood.example/login/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "indexable": false,
+   "meta_robots": "",
+   "canonical": "https://linksgood.example/login/",
+   "title": "Page /login/",
+   "headings": {
+    "h1": [
+     "Heading /login/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/login-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/login-front-door.webp",
+     "alt": "Front door of the login project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  },
+  {
+   "url": "https://linksgood.example/search/?s=metal",
+   "final_url": "https://linksgood.example/search/?s=metal",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "indexable": false,
+   "meta_robots": "",
+   "canonical": "",
+   "title": "Page /search/?s=metal",
+   "headings": {
+    "h1": [
+     "Heading /search/?s=metal"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://linksgood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "Metal roofs",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "Gutter repair",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "Vinyl siding",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "About our crew",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "Contact us",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://linksgood.example/roofs/",
+     "anchor": "See our metal roofs work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/gutters/",
+     "anchor": "See our gutter repair work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/siding/",
+     "anchor": "See our vinyl siding work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/about/",
+     "anchor": "See our about our crew work",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://linksgood.example/contact/",
+     "anchor": "See our contact us work",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "https://linksgood.example/img/search-?s=metal-front-door.webp"
+    ]
+   },
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "onclick_nav": [],
+   "local_file_refs": [],
+   "img_tags": [
+    {
+     "src": "https://linksgood.example/img/search-?s=metal-front-door.webp",
+     "alt": "Front door of the search/?s=metal project",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "picture_no_img": 0,
+   "figures": {
+    "n": 1,
+    "no_caption": 0
+   },
+   "inline_svg": {
+    "n": 1,
+    "bytes": [
+     600
+    ]
+   },
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "click_attr_other": [],
+   "click_attr_other_n": 0,
+   "onclick_nav_n": 0
+  }
+ ]
+}

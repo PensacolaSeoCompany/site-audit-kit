@@ -1,0 +1,138 @@
+{
+ "_doc": "Fixture: a tiny healthy site, extract schema 8, robots.txt answered 200 once. tests/test_rules_robots_errors.py derives every case from this by changing a few fields.",
+ "site": "small-site.example",
+ "seed": "https://small-site.example/",
+ "pages_crawled": 3,
+ "extract_schema": 8,
+ "max_pages": 500,
+ "stage_counters": {
+  "stage1.budget": 0
+ },
+ "transport": {},
+ "robots_txt": {
+  "url": "https://small-site.example/robots.txt",
+  "status": 200,
+  "text": "User-agent: *\nAllow: /\n",
+  "truncated": false
+ },
+ "robots_attempts": [
+  {
+   "status": 200,
+   "at": "2026-12-17T10:00:00Z"
+  }
+ ],
+ "image_checks": {
+  "candidates": 2,
+  "checked": [
+   {
+    "url": "https://small-site.example/img/a.jpg",
+    "status": 200,
+    "bytes": 1000
+   },
+   {
+    "url": "https://small-site.example/img/b.jpg",
+    "status": 200,
+    "bytes": 1000
+   }
+  ]
+ },
+ "pages": [
+  {
+   "url": "https://small-site.example/",
+   "final_url": "https://small-site.example/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "title": "Page /",
+   "word_count": 300,
+   "internal_links": [
+    {
+     "href": "https://small-site.example/",
+     "anchor": "home",
+     "rel": ""
+    }
+   ],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "img_tags": [
+    {
+     "src": "https://small-site.example/img/a.jpg",
+     "alt": "a"
+    }
+   ],
+   "resp_headers": {
+    "server": "nginx",
+    "cache-control": "no-cache",
+    "last-modified": "Mon, 01 Dec 2026 10:00:00 GMT"
+   },
+   "etag": null,
+   "last_modified": "Mon, 01 Dec 2026 10:00:00 GMT"
+  },
+  {
+   "url": "https://small-site.example/a/",
+   "final_url": "https://small-site.example/a/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "title": "Page /a/",
+   "word_count": 300,
+   "internal_links": [
+    {
+     "href": "https://small-site.example/",
+     "anchor": "home",
+     "rel": ""
+    }
+   ],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "img_tags": [
+    {
+     "src": "https://small-site.example/img/b.jpg",
+     "alt": "b"
+    }
+   ],
+   "resp_headers": {
+    "server": "nginx",
+    "cache-control": "no-cache",
+    "last-modified": "Mon, 01 Dec 2026 10:00:00 GMT"
+   },
+   "etag": null,
+   "last_modified": "Mon, 01 Dec 2026 10:00:00 GMT"
+  },
+  {
+   "url": "https://small-site.example/b/",
+   "final_url": "https://small-site.example/b/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "title": "Page /b/",
+   "word_count": 300,
+   "internal_links": [
+    {
+     "href": "https://small-site.example/",
+     "anchor": "home",
+     "rel": ""
+    }
+   ],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "img_tags": [],
+   "resp_headers": {
+    "server": "nginx",
+    "cache-control": "no-cache",
+    "last-modified": "Mon, 01 Dec 2026 10:00:00 GMT"
+   },
+   "etag": null,
+   "last_modified": "Mon, 01 Dec 2026 10:00:00 GMT"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bad.example/</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://bad.example/noidx-sm</loc><lastmod>yesterday</lastmod></url>
+  <url><loc>https://bad.example/private/p</loc><lastmod>2099-01-01</lastmod></url>
+  <url><loc>https://bad.example/canon-away</loc></url>
+  <url><loc>https://bad.example/canon-away</loc></url>
+  <url><loc>https://bad.example/blog/page/2/</loc></url>
+  <url><loc>https://bad.example/orphan</loc></url>
+  <url><loc>https://bad.example/old</loc></url>
+  <url><loc>https://bad.example/gone</loc></url>
+  <url><loc>https://bad.example/a</loc><lastmod>2026-01-01</lastmod></url>
+  <url><loc>https://other.example/x</loc></url>
+  <url><loc>https://other.example/y</loc></url>
+  <url><loc>https://bad.example/llms.txt</loc></url>
+</urlset>

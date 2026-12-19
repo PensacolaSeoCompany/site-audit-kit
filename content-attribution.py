@@ -14,16 +14,20 @@ import sys, json, re, subprocess, tempfile, os, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crawl_transport as _tx
 import kit_env
+import browser_guard
 
 URLS = sys.argv[1:]
 NODE_SCRIPT = r'''
 const puppeteer = __PUPPETEER__;
+const { guardPage } = require(__GUARD__);   // robots.txt on every navigation, nothing sent (browser_guard.py)
 (async()=>{
  const b=await puppeteer.launch({headless:'new',executablePath:__CHROME__,
    args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
  const p=await b.newPage();
  await p.setUserAgent(__UA__);
- await p.goto(process.argv[2],{waitUntil:'networkidle2',timeout:60000});
+ const g=await guardPage(p,process.argv[2]);
+ try {
+ await g.load(()=>p.goto(process.argv[2],{waitUntil:'networkidle2',timeout:60000}));
  await p.evaluate(async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,180));}});
  await new Promise(r=>setTimeout(r,2500));
  const data=await p.evaluate(()=>{
@@ -41,11 +45,12 @@ const puppeteer = __PUPPETEER__;
      w:f.clientWidth,h:f.clientHeight})).filter(f=>f.src);
    return {total: words(document.body.innerText), containers: out, frames};
  });
+ g.check();                                  // a script that left for a forbidden page after the load
  console.log(JSON.stringify(data));
- await b.close();
-})();
+ } finally { await b.close(); await g.done(); }
+})().catch(e=>{console.error(String(e&&e.message||e));process.exit(1);});
 '''
-NODE_SCRIPT = NODE_SCRIPT.replace('__UA__', json.dumps(_tx.UA)).replace('__PUPPETEER__', kit_env.puppeteer_require_js()).replace(
+NODE_SCRIPT = NODE_SCRIPT.replace('__UA__', json.dumps(_tx.UA)).replace('__GUARD__', json.dumps(str(kit_env.KIT_HOME / 'browser-guard.js'))).replace('__PUPPETEER__', kit_env.puppeteer_require_js()).replace(
     '__CHROME__', json.dumps(kit_env.chrome_bin(required=True)))
 (kit_env.KIT_WORK / 'tmp').mkdir(parents=True, exist_ok=True)
 tf = tempfile.NamedTemporaryFile('w', suffix='.cjs', delete=False, dir=kit_env.KIT_WORK / 'tmp')
@@ -60,7 +65,9 @@ def rawwords(url):
     return None so the caller can say UNKNOWN instead of the stage dying or, worse, a zero
     word-count being read as "this page is empty".
     """
-    st, h = _tx.fetch(url, timeout=30)
+    # 2026-10-15: the page DECODED by the shared transport (gzip/deflate/br);
+    # an undecodable body comes back as (None, "") and is UNKNOWN here, never "words missing in raw"
+    st, h = _tx.fetch_page(url, timeout=30)
     if st != 200 or not h:
         print(f"   ⚠️ UNKNOWN — {url} returned {st} to the audit fetch "
               f"({'proxied' if _tx.PROXY else 'direct'}); attribution NOT measured for this URL",
@@ -77,8 +84,13 @@ for url in URLS:
     rawset, rawn, rawhtml = rawwords(url)
     if rawset is None:
         continue
-    _tx.pacer(url).wait()
-    r = subprocess.run(['node', tf.name, url], capture_output=True, text=True, timeout=120)
+    try:
+        r, guard = browser_guard.run_node(['node', tf.name, url], url, timeout=120)
+    except subprocess.TimeoutExpired:
+        print(f'{url}\n  RENDER FAILED: no answer in 120 s'); continue
+    if guard.refused:
+        print(f"{url}\n   SKIPPED — {guard.why()}, where this page leads; not measured")
+        continue
     try:
         data = json.loads(r.stdout.strip().splitlines()[-1])
     except Exception:

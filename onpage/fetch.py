@@ -29,7 +29,7 @@ Rules:
   characters) is judged by the size-free evidence only. block_kind "check".
 - Not HTML (PDF, image, JSON) -> not measured.
 - Another SITE is never measured: redirected_to_other_site = the address ended on another website (another
-  registrable domain: sdplumbing.com -> sdair.com; a move between www and no www, http and https, or to a
+  registrable domain: northplumbing.example -> northair.example; a move between www and no www, http and https, or to a
   subdomain of the same site is fine). The error says where it went; no browser visit and no browser
   retry follow (a block on that other site is not this page's block).
 - A different page is not measured, the error says why: redirected_to_other_page = the path of the

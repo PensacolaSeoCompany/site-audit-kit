@@ -3,8 +3,8 @@
 READ-ONLY: this tool only reads (GET/HEAD requests and page loads at most); it never submits a
 form, logs in, or changes anything on a site.
 (pharma-hack pages aren't linked from the site). This compares the crawl to (a) every sitemap
-and (b) Google's index, and flags spam-signature paths. Found live: a chiropractic site had
-~96 /autodiscover/ed/*.php German pharma pages indexed, 0 linked, 0 in our crawl.
+and (b) Google's index, and flags spam-signature paths. Found live: a client site had
+dozens of /autodiscover/ed/*.php pharma pages indexed, 0 linked, 0 in our crawl.
 Usage: hack-scan.py <crawl.json> <homepage-url>
 """
 import sys, json, re, os as _os, urllib.request
@@ -12,25 +12,21 @@ from urllib.parse import urlparse
 # §65 2026-08-06: shared transport — installs the CRAWL_PROXY opener globally (see crawl_transport.py)
 sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import crawl_transport as _tx
+from crawl_io import load_crawl   # plain or .gz crawl (2026-10-15)
 
-# SITEMAP CHILD URLS WITH ESCAPED QUERY STRINGS (a Shopify store 2026-09-22): Shopify's index
-# lists children as sitemap_products_1.xml?from=…&amp;to=… — XML-escaped, and with a query after
-# .xml. `loc.endswith('.xml')` was False so the children were treated as PAGES (5 "orphans"), and the
-# un-unescaped URL fetched with a literal &amp; returned 0 <loc>s (sitemap count 26 instead of 2,285).
-import html as _html_sm
-from urllib.parse import urlparse as _up_sm
-def _sm_unescape(u): return _html_sm.unescape((u or "").strip())
-def _sm_is_index(u): return _up_sm(_sm_unescape(u)).path.lower().endswith(".xml")
+# Sitemap reading lives in sitemap_reader.py (one parser for every stage, 2026-10-15); it keeps the
+# 2026-09-22 rule (a Shopify store): child URLs like sitemap_products_1.xml?from=…&amp;to=… are unescaped.
 
 CRAWL, HOME = sys.argv[1], sys.argv[2]
 base = re.match(r'https?://[^/]+', HOME).group(0)
+_tx.set_audited(base)
 def get(u):
     try: return urllib.request.urlopen(urllib.request.Request(u,headers=_tx.HDRS),timeout=25).read().decode('utf-8','replace')   # bot UA, paced, robots-checked
     except Exception: return ''
 
-_crawl_doc = json.load(open(CRAWL))
+_crawl_doc = load_crawl(CRAWL)
 _pages = _crawl_doc.get('pages', [])
-# robots.txt-disallowed URLs (owner safety rule 2026-10-14): the crawl recorded them without fetching
+# robots.txt-disallowed URLs (2026-10-14): the crawl recorded them without fetching
 # them, and this scan does not fetch them either. A sitemap URL robots.txt disallows is "not checked
 # (robots)", never "not reached by the crawl" (that would read as an orphan or an injection).
 _robots_skip = {(d.get('url') or '').split('#')[0].rstrip('/') for d in (_crawl_doc.get('robots_disallowed') or [])}
@@ -60,22 +56,20 @@ for p in _pages:
     reached.add(p.get('url','').split('#')[0].rstrip('/'))
     if p.get('final_url'): reached.add(p['final_url'].split('#')[0].rstrip('/'))
 
-# 1. gather every sitemap URL (follow sitemap index)
-sm_urls=set(); seen=set(); sm_spelling={}
-robots=get(base+'/robots.txt')
-roots=re.findall(r'Sitemap:\s*(\S+)', robots) or [base+'/sitemap.xml',base+'/sitemap_index.xml']
-queue=list(roots)
-while queue:
-    sm=queue.pop()
-    if sm in seen: continue
-    seen.add(sm); x=get(sm)
-    for loc in re.findall(r'<loc>([^<]+)</loc>', x):
-        loc = _sm_unescape(loc)
-        if _sm_is_index(loc): queue.append(loc)
-        else:
-            _as_listed = loc.split('#')[0].strip()
-            sm_urls.add(_as_listed.rstrip('/'))
-            sm_spelling[_as_listed.rstrip('/')] = _as_listed   # keep the sitemap's own spelling
+# 1. gather every sitemap URL (follow sitemap index). ONE shared parser (sitemap_reader, 2026-10-15):
+# robots.txt Sitemap: lines, <sitemapindex> children, CDATA locs (a client site: an SEO plugin wraps every <loc>
+# in CDATA and the old regex read 0 of 45 URLs), XSL stylesheets, gzip, RSS/Atom sitemaps.
+import sitemap_reader as _smr
+sm_urls=set(); sm_spelling={}
+_smw = _smr.collect(base)
+robots = _smw.robots_text
+for loc in _smw.urls:
+    _as_listed = loc.split('#')[0].strip()
+    sm_urls.add(_as_listed.rstrip('/'))
+    sm_spelling[_as_listed.rstrip('/')] = _as_listed   # keep the sitemap's own spelling
+if _smw.transient and not sm_urls:
+    print(f"⚠️ sitemap UNKNOWN: {len(_smw.transient)} sitemap file(s) could not be fetched "
+          f"({sorted(set(map(str, _smw.transient.values())))}) — a transport result, not 'no sitemap'")
 
 # 2. spam-signature paths anywhere we can see them
 SPAM_PATHS=['/autodiscover/','/wp-content/uploads/']  # dirs that should NOT hold .php
@@ -119,7 +113,7 @@ if _maxp and len(_pages) >= _maxp and len(sm_urls) > len(crawled):
 print(f"in sitemap but NOT reached by crawl (orphans/injections): {len(in_sm_not_crawled)}")
 print(f"in sitemap but not checked (robots): {len(not_checked_robots)}   (robots.txt asks crawlers to stay out; not counted as orphans)")
 print("   (orphan test = zero internal links pointing at the page, from the crawl's link graph)")
-# List them + probe a sample (2026-07-31, owner: "is this bad internal linking?"). The count alone
+# List them + probe a sample (2026-07-31). The count alone
 # can't answer the reader's question: a LIVE unreached URL is an orphan page (internal-linking
 # problem); a REDIRECTING one is a stale sitemap entry (sitemap problem). Probe 12 to say which.
 if in_sm_not_crawled:
@@ -176,7 +170,7 @@ if in_sm_not_crawled:
         if _jsmark:
             print(f"ORPHAN-CAUSE: {base + _idx} paginates with JavaScript only "
                   f"({'; '.join(dict.fromkeys(_jsmark))}) — crawlers cannot advance past page one")
-            # SECOND LOCK (a roofing site 2026-07-31, owner spotted it): the WP paginated
+            # SECOND LOCK (a roofing site 2026-07-31): the WP paginated
             # archive /page/2/ EXISTS but canonicals to the base page — so even with real pager
             # links Google is told pages 2..N are duplicates of page 1 and discards the post
             # links they carry. Paginated pages must SELF-canonicalize. The crawl never fetches
@@ -191,7 +185,7 @@ if in_sm_not_crawled:
                         print(f"PAGINATION-CANONICAL-TRAP: {base + _idx}page/2/ exists but declares "
                               f"canonical -> {base + _idx} — paginated pages must self-canonicalize, "
                               f"or Google discards pages 2+ (and every post link on them) as duplicates")
-            # THIRD LOCK (a roofing site 2026-07-31, owner: "it compounds the number of URLs"):
+            # THIRD LOCK (a roofing site 2026-07-31):
             # FacetWP also mints PARAMETER URLs (?_paged=N, ?_<facet>=X) via pushState. If the
             # server returns 200 for ANY parameter value with the same page-one content (no
             # server-side bound check — ?_paged=999 works), the URL space is unbounded: facet
@@ -207,7 +201,7 @@ if in_sm_not_crawled:
                     print(f"INFINITE-FACET-URLS: {base + _idx}?_paged=<any value> returns 200 with "
                           f"page-one content (tested 2 and 999) — filter/page parameters mint an "
                           f"unbounded space of duplicate URLs, and robots.txt does not block them")
-                    # REAL combinations, not synthetic ones (owner correction 2026-07-31): Google
+                    # REAL combinations, not synthetic ones (2026-07-31): Google
                     # doesn't invent ?_paged=999 — it interacts with the filters, and each
                     # filter-value × page-number pair becomes its own URL. Enumerate the actual
                     # space from the facet values on the page and probe one real combination.
@@ -248,15 +242,15 @@ if not key:
     print("\n   index probe skipped: no SERPAPI_KEY (Google index count UNKNOWN, not zero)")
 if key:
     dom=urlparse(HOME).netloc
-    # `site:` must use the APEX domain, never www and never a scheme (owner correction 2026-07-31).
+    # `site:` must use the APEX domain, never www and never a scheme (2026-07-31).
     # `site:www.example.com` scopes the query to that ONE subdomain and silently omits everything
     # indexed on the apex (or any other subdomain) — on a site serving BOTH hosts that under-counts
     # badly and we then read the shortfall as "Google is ignoring this site". `site:example.com`
     # covers the domain and its subdomains.
     dom = re.sub(r'^www\.', '', dom)
     def serp(q):
-        u='https://serpapi.com/search.json?engine=google&q='+urllib.request.quote(q)+'&num=20&api_key='+key
-        try: return json.loads(get(u) or '{}')
+        # verified certificate, no redirect, never through CRAWL_PROXY (crawl_transport.search_api)
+        try: return _tx.search_api({'engine': 'google', 'q': q, 'num': 20}, key, timeout=25)
         except Exception: return {}
     idx=serp('site:'+dom)
     total=(idx.get('search_information') or {}).get('total_results')
@@ -299,9 +293,19 @@ if key:
     # probe common hack dirs directly in the index
     for probe in ['site:%s/autodiscover'%dom,'site:%s inurl:.php'%dom,'site:%s kamagra OR viagra OR cialis'%dom]:
         r=serp(probe); hits=r.get('organic_results') or []
-        if hits:
-            print(f"   🚨 `{probe}` -> {(r.get('search_information') or {}).get('total_results')} results:")
-            for h in hits[:6]: print(f"        {h.get('link')}")
+        # HOST FILTER (2026-11-19, a client site): Google sometimes
+        # ignores `site:` and returns the open web (stackoverflow, csdn, viagra.com, "39,000,000 results").
+        # Only results ON the audited domain (apex or a subdomain) can be an alarm.
+        def _on_site(link):
+            h = (urlparse(link or '').netloc or '').lower().split(':')[0]
+            return h == dom or h.endswith('.' + dom)
+        own = [h for h in hits if _on_site(h.get('link'))]
+        if own:
+            print(f"   🚨 `{probe}` -> {len(own)} result(s) on {dom} (Google estimate "
+                  f"{(r.get('search_information') or {}).get('total_results')}):")
+            for h in own[:6]: print(f"        {h.get('link')}")
+        elif hits:
+            print(f"   (`{probe}` returned {len(hits)} result(s), none on {dom}: Google ignored `site:`; not an alarm)")
 
 print("\nNOTE: orphaned injections may NOT appear in the sitemap either — also run a")
 print("`site:<domain>` index-count check and compare to crawl count. A big gap = investigate.")

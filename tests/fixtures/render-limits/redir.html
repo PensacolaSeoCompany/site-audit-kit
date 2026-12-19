@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Redirect page</title><script src="/r/12/0.js"></script></head>
+<body><h1>Redirect page</h1><p>Words written in the HTML of this page for the redirect test.</p><div id="a"></div>
+<script>
+fetch('/r/20/0').then(function (r) { return r.text(); }).then(function (t) { document.getElementById('a').textContent = t; })
+  .catch(function () {});
+fetch('/r/21/0').catch(function () {});
+fetch('/r/25/0').catch(function () {});
+</script></body></html>

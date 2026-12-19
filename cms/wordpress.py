@@ -22,7 +22,7 @@ proved both failure directions:
 The generic crawl finds SYMPTOMS ("orphan pages", "thin pages"). This module names the CAUSE and the
 exact setting that fixes it.
 
-WHAT IT CHECKS  (4 groups — owner-selected 2026-08-05)
+WHAT IT CHECKS  (4 groups, 2026-08-05)
   W1 ARCHIVES     tag / category / author / attachment: count, index state, sitemap presence
   W2 SEO PLUGIN   which plugin, and its REAL archive config inferred from the sitemaps it publishes
   W3 EXPOSURE     wp-json user enumeration, xmlrpc, readme.html version disclosure, login exposure
@@ -36,10 +36,12 @@ EVIDENCE RULES (house doctrine)
     never as "absent". A 403 must never become "this site has no sitemap".
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from crawl_io import load_crawl   # plain or .gz crawl (2026-10-15)
 import urllib.request as _ur
 from urllib.parse import urlparse
 
-# polite layer (owner safety rule 2026-10-14): bot UA, pacing, robots.txt for every urllib request
+# polite layer (2026-10-14): bot UA, pacing, robots.txt for every urllib request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import crawl_transport as _tx
 UA = _tx.UA
@@ -81,7 +83,7 @@ def locs(xml):
 def main():
     if len(sys.argv) < 2:
         sys.exit("usage: cms/wordpress.py <crawl.json> [homepage-url]")
-    D = json.load(open(sys.argv[1]))
+    D = load_crawl(sys.argv[1])
     P = D.get("pages") or []
     site = (D.get("site") or "").replace("www.", "")
     base = sys.argv[2].rstrip("/") if len(sys.argv) > 2 else f"https://{site}"
@@ -266,12 +268,27 @@ def main():
 
     # wp-json user enumeration: publishes every author's slug + display name to anyone, and is the
     # standard first step for credential-stuffing a WP login.
+    # THREE OUTCOMES (2026-10-15): exposed / refused WITH PROOF /
+    # NOT MEASURED. Our probe met a Cloudflare 403 challenge on a client site and printed "ok — REST user
+    # list is blocked"; another IP read 8 login names from the same address. A 401/403/429, a challenge
+    # page, a 5xx or no answer says nothing about the list: it is UNKNOWN, never a pass. The only
+    # refusal that proves anything is WordPress's own JSON error (rest_user_cannot_view, rest_no_route,
+    # rest_forbidden...), or a 404 that is not a challenge.
     st, body = fetch(f"{base}/wp-json/wp/v2/users")
-    if st == 200 and body.strip().startswith("["):
+    _wp_err = None
+    try:
+        _j = json.loads(body) if (body or "").strip().startswith("{") else None
+        _wp_err = _j.get("code") if isinstance(_j, dict) and str(_j.get("code", "")).startswith("rest_") else None
+    except Exception:
+        _wp_err = None
+    _chal = bool(body and WAF.search(body)) or bool(re.search(r"challenge-platform|cf-chl|captcha", body or "", re.I))
+    if st == 200 and body.strip().startswith("[") and not _chal:
         try:
             users = json.loads(body)
         except Exception:
             users = []
+        if not users:
+            print("   ok — REST user list answers with no users")
         if users:
             flags += 1
             names = [u.get("slug") or u.get("name") for u in users][:6]
@@ -279,12 +296,17 @@ def main():
                   f"{', '.join(str(n) for n in names)}")
             print("      This hands out valid usernames for login attacks. FIX: disable REST user")
             print("      enumeration (most security plugins have a one-click toggle).")
-    elif blocked(st, body):
-        print("   ok — REST user list is blocked")
+    elif _wp_err and not _chal:
+        print(f"   ok — REST user list refused by WordPress itself (HTTP {st}, {_wp_err})")
+    elif st == 404 and not _chal:
+        print("   ok — REST user list not exposed (HTTP 404)")
     else:
-        print("   ok — REST user list not exposed")
+        _why = ("a bot challenge page" if _chal else
+                f"HTTP {st}" if st else "no answer")
+        print(f"   ⚠️ UNKNOWN — REST user list NOT MEASURED: our probe got {_why}, which says nothing "
+              "about whether the list is public (another network may read it). Not a pass.")
 
-    # READ-ONLY (owner safety rule 2026-10-14): the kit never POSTs to a site, so xmlrpc.php is
+    # READ-ONLY (2026-10-14): the kit never POSTs to a site, so xmlrpc.php is
     # judged from a GET alone. WordPress answers a GET with 405 + "XML-RPC server accepts POST
     # requests only" when the endpoint is live. A throttled or walled answer (a cleaning-company
     # site 2026-08-07 returned GET 405 + a plain 429/error body under its resource cap) is UNKNOWN,

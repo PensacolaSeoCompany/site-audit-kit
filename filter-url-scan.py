@@ -3,14 +3,14 @@
 READ-ONLY: this tool only reads (GET/HEAD requests and page loads at most); it never submits a
 form, logs in, or changes anything on a site.
 
-WHY (a blog/shop site 2026-08-02, owner: "there are filters that create new URLs"): a blog/shop
+WHY (a blog/shop site 2026-08-02): a blog/shop
 listing exposes category/tag/sort/price filters as BUTTONS or JS-injected links that build
 `?category=x&tag=y` URLs via pushState. Each combination is a real 200 URL, often index,follow,
 and canonical-to-the-clean-listing — a duplicate URL space Google can crawl into. A raw
 crawl never sees the controls (they hydrate client-side); the FacetWP detector (a roofing site) only fired
 via hack-scan's orphan probe. This renders the listing pages and probes the space directly.
 
-COUNTING DISCIPLINE (owner reframe 2026-08-03): Google does NOT fabricate URLs — it crawls only
+COUNTING DISCIPLINE (2026-08-03): Google does NOT fabricate URLs — it crawls only
 what is ACTUALLY EXPOSED: rendered anchors carrying ?params, URLs the filter UI itself generates
 (pushState/replaceState + click), and the pagination URLs the paginator LINKS. So the SIZE of the
 space is measured from what the site links/generates, NOT by us inventing ?page=999 and counting
@@ -36,10 +36,11 @@ from urllib.parse import urlparse, parse_qs, urlencode
 # §65 2026-08-06: shared transport — installs the CRAWL_PROXY opener globally (see crawl_transport.py)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crawl_transport as _tx
+import browser_guard
 
 UA = _tx.UA   # honours CRAWL_UA (§45, a garage-door site 2026-09-22)
 # Filter/facet param names. The leading-underscore branch (FacetWP mints ?_<facet>=x) is kept but
-# NARROWED so tracking/system params never masquerade as filters (owner QA 2026-08-03). Explicit
+# NARROWED so tracking/system params never masquerade as filters (2026-08-03). Explicit
 # denylist below overrides any match.
 FILTER_KEYS = re.compile(r'^(category|categories|tag|tags|filter|filters|sort|sortby|order|type|'
                          r'color|colour|size|brand|price|_paged|paged|page|facet|refine|'
@@ -58,6 +59,7 @@ def is_filter_key(k):
 
 NODE = r'''
 const puppeteer = __PUPPETEER__;
+const { guardPage } = require(__GUARD__);   // robots.txt on every navigation, nothing sent (browser_guard.py)
 (async () => {
   const b = await puppeteer.launch({headless:'new', executablePath:__CHROME__,
     args:['--no-sandbox','--disable-gpu','--disable-dev-shm-usage']});
@@ -69,8 +71,24 @@ const puppeteer = __PUPPETEER__;
     const oh = history.pushState; history.pushState = function(s,t,u){ if(u) rec(u); return oh.apply(this, arguments); };
     const or = history.replaceState; history.replaceState = function(s,t,u){ if(u) rec(u); return or.apply(this, arguments); };
   });
-  await p.goto(process.argv[2], {waitUntil:'networkidle2', timeout:60000});
+  const g = await guardPage(p, process.argv[2]);
+  try {
+  await g.load(() => p.goto(process.argv[2], {waitUntil:'networkidle2', timeout:60000}));
   await new Promise(r => setTimeout(r, 2000));
+  g.check();
+  // From here on the kit clicks: only GET and HEAD go out. A control that opens its address as a page is followed
+  // when robots.txt allows it (it waits its turn), so the address is read after the page has changed; a forbidden
+  // one is not opened and its address is kept.
+  g.clicked = true;
+  const settle = async (n) => {
+    await new Promise(r => setTimeout(r, 250));
+    if (g.tried === n) return '';
+    for (let i = 0; i < 40 && g.pending; i++) await new Promise(r => setTimeout(r, 250));
+    await p.waitForFunction(() => document.readyState !== 'loading', {timeout: 5000}).catch(() => {});
+    const u = g.refused; g.refused = null;
+    return u || '';
+  };
+  const CLICK_MS = 50000;            // per round of clicks; the whole scan of a page is stopped at 180 s
   // (a) anchor hrefs that carry query params (URLs the site LINKS directly)
   const hrefs = await p.evaluate(() => [...document.querySelectorAll('a[href*="?"]')]
     .map(a => a.getAttribute('href')).filter(Boolean));
@@ -100,22 +118,24 @@ const puppeteer = __PUPPETEER__;
   // the URL without pushState), and re-scan rendered ?-anchors post-interaction.
   const ctrlSel = 'button, [role=button], [role=tab], [data-category], [data-tag], .filter, .facet, '
     + '.chip, .tag, .facetwp-checkbox, .facetwp-radio, .facetwp-facet [data-value], [class*="facetwp"]';
-  // READ-ONLY GUARD (owner safety rule 2026-10-14): never click a control inside a <form>, a
+  // READ-ONLY GUARD (2026-10-14): never click a control inside a <form>, a
   // type=submit/image/reset control, or one whose text suggests it changes something.
   const unsafe = el => !!(el.closest('form') || /^(submit|image|reset)$/i.test(el.getAttribute('type') || '')
     || /submit|send|buy|pay|order|checkout|delete|remove|subscribe|sign ?up|sign ?in|log ?in|register|apply|book|unsubscribe|confirm/i
        .test([el.innerText || '', el.value || '', el.getAttribute('aria-label') || '', el.title || ''].join(' ')));
   const n = await p.$$eval(ctrlSel, els => els.length);
   const clicked = [];
-  for (let i = 0; i < Math.min(n, 40); i++) {
+  const t1 = Date.now();
+  for (let i = 0; i < Math.min(n, 40) && Date.now() - t1 < CLICK_MS; i++) {
     try {
       const els = await p.$$(ctrlSel);
       if (!els[i]) continue;
       if (await els[i].evaluate(unsafe)) continue;
       const before = p.url();
+      const tried = g.tried;
       await els[i].click({delay: 5});
-      await new Promise(r => setTimeout(r, 250));
-      const after = await p.evaluate(() => window.location.href);  // FacetWP updates location, not pushState
+      const forbidden = await settle(tried);
+      const after = forbidden || await p.evaluate(() => window.location.href);  // FacetWP updates location, not pushState
       if (after !== before && after.includes('?')) clicked.push(after);
     } catch (e) {}
   }
@@ -127,21 +147,23 @@ const puppeteer = __PUPPETEER__;
   // We do NOT fabricate the combo — we let the site's OWN UI build it (or fail to).
   const combined = [];
   try {
-    await p.goto(process.argv[2], {waitUntil:'networkidle2', timeout:60000});
+    await g.load(() => p.goto(process.argv[2], {waitUntil:'networkidle2', timeout:60000}));
     await new Promise(r => setTimeout(r, 1500));
+    const t2 = Date.now();
     const keyOf = u => { try { return [...new URL(u, location.href).searchParams.keys()]
       .filter(k => !/^(page|paged|_paged)$/i.test(k)).sort().join(','); } catch(e){ return ''; } };
     const seenKeys = new Set();
     const els = await p.$$(ctrlSel);
-    for (let i = 0; i < Math.min(els.length, 40); i++) {
+    for (let i = 0; i < Math.min(els.length, 40) && Date.now() - t2 < CLICK_MS; i++) {
       try {
         const cur = await p.$$(ctrlSel);
         if (!cur[i]) continue;
         if (await cur[i].evaluate(unsafe)) continue;
         const before = await p.evaluate(() => window.location.href);
+        const tried = g.tried;
         await cur[i].click({delay: 5});
-        await new Promise(r => setTimeout(r, 250));
-        const after = await p.evaluate(() => window.location.href);
+        const forbidden = await settle(tried);
+        const after = forbidden || await p.evaluate(() => window.location.href);
         if (after !== before && after.includes('?')) {
           const k = await p.evaluate(keyOf, after);
           combined.push(after);
@@ -153,8 +175,8 @@ const puppeteer = __PUPPETEER__;
   } catch (e) {}
   const gen = await p.evaluate(() => window.__gen || []);
   console.log(JSON.stringify({hrefs, hrefsPost, hreflangs, pageHrefs, facetValues, clicked, combined, gen}));
-  await b.close();
-})();
+  } finally { await b.close(); await g.done(); }
+})().catch(e => { console.error(String(e && e.message || e)); process.exit(1); });
 '''
 
 
@@ -177,7 +199,7 @@ def probe(url):
 
 
 def last_linked_page(base_listing, page_hrefs, base_host):
-    """Determine REAL linked pagination depth from what the paginator EXPOSES (owner reframe: count
+    """Determine REAL linked pagination depth from what the paginator EXPOSES (count
     only linked URLs, don't probe forward indefinitely). Returns (n_pages, unbounded_flag).
     Strategy: (1) the highest page number the pager actually LINKS is the floor; (2) a SHORT bounded
     forward-walk (cap 12) confirms continuity past the linked links without hanging on an unbounded
@@ -222,6 +244,7 @@ def main(urls):
     (kit_env.KIT_WORK / 'tmp').mkdir(parents=True, exist_ok=True)
     tf = tempfile.NamedTemporaryFile('w', suffix='.cjs', delete=False, dir=kit_env.KIT_WORK / 'tmp')
     tf.write(NODE.replace('__PUPPETEER__', kit_env.puppeteer_require_js())
+             .replace('__GUARD__', json.dumps(str(kit_env.KIT_HOME / 'browser-guard.js')))
              .replace('__CHROME__', json.dumps(kit_env.chrome_bin(required=True))))
     tf.close()
     all_params = {}          # param name -> set(values seen)  (single-dimension enumeration)
@@ -234,20 +257,21 @@ def main(urls):
     listing0 = urls[0]
     for u in urls:
         env = dict(os.environ, SCAN_UA=UA)
-        if not _tx.allowed(u):           # robots.txt (owner safety rule 2026-10-14)
+        if not _tx.allowed(u):           # robots.txt (2026-10-14)
             print(f"FILTER-SCAN: skipped {u} (robots.txt disallows it; not loaded)")
             continue
-        _tx.pacer(u).wait()
         try:
-            out = subprocess.run(['node', tf.name, u], capture_output=True, text=True,
-                                 timeout=180, env=env)
+            out, guard = browser_guard.run_node(['node', tf.name, u], u, timeout=180, env=env)
+            if guard.refused and not out.stdout.strip():
+                print(f"FILTER-SCAN: skipped {u} ({guard.why()}, where this page leads; not scanned)")
+                continue
             data = json.loads(out.stdout.strip().splitlines()[-1])
         except Exception:
             continue
         hreflangs += data.get('hreflangs', [])
         page_hrefs += data.get('pageHrefs', [])
         listing_path = urlparse(u).path or '/'
-        # SPLIT by crawlability (owner rule §37): Google follows LINKED urls (rendered <a href>),
+        # SPLIT by crawlability (§37): Google follows LINKED urls (rendered <a href>),
         # NOT urls that exist only after a user clicks. hrefs/hrefsPost = real anchors (crawlable);
         # clicked/combined/gen = interaction-generated (NOT crawlable unless also linked/shared).
         linked_set = list(data.get('hrefs', [])) + list(data.get('hrefsPost', []))
@@ -350,7 +374,7 @@ def main(urls):
     # the number Google can actually reach:
     # TOTAL COMBINATION COUNT = full filter space (cross-product + additive) × pages × languages.
     # This is a property of the URL SPACE and does NOT depend on crawl tier — report it as the
-    # number (owner: "how many combinations are there?"). include a per-language breakdown so the
+    # number (how many combinations are there?). include a per-language breakdown so the
     # cross-product is explicit (e.g. 7 cat + 24 tag + 7×24 combos = 199/lang × 8 langs = 1592).
     # DISTINCT FILTER STATES per language: single-dim URLs + cross-product of co-occurring dims.
     # (linked_combos already = cross_product + additive from the dim_sizes above.)
@@ -358,7 +382,7 @@ def main(urls):
     filter_combos = per_lang * L                   # distinct filtered views across languages
     # pagination is a SEPARATE, stated multiplier (bounded path pages), not folded in — so the
     # headline count reconciles to a hand count and pagination is reported explicitly.
-    exposed_count = filter_combos                  # THE combination count (the owner's question)
+    exposed_count = filter_combos                  # THE combination count 
     paginated_total = filter_combos * max(1, n_pages)
     interaction_only = 0 if crawlable_combos else exposed_count
 
@@ -467,15 +491,15 @@ def main(urls):
 
 
 def index_check(urls, param_names):
-    """INDEX CHECK (owner correction, a Shopify store 2026-09-22). Everything above reads the MARKUP
+    """INDEX CHECK (a Shopify store, 2026-09-22). Everything above reads the MARKUP
     and robots.txt; none of it says what is IN GOOGLE'S INDEX. I called robots-blocked ?sort_by=
-    chip links "harmless"; the owner ran site:host "?sort" and found them indexed. A Disallow
+    chip links "harmless"; a search for site:host "?sort" found them indexed. A Disallow
     stops the crawl, so Google never sees the canonical on that URL, and any internal link is
     enough to index the bare address. So: ask Google. site:<host> "?<param>" via SerpAPI for the
     standard parameter families plus every detected filter param; keep ONLY on-site links (deep
     result pages leak off-site URLs); print estimates + distinct on-site parameter URLs.
     Fail-soft: no key / no network -> INDEX-CHECK: skipped (UNKNOWN, never "clean")."""
-    from urllib.parse import quote, urlparse as _up
+    from urllib.parse import urlparse as _up
     host = _up(urls[0]).hostname or ""
     host = host[4:] if host.startswith("www.") else host
     key = os.environ.get('SERPAPI_KEY') or os.environ.get('SERP_API_KEY')   # optional; unset = skipped
@@ -484,14 +508,13 @@ def index_check(urls, param_names):
         return
     fams = ['?sort', '?q=', '?page=', '?filter', 'sort_by'] + [p for p in param_names if p not in ('page', 'q', 'sort_by')]
     seen = {}; ests = {}
+    fails = {}          # family -> reason; a failed lookup measured NOTHING
     for fam in fams:
         q = f'site:{host} "{fam}"'
         est = None
         for start in (0, 10):
             try:
-                u = ('https://serpapi.com/search.json?engine=google&q=' + quote(q)
-                     + f'&num=100&start={start}&api_key=' + key)
-                d = json.load(urllib.request.urlopen(u, timeout=60))
+                d = _tx.search_api({'engine': 'google', 'q': q, 'num': 100, 'start': start}, key, timeout=60)
                 est = est if est is not None else (d.get('search_information') or {}).get('total_results')
                 res = d.get('organic_results') or []
                 if not res:
@@ -503,9 +526,23 @@ def index_check(urls, param_names):
                     if h == host and '?' in l:
                         seen.setdefault(l, fam)
             except Exception as e:
+                fails[fam] = (f"HTTP {e.code}" if getattr(e, 'code', None) else str(e)[:60])
                 print(f"INDEX-CHECK: {q} -> error {str(e)[:60]}")
                 break
         ests[fam] = est
+    # UNKNOWN IS NOT ZERO: when every lookup failed this printed "0 distinct ... in Google's index". A 429
+    # comes from the search account (its rate or quota limit), not from Google. Say so, and print no count.
+    if fails and len(fails) == len(fams):
+        _codes = sorted(set(fails.values()))
+        _who = ("our SerpAPI search account refused the lookups (HTTP 429: its rate or quota limit; "
+                "this is not Google)" if _codes == ['HTTP 429'] else
+                "our SerpAPI lookups failed (" + ", ".join(_codes) + ")")
+        print(f"INDEXED-PARAMS: UNKNOWN — not measured: {_who} on {len(fails)} of {len(fams)} lookups. "
+              "Whether parameter addresses are in Google's index is not known.")
+        return
+    if fails:
+        print(f"INDEX-CHECK: PARTIAL — {len(fails)} of {len(fams)} lookups failed "
+              f"({', '.join(sorted(set(fails.values())))}); the count below covers the rest only")
     kinds = {}
     for l in seen:
         qs = l.split('?', 1)[1]

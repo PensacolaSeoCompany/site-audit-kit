@@ -1,0 +1,96 @@
+{
+ "site": "big.example",
+ "seed": "https://big.example/",
+ "pages_crawled": 1,
+ "extract_schema": 2,
+ "_doc": "Fixture: sitemap files over 50,000 entries / 50 MB (and 40,001 / 41 MB warnings).",
+ "robots_txt": {
+  "url": "https://big.example/robots.txt",
+  "status": 404,
+  "text": "",
+  "truncated": false,
+  "bytes": 0
+ },
+ "sitemaps": {
+  "files": [
+   {
+    "url": "https://big.example/sitemap_index.xml",
+    "status": 200,
+    "kind": "index",
+    "n_entries": 3,
+    "bytes": 400
+   },
+   {
+    "url": "https://big.example/sm1.xml",
+    "status": 200,
+    "kind": "urlset",
+    "n_entries": 50001,
+    "bytes": 52428801
+   },
+   {
+    "url": "https://big.example/sm2.xml",
+    "status": 200,
+    "kind": "urlset",
+    "n_entries": 40001,
+    "bytes": 42000000
+   },
+   {
+    "url": "https://big.example/sm3.xml",
+    "status": 200,
+    "kind": "urlset",
+    "n_entries": 1,
+    "bytes": 300
+   }
+  ],
+  "entries": {
+   "https://big.example/sm3.xml": [
+    [
+     "https://big.example/",
+     "2026-11-01"
+    ]
+   ]
+  },
+  "entries_truncated": true,
+  "errors": [],
+  "walk": {
+   "roots": [
+    "https://big.example/sitemap_index.xml"
+   ],
+   "truncated": false,
+   "any_ok": true,
+   "n_urls": 90003,
+   "transient": {},
+   "robots_status": 404
+  }
+ },
+ "pages": [
+  {
+   "url": "https://big.example/",
+   "final_url": "https://big.example/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://big.example/",
+   "title": "T /",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://big.example/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  }
+ ]
+}

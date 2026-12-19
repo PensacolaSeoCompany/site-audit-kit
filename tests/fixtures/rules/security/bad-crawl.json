@@ -1,0 +1,6142 @@
+{
+ "site": "securitybad.example",
+ "seed": "https://securitybad.example/",
+ "pages_crawled": 41,
+ "extract_schema": 6,
+ "extract_oids": [
+  "20261206T120000Z-b4fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 41
+ },
+ "accept_encoding": "gzip, deflate, br",
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "external_checked": false,
+ "external_links": [],
+ "image_checks": null,
+ "tls": {
+  "hosts": [
+   {
+    "host": "securitybad.example",
+    "port": 443,
+    "ok": false,
+    "error": "certificate: certificate has expired",
+    "version": null,
+    "alpn": null,
+    "not_after": null,
+    "not_before": "2026-12-01",
+    "issuer": null,
+    "days_left": null
+   },
+   {
+    "host": "www.securitybad.example",
+    "port": 443,
+    "ok": false,
+    "error": "certificate: unable to get local issuer certificate",
+    "version": null,
+    "alpn": null,
+    "not_after": null,
+    "not_before": "2026-12-01",
+    "issuer": null,
+    "days_left": null
+   },
+   {
+    "host": "old.securitybad.example",
+    "port": 443,
+    "ok": true,
+    "error": null,
+    "version": "TLSv1",
+    "alpn": "http/1.1",
+    "not_after": "2027-03-01",
+    "not_before": "2026-12-01",
+    "issuer": "Let's Encrypt",
+    "days_left": 85
+   },
+   {
+    "host": "shop.securitybad.example",
+    "port": 443,
+    "ok": null,
+    "error": "connect: TimeoutError: timed out",
+    "version": null,
+    "alpn": null,
+    "not_after": "2027-03-01",
+    "not_before": "2026-12-01",
+    "issuer": "Let's Encrypt",
+    "days_left": 85
+   }
+  ],
+  "candidates": 4,
+  "budget_s": 20,
+  "stopped": null
+ },
+ "_doc": "Fixture: every Security / Performance rule fails or warns, one page per case (tests/test_rules_security_performance.py; written by make-fixtures.py).",
+ "pages": [
+  {
+   "url": "https://securitybad.example/",
+   "final_url": "https://securitybad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/",
+   "title": "Page /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "http://securitybad.example/http-page/",
+   "final_url": "http://securitybad.example/http-page/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "http://securitybad.example/http-page/",
+   "title": "Page /http-page/",
+   "headings": {
+    "h1": [
+     "Heading /http-page/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "",
+     "method": "post",
+     "password": true
+    }
+   ],
+   "password_inputs": 1,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-csp/",
+   "final_url": "https://securitybad.example/no-csp/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-csp/",
+   "title": "Page /no-csp/",
+   "headings": {
+    "h1": [
+     "Heading /no-csp/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/csp-report-only/",
+   "final_url": "https://securitybad.example/csp-report-only/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/csp-report-only/",
+   "title": "Page /csp-report-only/",
+   "headings": {
+    "h1": [
+     "Heading /csp-report-only/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding",
+    "content-security-policy-report-only": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-frame/",
+   "final_url": "https://securitybad.example/no-frame/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-frame/",
+   "title": "Page /no-frame/",
+   "headings": {
+    "h1": [
+     "Heading /no-frame/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/allow-from/",
+   "final_url": "https://securitybad.example/allow-from/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/allow-from/",
+   "title": "Page /allow-from/",
+   "headings": {
+    "h1": [
+     "Heading /allow-from/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; require-trusted-types-for 'script'",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding",
+    "x-frame-options": "ALLOW-FROM https://other.example/"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-nosniff/",
+   "final_url": "https://securitybad.example/no-nosniff/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-nosniff/",
+   "title": "Page /no-nosniff/",
+   "headings": {
+    "h1": [
+     "Heading /no-nosniff/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-referrer/",
+   "final_url": "https://securitybad.example/no-referrer/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-referrer/",
+   "title": "Page /no-referrer/",
+   "headings": {
+    "h1": [
+     "Heading /no-referrer/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/unsafe-url/",
+   "final_url": "https://securitybad.example/unsafe-url/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/unsafe-url/",
+   "title": "Page /unsafe-url/",
+   "headings": {
+    "h1": [
+     "Heading /unsafe-url/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "unsafe-url",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/form-http/",
+   "final_url": "https://securitybad.example/form-http/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/form-http/",
+   "title": "Page /form-http/",
+   "headings": {
+    "h1": [
+     "Heading /form-http/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "http://securitybad.example/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/search-http/",
+   "final_url": "https://securitybad.example/search-http/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/search-http/",
+   "title": "Page /search-http/",
+   "headings": {
+    "h1": [
+     "Heading /search-http/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "http://search.other.example/",
+     "method": "get",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/secret/",
+   "final_url": "https://securitybad.example/secret/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/secret/",
+   "title": "Page /secret/",
+   "headings": {
+    "h1": [
+     "Heading /secret/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [
+    {
+     "kind": "Stripe secret key",
+     "masked": "sk_live_\u2026 (length 32)",
+     "where": "script",
+     "level": "fail"
+    }
+   ],
+   "secrets_n": 1,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/aws-id/",
+   "final_url": "https://securitybad.example/aws-id/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/aws-id/",
+   "title": "Page /aws-id/",
+   "headings": {
+    "h1": [
+     "Heading /aws-id/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [
+    {
+     "kind": "AWS access key ID",
+     "masked": "AKIAI\u2026 (length 20)",
+     "where": "html",
+     "level": "warn"
+    }
+   ],
+   "secrets_n": 1,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/version/",
+   "final_url": "https://securitybad.example/version/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/version/",
+   "title": "Page /version/",
+   "headings": {
+    "h1": [
+     "Heading /version/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "Apache/2.4.41 (Ubuntu)",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding",
+    "x-powered-by": "PHP/8.1.2"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-permissions/",
+   "final_url": "https://securitybad.example/no-permissions/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-permissions/",
+   "title": "Page /no-permissions/",
+   "headings": {
+    "h1": [
+     "Heading /no-permissions/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-coop/",
+   "final_url": "https://securitybad.example/no-coop/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-coop/",
+   "title": "Page /no-coop/",
+   "headings": {
+    "h1": [
+     "Heading /no-coop/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/csp-weak/",
+   "final_url": "https://securitybad.example/csp-weak/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/csp-weak/",
+   "title": "Page /csp-weak/",
+   "headings": {
+    "h1": [
+     "Heading /csp-weak/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/blank/",
+   "final_url": "https://securitybad.example/blank/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/blank/",
+   "title": "Page /blank/",
+   "headings": {
+    "h1": [
+     "Heading /blank/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 2,
+    "unsafe": 1,
+    "samples": [
+     "https://other.example/"
+    ]
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/paste/",
+   "final_url": "https://securitybad.example/paste/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/paste/",
+   "title": "Page /paste/",
+   "headings": {
+    "h1": [
+     "Heading /paste/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 1,
+    "samples": [
+     "input password"
+    ]
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/protocol-relative/",
+   "final_url": "https://securitybad.example/protocol-relative/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/protocol-relative/",
+   "title": "Page /protocol-relative/",
+   "headings": {
+    "h1": [
+     "Heading /protocol-relative/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 1,
+    "samples": [
+     "script src=//cdn.other.example/x.js"
+    ]
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/cookies/",
+   "final_url": "https://securitybad.example/cookies/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/cookies/",
+   "title": "Page /cookies/",
+   "headings": {
+    "h1": [
+     "Heading /cookies/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [
+    {
+     "name": "track",
+     "secure": false,
+     "httponly": false,
+     "samesite": "none",
+     "max_age": 43200000,
+     "expires": null,
+     "domain": "",
+     "path": "/"
+    }
+   ],
+   "set_cookies_n": 1,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/cdn-script/",
+   "final_url": "https://securitybad.example/cdn-script/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/cdn-script/",
+   "title": "Page /cdn-script/",
+   "headings": {
+    "h1": [
+     "Heading /cdn-script/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://cdn.other.example/lib.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/obfuscated/",
+   "final_url": "https://securitybad.example/obfuscated/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/obfuscated/",
+   "title": "Page /obfuscated/",
+   "headings": {
+    "h1": [
+     "Heading /obfuscated/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 9000,
+    "ws_share": 0.0,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": [
+     {
+      "bytes": 9000,
+      "entropy": 5.6,
+      "calls": [
+       "eval",
+       "atob"
+      ]
+     }
+    ]
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/signin/",
+   "final_url": "https://securitybad.example/signin/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/signin/",
+   "title": "Page /signin/",
+   "headings": {
+    "h1": [
+     "Heading /signin/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [
+    {
+     "brand": "microsoft",
+     "text": "Sign in with Microsoft",
+     "href": "https://login-microsoft.other.example/auth"
+    }
+   ],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/uncompressed/",
+   "final_url": "https://securitybad.example/uncompressed/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/uncompressed/",
+   "title": "Page /uncompressed/",
+   "headings": {
+    "h1": [
+     "Heading /uncompressed/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 52000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/dom-big/",
+   "final_url": "https://securitybad.example/dom-big/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/dom-big/",
+   "title": "Page /dom-big/",
+   "headings": {
+    "h1": [
+     "Heading /dom-big/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 2100,
+    "depth": 52,
+    "max_children": 70
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/css-many/",
+   "final_url": "https://securitybad.example/css-many/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/css-many/",
+   "title": "Page /css-many/",
+   "headings": {
+    "h1": [
+     "Heading /css-many/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/0.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    },
+    {
+     "href": "https://securitybad.example/css/1.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    },
+    {
+     "href": "https://securitybad.example/css/2.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    },
+    {
+     "href": "https://securitybad.example/css/3.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    },
+    {
+     "href": "https://securitybad.example/css/4.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    },
+    {
+     "href": "https://securitybad.example/css/5.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    },
+    {
+     "href": "https://securitybad.example/css/6.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 7,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/js-big/",
+   "final_url": "https://securitybad.example/js-big/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/js-big/",
+   "title": "Page /js-big/",
+   "headings": {
+    "h1": [
+     "Heading /js-big/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 3,
+    "bytes": 61000,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/fonts/",
+   "final_url": "https://securitybad.example/fonts/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/fonts/",
+   "title": "Page /fonts/",
+   "headings": {
+    "h1": [
+     "Heading /fonts/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 2,
+    "font_display": 0
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/preconnect/",
+   "final_url": "https://securitybad.example/preconnect/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/preconnect/",
+   "title": "Page /preconnect/",
+   "headings": {
+    "h1": [
+     "Heading /preconnect/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://fonts.googleapis.com/css2?family=Inter&display=swap",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/blocking/",
+   "final_url": "https://securitybad.example/blocking/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/blocking/",
+   "title": "Page /blocking/",
+   "headings": {
+    "h1": [
+     "Heading /blocking/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/jquery.js",
+     "head": true,
+     "async": false,
+     "defer": false,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/gzip/",
+   "final_url": "https://securitybad.example/gzip/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/gzip/",
+   "title": "Page /gzip/",
+   "headings": {
+    "h1": [
+     "Heading /gzip/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "gzip",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/no-cache/",
+   "final_url": "https://securitybad.example/no-cache/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/no-cache/",
+   "title": "Page /no-cache/",
+   "headings": {
+    "h1": [
+     "Heading /no-cache/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": null,
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/unminified/",
+   "final_url": "https://securitybad.example/unminified/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/unminified/",
+   "title": "Page /unminified/",
+   "headings": {
+    "h1": [
+     "Heading /unminified/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 4000,
+    "ws_share": 0.22,
+    "block_comments": 3,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 3000,
+    "ws_share": 0.25,
+    "sourcemap": 0,
+    "font_face": 0,
+    "font_display": 0
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/tiff/",
+   "final_url": "https://securitybad.example/tiff/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/tiff/",
+   "title": "Page /tiff/",
+   "headings": {
+    "h1": [
+     "Heading /tiff/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/scan.tiff",
+     "alt": "Scan",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": false,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/gif/",
+   "final_url": "https://securitybad.example/gif/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/gif/",
+   "title": "Page /gif/",
+   "headings": {
+    "h1": [
+     "Heading /gif/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/spinner.gif",
+     "alt": "Loading",
+     "w": "80",
+     "h": "80",
+     "loading": "",
+     "lazy": false,
+     "srcset": false,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/lazy-first/",
+   "final_url": "https://securitybad.example/lazy-first/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/lazy-first/",
+   "title": "Page /lazy-first/",
+   "headings": {
+    "h1": [
+     "Heading /lazy-first/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/hero.webp",
+     "alt": "Hero",
+     "w": "800",
+     "h": "600",
+     "loading": "lazy",
+     "lazy": true,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/polyfill-io/",
+   "final_url": "https://securitybad.example/polyfill-io/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/polyfill-io/",
+   "title": "Page /polyfill-io/",
+   "headings": {
+    "h1": [
+     "Heading /polyfill-io/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://cdn.polyfill.io/v3/polyfill.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/dup-jquery/",
+   "final_url": "https://securitybad.example/dup-jquery/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/dup-jquery/",
+   "title": "Page /dup-jquery/",
+   "headings": {
+    "h1": [
+     "Heading /dup-jquery/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/jquery-3.7.1.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    },
+    {
+     "src": "https://securitybad.example/wp-content/plugins/x/jquery.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/sourcemap/",
+   "final_url": "https://securitybad.example/sourcemap/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/sourcemap/",
+   "title": "Page /sourcemap/",
+   "headings": {
+    "h1": [
+     "Heading /sourcemap/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {
+    "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-r4nd0m'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; require-trusted-types-for 'script'",
+    "x-frame-options": "SAMEORIGIN",
+    "x-content-type-options": "nosniff",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "permissions-policy": "camera=(), microphone=()",
+    "cross-origin-opener-policy": "same-origin",
+    "server": "nginx",
+    "content-encoding": "br",
+    "cache-control": "max-age=600",
+    "vary": "Accept-Encoding"
+   },
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 1,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  },
+  {
+   "url": "https://securitybad.example/challenge/",
+   "final_url": "https://securitybad.example/challenge/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://securitybad.example/challenge/",
+   "title": "Just a moment...",
+   "headings": {
+    "h1": [
+     "Heading /challenge/"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://securitybad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "images_total": 1,
+   "images_missing_alt": 0,
+   "images_lazy": 0,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 40,
+    "p": 20,
+    "a": 10
+   },
+   "http_equiv": [],
+   "body_bytes": 24000,
+   "etag": "\"abc\"",
+   "last_modified": null,
+   "img_tags": [
+    {
+     "src": "https://securitybad.example/img/front.webp",
+     "alt": "Front door",
+     "w": "800",
+     "h": "600",
+     "loading": "",
+     "lazy": false,
+     "srcset": true,
+     "pic": false
+    }
+   ],
+   "bg_images": {
+    "n": 0,
+    "samples": []
+   },
+   "resp_headers": {},
+   "set_cookies": [],
+   "set_cookies_n": 0,
+   "http_version": null,
+   "scripts_ext": [
+    {
+     "src": "https://securitybad.example/js/app.min.js",
+     "head": false,
+     "async": false,
+     "defer": true,
+     "module": false,
+     "nomodule": false,
+     "integrity": false
+    }
+   ],
+   "scripts_ext_n": 1,
+   "inline_js": {
+    "n": 1,
+    "bytes": 800,
+    "ws_share": 0.02,
+    "block_comments": 0,
+    "sourcemap": 0,
+    "obfuscated": []
+   },
+   "stylesheets": [
+    {
+     "href": "https://securitybad.example/css/site.min.css",
+     "head": true,
+     "integrity": false,
+     "media": ""
+    }
+   ],
+   "stylesheets_n": 1,
+   "inline_css": {
+    "n": 1,
+    "bytes": 900,
+    "ws_share": 0.03,
+    "sourcemap": 0,
+    "font_face": 1,
+    "font_display": 1
+   },
+   "hints": {
+    "preconnect": [],
+    "dns_prefetch": [],
+    "preload": []
+   },
+   "blank_links": {
+    "n": 1,
+    "unsafe": 0,
+    "samples": []
+   },
+   "forms_sec": [
+    {
+     "action": "https://securitybad.example/contact/send",
+     "method": "post",
+     "password": false
+    }
+   ],
+   "password_inputs": 0,
+   "paste_blocked": {
+    "n": 0,
+    "samples": []
+   },
+   "protocol_relative": {
+    "n": 0,
+    "samples": []
+   },
+   "secrets": [],
+   "secrets_n": 0,
+   "signin_links": [],
+   "dom": {
+    "nodes": 300,
+    "depth": 14,
+    "max_children": 12
+   },
+   "meta_referrer": null
+  }
+ ]
+}

@@ -15,7 +15,7 @@ Every section exists because a trap bit a real audit (examples anonymised):
   address    schema PostalAddress vs visible text (a site with two addresses)
   schema     types, self aggregateRating, Review nodes, sameAs (three client sites)
   deadlinks  homepage links with href="" or "#" and visible text; form submit buttons separated (a client site).
-             These are CANDIDATES only: click-test.js decides (JP-02).
+             These are CANDIDATES only: click-test.js decides .
   downloads  .pdf/.zip links on sampled pages and their live status (a lead-magnet PDF)
   notes      editor notes / placeholders / login-token leaks in sampled pages (two client sites)
   params     crawled ?param URLs grouped, with canonical/indexable (a page-builder widget's params)
@@ -23,7 +23,7 @@ Every section exists because a trap bit a real audit (examples anonymised):
   maps       map embeds: profile (cid/place) vs name search (a client site)
   render     CSR verdict and words raw vs rendered from render.log
 
-2026-10-14 (objections/SYNTHESIS.md group C, UA-06, RU-03):
+2026-10-14:
   * Every section carries "status": "measured" | "not_measured" plus "reason". A fetch that failed
     (curl error, timeout, HTTP status not 200, empty body, challenge page) is NOT MEASURED, never
     zero. evidence.md prints "NOT MEASURED (reason)" for that section. A client site: a 0-byte home page
@@ -36,13 +36,15 @@ Every section exists because a trap bit a real audit (examples anonymised):
     VERIFY_REPORTS_ROOT (tests/test_verify_audit.py).
 """
 import argparse, ast, collections, json, os, re, secrets, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import crawl_io   # plain or .gz crawl (2026-10-15)
 from urllib.parse import urlparse, urljoin
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit_env
 CASE_ROOT = os.environ.get("VERIFY_CASE_ROOT") or str(kit_env.CASES_DIR)
 REPORTS_ROOT = os.environ.get("VERIFY_REPORTS_ROOT") or str(kit_env.CRAWL_DIR)
-import crawl_transport as _tx   # polite layer: bot UA, pacing, robots.txt (owner safety rule 2026-10-14)
+import crawl_transport as _tx   # polite layer: bot UA, pacing, robots.txt (2026-10-14)
 UA = _tx.UA
 PROXY = os.environ.get("CRAWL_PROXY") or None
 NOTE_PAT = re.compile(r"(insert (this|the|a|an) [a-z ]{0,20}(here|in this spot)|\[(image|video|link|insert)[^\]]{0,40}\]|lorem ipsum|(?-i:\bTODO\b)|(?-i:TK TK)|placeholder text|add (a|an|the) (image|video|link) here)", re.I)
@@ -178,10 +180,10 @@ def main():
     a = ap.parse_args()
     C = f"{CASE_ROOT}/{a.slug}"
     J = f"{REPORTS_ROOT}/{a.slug}-full.json"
-    if not os.path.exists(J):
-        sys.exit(f"no crawl JSON at {J}")
+    if not crawl_io.exists(J):
+        sys.exit(f"no crawl JSON at {J} (nor {J}.gz)")
     os.makedirs(f"{C}/evidence", exist_ok=True)
-    d = json.load(open(J))
+    d = crawl_io.load_crawl(J)
     pages = d.get("pages") or []
     site = pages[0]["url"] if pages else ""
     origin = "{0.scheme}://{0.netloc}".format(urlparse(site))

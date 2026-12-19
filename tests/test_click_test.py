@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for click-test.js (JP-02: "links go nowhere" shipped for 3 h 39 min on a makeup-artist site; the
+"""Tests for click-test.js ("links go nowhere" shipped for 3 h 39 min on a makeup-artist site; the
 buttons were a working Thrive button group). Run: python3 tests/test_click_test.py
 
 Fixture page served by an in-process ThreadingHTTPServer on 127.0.0.1 (stopped in tearDown).
@@ -24,6 +24,8 @@ PAGE = """<!doctype html><html><head><title>Fixture</title>
 <a href="#" id="del" onclick="fetch('/side-effect?delete');return false">Delete my account</a>
 <span role="button" id="sub" onclick="fetch('/side-effect?subscribe')">Subscribe</span>
 <a href="#" id="signin" onclick="fetch('/side-effect?signin');return false">Sign in</a>
+<span role="button" id="go" onclick="location.href='/elsewhere'">Our services</span>
+<span role="button" id="win" onclick="window.open('/elsewhere?window')">Photo gallery</span>
 <script>
 document.getElementById('tab').addEventListener('click', function (e) {
   e.preventDefault();
@@ -34,6 +36,7 @@ document.getElementById('tab').addEventListener('click', function (e) {
 </script></body></html>"""
 
 
+SEEN = []           # every path asked for
 SIDE_EFFECTS = []   # any request to /side-effect means the tool clicked something it must not
 
 
@@ -44,6 +47,11 @@ class H(http.server.BaseHTTPRequestHandler):
         self.end_headers()
 
     def do_GET(self):
+        SEEN.append(self.path)
+        if self.path == '/robots.txt':
+            return self.answer(200, b'User-agent: *\nDisallow: /private\n', 'text/plain')
+        if self.path in ('/hop', '/private'):
+            return self.answer(302, b'', 'text/html', '/private/page')
         if self.path.startswith('/side-effect'):
             SIDE_EFFECTS.append(('GET', self.path))
         b = PAGE.encode()
@@ -52,6 +60,15 @@ class H(http.server.BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(b)))
         self.end_headers()
         self.wfile.write(b)
+
+    def answer(self, code, body, ct, loc=None):
+        self.send_response(code)
+        if loc:
+            self.send_header('Location', loc)
+        self.send_header('Content-Type', ct)
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def log_message(self, *a):
         pass
@@ -68,9 +85,9 @@ class ClickTest(unittest.TestCase):
         self.srv.shutdown()
         self.srv.server_close()
 
-    def run_tool(self, out):
+    def run_tool(self, out, path=''):
         self.assertTrue(os.path.exists(TOOL), f'{TOOL} does not exist')
-        return subprocess.run(['node', TOOL, self.url, out], capture_output=True, text=True,
+        return subprocess.run(['node', TOOL, self.url + path, out], capture_output=True, text=True,
                               stdin=subprocess.DEVNULL, timeout=150, cwd=SC)
 
     def test_tab_works_dead_link_does_nothing(self):
@@ -87,7 +104,7 @@ class ClickTest(unittest.TestCase):
         self.assertEqual(by['Prices tab']['verdict'], 'works', by['Prices tab'])
         self.assertEqual(by['Read more dead link']['verdict'], 'does nothing', by['Read more dead link'])
 
-    def test_read_only_skips_risky_elements(self):  # owner safety rule 2026-10-14: never submit or change a site
+    def test_read_only_skips_risky_elements(self):  # never submit or change a site
         out = os.path.join(OUT, 'click-test-safety.json')
         if os.path.exists(out):
             open(out, 'w').close()
@@ -105,7 +122,29 @@ class ClickTest(unittest.TestCase):
         self.assertEqual(SIDE_EFFECTS, [], 'the tool triggered a side effect')
         self.assertIn('Prices tab', tested)
 
-    def test_refuses_tmp_output(self):  # brief: evidence lives in the case folder, never /tmp
+    def test_a_click_never_opens_another_page(self):     # the attempt is the signal; nothing else is loaded
+        SEEN.clear()
+        out = os.path.join(OUT, 'click-test-nav.json')
+        r = self.run_tool(out)
+        self.assertEqual(r.returncode, 0, r.stdout[-1000:] + r.stderr[-2000:])
+        with open(out) as f:
+            by = {x['text']: x for x in json.load(f)['results']}
+        self.assertEqual((by['Our services']['verdict'], by['Our services']['signals']), ('works', ['url']), by['Our services'])
+        self.assertEqual((by['Photo gallery']['verdict'], by['Photo gallery']['signals']), ('works', ['dialog']), by['Photo gallery'])
+        self.assertEqual([x for x in SEEN if x.startswith('/elsewhere')], [])
+
+    def test_a_redirect_to_a_forbidden_page_is_not_followed(self):
+        SEEN.clear()
+        out = os.path.join(OUT, 'click-test-robots.json')
+        r = self.run_tool(out, 'hop')
+        with open(out) as f:
+            res = json.load(f)
+        self.assertEqual((r.returncode, res['status']), (5, 'not_measured'), res)
+        self.assertIn('robots.txt disallows', res['reason'])
+        self.assertIn('/hop', SEEN)
+        self.assertNotIn('/private/page', SEEN)
+
+    def test_refuses_tmp_output(self):  # evidence lives in the case folder, never /tmp
         self.assertTrue(os.path.exists(TOOL), f'{TOOL} does not exist')
         r = subprocess.run(['node', TOOL, self.url, '/tmp/click-test-should-not-exist.json'], capture_output=True,
                            text=True, stdin=subprocess.DEVNULL, timeout=30, cwd=SC)

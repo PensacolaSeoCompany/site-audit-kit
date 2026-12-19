@@ -1,0 +1,781 @@
+{
+ "_doc": "axe-core 4.12.1 rule metadata (highest impact of its checks, WCAG level tags, best-practice, experimental), for the fixtures (make-fixtures.py)",
+ "rules": {
+  "accesskeys": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "area-alt": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-allowed-attr": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-allowed-role": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "aria-braille-equivalent": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-command-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-conditional-attr": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-deprecated-role": {
+   "impact": "minor",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-dialog-name": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "aria-hidden-body": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-hidden-focus": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-input-field-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-meter-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-progressbar-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-prohibited-attr": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-required-attr": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-required-children": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-required-parent": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-roledescription": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-roles": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-tab-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-text": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "aria-toggle-field-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-tooltip-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-treeitem-name": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "aria-valid-attr-value": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "aria-valid-attr": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "audio-caption": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "autocomplete-valid": {
+   "impact": "serious",
+   "wcag": [
+    "wcag21aa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "avoid-inline-spacing": {
+   "impact": "serious",
+   "wcag": [
+    "wcag21aa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "blink": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "button-name": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "bypass": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "color-contrast-enhanced": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2aaa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "color-contrast": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2aa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "css-orientation-lock": {
+   "impact": "serious",
+   "wcag": [
+    "wcag21aa"
+   ],
+   "bp": false,
+   "exp": true
+  },
+  "definition-list": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "dlitem": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "document-title": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "duplicate-id-active": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": false,
+   "exp": false
+  },
+  "duplicate-id-aria": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "duplicate-id": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": false,
+   "exp": false
+  },
+  "empty-heading": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "empty-table-header": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "focus-order-semantics": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": true
+  },
+  "form-field-multiple-labels": {
+   "impact": "moderate",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "frame-focusable-content": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "frame-tested": {
+   "impact": "critical",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "frame-title-unique": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "frame-title": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "heading-order": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "hidden-content": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": true
+  },
+  "html-has-lang": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "html-lang-valid": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "html-xml-lang-mismatch": {
+   "impact": "moderate",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "identical-links-same-purpose": {
+   "impact": "minor",
+   "wcag": [
+    "wcag2aaa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "image-alt": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "image-redundant-alt": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "input-button-name": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "input-image-alt": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "label-content-name-mismatch": {
+   "impact": "serious",
+   "wcag": [
+    "wcag21a"
+   ],
+   "bp": false,
+   "exp": true
+  },
+  "label-title-only": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "label": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "landmark-banner-is-top-level": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-complementary-is-top-level": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-contentinfo-is-top-level": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-main-is-top-level": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-no-duplicate-banner": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-no-duplicate-contentinfo": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-no-duplicate-main": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-one-main": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "landmark-unique": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "link-in-text-block": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "link-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "list": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "listitem": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "marquee": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "meta-refresh-no-exceptions": {
+   "impact": "minor",
+   "wcag": [
+    "wcag2aaa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "meta-refresh": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "meta-viewport-large": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "meta-viewport": {
+   "impact": "moderate",
+   "wcag": [
+    "wcag2aa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "nested-interactive": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "no-autoplay-audio": {
+   "impact": "moderate",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "object-alt": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "p-as-heading": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": true
+  },
+  "page-has-heading-one": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "presentation-role-conflict": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "region": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "role-img-alt": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "scope-attr-valid": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "scrollable-region-focusable": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "select-name": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "server-side-image-map": {
+   "impact": "minor",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "skip-link": {
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "summary-name": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "svg-img-alt": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "tabindex": {
+   "impact": "serious",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "table-duplicate-name": {
+   "impact": "minor",
+   "wcag": [],
+   "bp": true,
+   "exp": false
+  },
+  "table-fake-caption": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": true
+  },
+  "target-size": {
+   "impact": "serious",
+   "wcag": [
+    "wcag22aa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "td-has-header": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": true
+  },
+  "td-headers-attr": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "th-has-data-cells": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "valid-lang": {
+   "impact": "serious",
+   "wcag": [
+    "wcag2aa"
+   ],
+   "bp": false,
+   "exp": false
+  },
+  "video-caption": {
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "exp": false
+  }
+ }
+}

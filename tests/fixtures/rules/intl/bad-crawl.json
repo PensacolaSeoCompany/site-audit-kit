@@ -1,0 +1,4039 @@
+{
+ "site": "intlbad.example",
+ "seed": "https://intlbad.example/",
+ "pages_crawled": 40,
+ "extract_schema": 8,
+ "extract_oids": [
+  "20261206T120000Z-b7fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 40
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "robots_txt": {
+  "url": "https://intlbad.example/robots.txt",
+  "status": 200,
+  "text": "User-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: DuckAssistBot\nUser-agent: MistralAI-User\nUser-agent: YouBot\nUser-agent: Applebot\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /tmp/\nContent-Signal: search=yes, ai-train=yes, ai-input=maybe\n\nLicense: https://intlbad.example/license.xml\n",
+  "truncated": false,
+  "bytes": 416
+ },
+ "sitemaps": {
+  "files": [],
+  "entries": {},
+  "entries_truncated": false,
+  "errors": [],
+  "walk": {
+   "roots": [],
+   "truncated": false,
+   "any_ok": false,
+   "n_urls": 0,
+   "transient": {},
+   "robots_status": 200
+  }
+ },
+ "image_checks": {
+  "cap": 20,
+  "candidates": 1,
+  "stopped": null,
+  "checked": [
+   {
+    "url": "https://intlbad.example/img/gone.jpg",
+    "status": 404,
+    "content_type": "text/html",
+    "bytes": null,
+    "final": "https://intlbad.example/img/gone.jpg"
+   }
+  ]
+ },
+ "pages": [
+  {
+   "url": "https://intlbad.example/",
+   "final_url": "https://intlbad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/",
+   "title": "Bad Plumbing",
+   "meta_description": "About Bad Plumbing",
+   "headings": {
+    "h1": [
+     "Bad Plumbing"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2002"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Bad Plumbing",
+    "og:description": "About Bad Plumbing",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Bad Plumbing"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Bad Plumbing"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/c-lang-unknown",
+   "final_url": "https://intlbad.example/c-lang-unknown",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/c-lang-unknown",
+   "title": "Page c-lang-unknown of intlbad.example",
+   "meta_description": "About Page c-lang-unknown of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page c-lang-unknown of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "gb",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page c-lang-unknown of intlbad.example",
+    "og:description": "About Page c-lang-unknown of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/c-lang-unknown",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page c-lang-unknown of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page c-lang-unknown of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/c-lang-unknown"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/c-lang-region",
+   "final_url": "https://intlbad.example/c-lang-region",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/c-lang-region",
+   "title": "Page c-lang-region of intlbad.example",
+   "meta_description": "About Page c-lang-region of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page c-lang-region of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en-UK",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page c-lang-region of intlbad.example",
+    "og:description": "About Page c-lang-region of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/c-lang-region",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page c-lang-region of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page c-lang-region of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/c-lang-region"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-badcode",
+   "final_url": "https://intlbad.example/h-badcode",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-badcode",
+   "title": "Page h-badcode of intlbad.example",
+   "meta_description": "About Page h-badcode of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-badcode of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en_US",
+     "href": "https://intlbad.example/h-badcode"
+    },
+    {
+     "lang": "english",
+     "href": "https://intlbad.example/target-x"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-badcode of intlbad.example",
+    "og:description": "About Page h-badcode of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-badcode",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-badcode of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-badcode of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-badcode"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-relative",
+   "final_url": "https://intlbad.example/h-relative",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-relative",
+   "title": "Page h-relative of intlbad.example",
+   "meta_description": "About Page h-relative of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-relative of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "/h-relative"
+    },
+    {
+     "lang": "fr",
+     "href": "/fr/h-relative"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-relative of intlbad.example",
+    "og:description": "About Page h-relative of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-relative",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-relative of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-relative of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-relative"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-broken",
+   "final_url": "https://intlbad.example/h-broken",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-broken",
+   "title": "Page h-broken of intlbad.example",
+   "meta_description": "About Page h-broken of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-broken of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-broken"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlbad.example/fr/missing"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-broken of intlbad.example",
+    "og:description": "About Page h-broken of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-broken",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-broken of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-broken of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-broken"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/fr/missing",
+   "final_url": "https://intlbad.example/fr/missing",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "non_html": false
+  },
+  {
+   "url": "https://intlbad.example/h-redirect",
+   "final_url": "https://intlbad.example/h-redirect",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-redirect",
+   "title": "Page h-redirect of intlbad.example",
+   "meta_description": "About Page h-redirect of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-redirect of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-redirect"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlbad.example/fr/old"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-redirect of intlbad.example",
+    "og:description": "About Page h-redirect of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-redirect",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-redirect of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-redirect of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-redirect"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/fr/old",
+   "final_url": "https://intlbad.example/fr/new",
+   "status": 200,
+   "redirected": true,
+   "content_type": "text/html; charset=utf-8",
+   "redirect_hops": [
+    [
+     301,
+     "https://intlbad.example/fr/new"
+    ]
+   ]
+  },
+  {
+   "url": "https://intlbad.example/h-conflict",
+   "final_url": "https://intlbad.example/h-conflict",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-conflict",
+   "title": "Page h-conflict of intlbad.example",
+   "meta_description": "About Page h-conflict of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-conflict of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-conflict"
+    },
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/other"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-conflict of intlbad.example",
+    "og:description": "About Page h-conflict of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-conflict",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-conflict of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-conflict of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-conflict"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-noself",
+   "final_url": "https://intlbad.example/h-noself",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-noself",
+   "title": "Page h-noself of intlbad.example",
+   "meta_description": "About Page h-noself of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-noself of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "fr",
+     "href": "https://intlbad.example/fr/x"
+    },
+    {
+     "lang": "de",
+     "href": "https://intlbad.example/de/x"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-noself of intlbad.example",
+    "og:description": "About Page h-noself of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-noself",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-noself of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-noself of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-noself"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-noindex",
+   "final_url": "https://intlbad.example/h-noindex",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "indexable": false,
+   "meta_robots": "noindex",
+   "meta_robots_tag": "noindex",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-noindex",
+   "title": "Page h-noindex of intlbad.example",
+   "meta_description": "About Page h-noindex of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-noindex of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-noindex"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlbad.example/fr/h-noindex"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-noindex of intlbad.example",
+    "og:description": "About Page h-noindex of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-noindex",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-noindex of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-noindex of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-noindex"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-noncanon",
+   "final_url": "https://intlbad.example/h-noncanon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-noncanon",
+   "title": "Page h-noncanon of intlbad.example",
+   "meta_description": "About Page h-noncanon of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-noncanon of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-noncanon"
+    },
+    {
+     "lang": "fr",
+     "href": "https://intlbad.example/fr/copy"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-noncanon of intlbad.example",
+    "og:description": "About Page h-noncanon of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-noncanon",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-noncanon of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-noncanon of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-noncanon"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/fr/copy",
+   "final_url": "https://intlbad.example/fr/copy",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/fr/real",
+   "title": "Page fr/copy of intlbad.example",
+   "meta_description": "About Page fr/copy of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page fr/copy of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "fr",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page fr/copy of intlbad.example",
+    "og:description": "About Page fr/copy of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/fr/copy",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page fr/copy of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page fr/copy of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/fr/copy"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-langmismatch",
+   "final_url": "https://intlbad.example/h-langmismatch",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-langmismatch",
+   "title": "Page h-langmismatch of intlbad.example",
+   "meta_description": "About Page h-langmismatch of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-langmismatch of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "fr",
+     "href": "https://intlbad.example/h-langmismatch"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-langmismatch of intlbad.example",
+    "og:description": "About Page h-langmismatch of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-langmismatch",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-langmismatch of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-langmismatch of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-langmismatch"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-xdshared",
+   "final_url": "https://intlbad.example/h-xdshared",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-xdshared",
+   "title": "Page h-xdshared of intlbad.example",
+   "meta_description": "About Page h-xdshared of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-xdshared of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-xdshared"
+    },
+    {
+     "lang": "x-default",
+     "href": "https://intlbad.example/h-xdshared"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-xdshared of intlbad.example",
+    "og:description": "About Page h-xdshared of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-xdshared",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-xdshared of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-xdshared of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-xdshared"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/h-twomethods",
+   "final_url": "https://intlbad.example/h-twomethods",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/h-twomethods",
+   "title": "Page h-twomethods of intlbad.example",
+   "meta_description": "About Page h-twomethods of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page h-twomethods of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-twomethods"
+    }
+   ],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page h-twomethods of intlbad.example",
+    "og:description": "About Page h-twomethods of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/h-twomethods",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page h-twomethods of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page h-twomethods of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/h-twomethods"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [
+    {
+     "lang": "en",
+     "href": "https://intlbad.example/h-twomethods"
+    }
+   ],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/en/docs/guide",
+   "final_url": "https://intlbad.example/en/docs/guide",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/en/docs/guide",
+   "title": "Page en/docs/guide of intlbad.example",
+   "meta_description": "About Page en/docs/guide of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page en/docs/guide of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/fr/docs/guide",
+     "anchor": "Francais",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page en/docs/guide of intlbad.example",
+    "og:description": "About Page en/docs/guide of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/en/docs/guide",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page en/docs/guide of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page en/docs/guide of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/en/docs/guide"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-noog",
+   "final_url": "https://intlbad.example/s-noog",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-noog",
+   "title": "Page s-noog of intlbad.example",
+   "meta_description": "About Page s-noog of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-noog of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {},
+   "twitter": {},
+   "social_meta": [],
+   "social_meta_n": 0,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-relimg",
+   "final_url": "https://intlbad.example/s-relimg",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-relimg",
+   "title": "Page s-relimg of intlbad.example",
+   "meta_description": "About Page s-relimg of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-relimg of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-relimg",
+    "og:description": "About Share /s-relimg",
+    "og:image": "/img/share.jpg",
+    "og:url": "https://intlbad.example/s-relimg"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Share /s-relimg"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Share /s-relimg"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/s-relimg"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 5,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-deadimg",
+   "final_url": "https://intlbad.example/s-deadimg",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-deadimg",
+   "title": "Page s-deadimg of intlbad.example",
+   "meta_description": "About Page s-deadimg of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-deadimg of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-deadimg",
+    "og:description": "About Share /s-deadimg",
+    "og:image": "https://intlbad.example/img/gone.jpg",
+    "og:url": "https://intlbad.example/s-deadimg"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Share /s-deadimg"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Share /s-deadimg"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/gone.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/s-deadimg"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 5,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-ogurl",
+   "final_url": "https://intlbad.example/s-ogurl",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-ogurl",
+   "title": "Page s-ogurl of intlbad.example",
+   "meta_description": "About Page s-ogurl of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-ogurl of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-ogurl",
+    "og:description": "About Share /s-ogurl",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/other-page"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Share /s-ogurl"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Share /s-ogurl"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/other-page"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 5,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-dup1",
+   "final_url": "https://intlbad.example/s-dup1",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-dup1",
+   "title": "Page s-dup1 of intlbad.example",
+   "meta_description": "About Page s-dup1 of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-dup1 of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Same share title",
+    "og:description": "About Same share title",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/s-dup1"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Same share title"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Same share title"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/s-dup1"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 5,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-dup2",
+   "final_url": "https://intlbad.example/s-dup2",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-dup2",
+   "title": "Page s-dup2 of intlbad.example",
+   "meta_description": "About Page s-dup2 of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-dup2 of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Same share title",
+    "og:description": "About Same share title",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/s-dup2"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Same share title"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Same share title"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/s-dup2"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 5,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-size",
+   "final_url": "https://intlbad.example/s-size",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-size",
+   "title": "Page s-size of intlbad.example",
+   "meta_description": "About Page s-size of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-size of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-size",
+    "og:description": "About Share /s-size",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/s-size",
+    "og:image:width": "1200px"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Share /s-size"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Share /s-size"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/s-size"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200px"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 6,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-repeat",
+   "final_url": "https://intlbad.example/s-repeat",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-repeat",
+   "title": "Page s-repeat of intlbad.example",
+   "meta_description": "About Page s-repeat of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-repeat of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-repeat",
+    "og:description": "About Share /s-repeat",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/s-repeat"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "One"
+    },
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Two"
+    }
+   ],
+   "social_meta_n": 0,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-twprop",
+   "final_url": "https://intlbad.example/s-twprop",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-twprop",
+   "title": "Page s-twprop of intlbad.example",
+   "meta_description": "About Page s-twprop of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-twprop of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-twprop",
+    "og:description": "About Share /s-twprop",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/s-twprop"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "twitter:card",
+     "content": "summary"
+    }
+   ],
+   "social_meta_n": 0,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/s-badcard",
+   "final_url": "https://intlbad.example/s-badcard",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/s-badcard",
+   "title": "Page s-badcard of intlbad.example",
+   "meta_description": "About Page s-badcard of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page s-badcard of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Share /s-badcard",
+    "og:description": "About Share /s-badcard",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/s-badcard"
+   },
+   "twitter": {
+    "twitter:card": "large"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Share /s-badcard"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Share /s-badcard"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/s-badcard"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "large"
+    }
+   ],
+   "social_meta_n": 5,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/blog/post-1",
+   "final_url": "https://intlbad.example/blog/post-1",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/blog/post-1",
+   "title": "Post one about gutters",
+   "meta_description": "About Post one about gutters",
+   "headings": {
+    "h1": [
+     "Post one about gutters"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://example.org/x",
+     "anchor": "a source",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber",
+    "BlogPosting"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Completely unrelated words",
+     "image": "https://intlbad.example/img/a.jpg"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Post one about gutters",
+    "og:description": "About Post one about gutters",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/blog/post-1",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Post one about gutters"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Post one about gutters"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/blog/post-1"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/blog/post-2",
+   "final_url": "https://intlbad.example/blog/post-2",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/blog/post-2",
+   "title": "Post two about drains",
+   "meta_description": "About Post two about drains",
+   "headings": {
+    "h1": [
+     "Post two about drains"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber",
+    "BlogPosting"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BlogPosting",
+     "headline": "Post two about drains",
+     "image": "https://intlbad.example/img/a.jpg",
+     "author": "Jane",
+     "datePublished": "2026-10-01"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Post two about drains",
+    "og:description": "About Post two about drains",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/blog/post-2",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Post two about drains"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Post two about drains"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/blog/post-2"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/e-aff",
+   "final_url": "https://intlbad.example/e-aff",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/e-aff",
+   "title": "Best pipe wrenches",
+   "meta_description": "About Best pipe wrenches",
+   "headings": {
+    "h1": [
+     "Best pipe wrenches"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [
+    {
+     "href": "https://amzn.to/xyz",
+     "anchor": "buy",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Best pipe wrenches",
+    "og:description": "About Best pipe wrenches",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/e-aff",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Best pipe wrenches"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Best pipe wrenches"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/e-aff"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/e-ymyl",
+   "final_url": "https://intlbad.example/e-ymyl",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/e-ymyl",
+   "title": "Mortgage loan refinancing for repairs",
+   "meta_description": "About Mortgage loan refinancing for repairs",
+   "headings": {
+    "h1": [
+     "Mortgage loan refinancing for repairs"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Mortgage loan refinancing for repairs",
+    "og:description": "About Mortgage loan refinancing for repairs",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/e-ymyl",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Mortgage loan refinancing for repairs"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Mortgage loan refinancing for repairs"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/e-ymyl"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/g-noai",
+   "final_url": "https://intlbad.example/g-noai",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "noai, noimageai",
+   "meta_robots_tag": "noai, noimageai",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/g-noai",
+   "title": "Page g-noai of intlbad.example",
+   "meta_description": "About Page g-noai of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page g-noai of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 2
+   },
+   "word_count": 500,
+   "visible_words": 480,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page g-noai of intlbad.example",
+    "og:description": "About Page g-noai of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/g-noai",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page g-noai of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page g-noai of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/g-noai"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/g-long",
+   "final_url": "https://intlbad.example/g-long",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "xrobots_headers": [],
+   "canonical": "https://intlbad.example/g-long",
+   "title": "Page g-long of intlbad.example",
+   "meta_description": "About Page g-long of intlbad.example",
+   "headings": {
+    "h1": [
+     "Page g-long of intlbad.example"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1,
+    "h2": 0
+   },
+   "word_count": 500,
+   "visible_words": 800,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "div": 20,
+    "p": 4,
+    "h1": 1
+   },
+   "lang": "en",
+   "internal_links": [
+    {
+     "href": "https://intlbad.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "contact_links": [],
+   "forms": [],
+   "jsonld_types": [
+    "Plumber"
+   ],
+   "jsonld_data": [
+    {
+     "@context": "https://schema.org",
+     "@type": "Plumber",
+     "name": "Bad Plumbing",
+     "telephone": "850-555-2001"
+    }
+   ],
+   "jsonld_street_address": false,
+   "hreflang": [],
+   "time_first": null,
+   "img_tags": [],
+   "open_graph": {
+    "og:title": "Page g-long of intlbad.example",
+    "og:description": "About Page g-long of intlbad.example",
+    "og:image": "https://intlbad.example/img/share.jpg",
+    "og:url": "https://intlbad.example/g-long",
+    "og:image:width": "1200",
+    "og:image:height": "630"
+   },
+   "twitter": {
+    "twitter:card": "summary_large_image"
+   },
+   "social_meta": [
+    {
+     "attr": "property",
+     "key": "og:title",
+     "content": "Page g-long of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:description",
+     "content": "About Page g-long of intlbad.example"
+    },
+    {
+     "attr": "property",
+     "key": "og:image",
+     "content": "https://intlbad.example/img/share.jpg"
+    },
+    {
+     "attr": "property",
+     "key": "og:url",
+     "content": "https://intlbad.example/g-long"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:width",
+     "content": "1200"
+    },
+    {
+     "attr": "property",
+     "key": "og:image:height",
+     "content": "630"
+    },
+    {
+     "attr": "name",
+     "key": "twitter:card",
+     "content": "summary_large_image"
+    }
+   ],
+   "social_meta_n": 7,
+   "link_header_hreflang": [],
+   "geo_meta": {},
+   "llms_refs": [],
+   "author_signals": {
+    "meta": null,
+    "rel_author": 0,
+    "byline": 0
+   },
+   "text_flags": {
+    "affiliate_disclosure": false,
+    "disclaimer": false
+   }
+  },
+  {
+   "url": "https://intlbad.example/AGENTS.md",
+   "final_url": "https://intlbad.example/AGENTS.md",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "title": "Bad Plumbing"
+  },
+  {
+   "url": "https://intlbad.example/.well-known/agent.json",
+   "final_url": "https://intlbad.example/.well-known/agent.json",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "non_html": false
+  },
+  {
+   "url": "https://intlbad.example/index.md",
+   "final_url": "https://intlbad.example/index.md",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "title": "Bad Plumbing"
+  },
+  {
+   "url": "https://intlbad.example/docs/page.md",
+   "final_url": "https://intlbad.example/docs/page.md",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "non_html": false
+  },
+  {
+   "url": "https://intlbad.example/license.xml",
+   "final_url": "https://intlbad.example/license.xml",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "non_html": false
+  },
+  {
+   "url": "https://intlbad.example/paid",
+   "final_url": "https://intlbad.example/paid",
+   "status": 402,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "non_html": false
+  }
+ ]
+}

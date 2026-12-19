@@ -18,8 +18,20 @@
     {
       "id": "self-rating-schema",
       "since": "2026-10-15",
-      "why": "Owner: a site's own aggregateRating markup is never a finding.",
+      "why": "Policy: a site's own aggregateRating markup is never a finding.",
       "re": "publishes its own star rating|gives itself (a )?(star|stars)|self-(authored|given|published) (star )?rating|aggregateRating block"
+    },
+    {
+      "id": "llms-txt-in-sitemap",
+      "since": "2026-11-04",
+      "why": "Policy: listing llms.txt in the sitemap is intentional on the sites that do it; the advice to remove it is wrong.",
+      "re": "text file as a page|(remove|take)[^.]{0,40}llms\\.txt[^.]{0,40}sitemap|sitemap[^.]{0,60}llms\\.txt|llms\\.txt[^.]{0,60}sitemap"
+    },
+    {
+      "id": "multiple-h1",
+      "since": "2026-11-12",
+      "why": "Policy: several H1s on a page are not a finding. A page with NO H1 is still a fair finding.",
+      "re": "\\b(several|multiple|more than one|too many|extra|a second|duplicate|\\d+) (main )?(H1s|H1 tags|main headlines)\\b|\\bonly one (main (text )?)?(headline|H1)\\b|\\bone (main (text )?)?(headline|H1)( tag)? per page|should have one (main (text )?)?(headline|H1)"
     }
   ]
 }

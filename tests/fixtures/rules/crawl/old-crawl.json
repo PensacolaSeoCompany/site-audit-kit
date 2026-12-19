@@ -1,0 +1,32 @@
+{
+ "site": "old.example",
+ "seed": "https://old.example/",
+ "pages_crawled": 2,
+ "_doc": "Fixture: a crawl made before extract schema 2.",
+ "pages": [
+  {
+   "url": "https://old.example/",
+   "final_url": "https://old.example/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html",
+   "noindex": false,
+   "canonical": "https://old.example/",
+   "internal_links": [
+    {
+     "href": "https://old.example/p"
+    }
+   ]
+  },
+  {
+   "url": "https://old.example/p",
+   "final_url": "https://old.example/p",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html",
+   "noindex": false,
+   "canonical": "https://old.example/p",
+   "internal_links": []
+  }
+ ]
+}

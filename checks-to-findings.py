@@ -15,6 +15,8 @@ Usage: checks-to-findings.py <slug> [audit-dir] [reports-dir]
 Writes: <reports-dir>/<slug>-findings.json   (merged at the TOP of the report's findings list)
 """
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from crawl_io import load_crawl as _load_crawl   # plain or .gz crawl (2026-10-15)
 
 def _client_copy(text):
     """Scrub operator-facing prose out of anything the CLIENT will read.
@@ -48,6 +50,41 @@ def _client_copy(text):
     return re.sub(r"\s{2,}", " ", t).strip()[:1500]
 
 
+# ---- severity by share for existing checks, the always-serious list -------------------
+from rules.core import check_severity as _check_severity          # one scale for checks and rules
+from rules.context import sitewide_noindex as _sitewide_noindex   # ALWAYS_SERIOUS "sitewide-noindex"
+_C13_SHARE = {}
+_C13_RANGE = [None]          # index of the first finding check 13 appends (its findings follow it)
+_C13_HOST = [False]          # check 13 flagged "sitemap lists another host" this run (the offsite rule defers)
+def _check13_severity(body, base):
+    """-> severity for a check 13 section: flagged sitemap addresses / sitemap addresses (header line
+    'sitemap URLs: N'). Unknown denominator = the old severity stands."""
+    m = re.search(r"sitemap URLs:\s*([\d,]+)", body)
+    if not m:
+        _C13_SHARE.update(why="no sitemap count in the section")
+        return base
+    total = int(m.group(1).replace(",", ""))
+    if re.search(r"🚩\s*sitemap lists host", body):
+        _C13_SHARE.update(why="the sitemap lists another host than the main address: share 1")
+        return _check_severity(base, 1.0)
+    # Over 40 unreached sitemap URLs, check 13 live-tests a random sample of 40
+    # and its "do NOT load" count is of that SAMPLE. Estimate: dead/sampled x unreached, plus the other flags
+    # (redirects, logins, placeholders), which are counted in full.
+    smp = re.search(r"random sample of (\d+) of the ([\d,]+) sitemap URLs", body)
+    dead = re.search(r"🚩\s*(\d+) sitemap URL\(s\) do NOT load", body)
+    flagged = sum(int(x) for x in re.findall(r"🚩\s*(\d+)\s", body))
+    if smp and dead and int(smp.group(1)):
+        n_s, unreached, n_d = int(smp.group(1)), int(smp.group(2).replace(",", "")), int(dead.group(1))
+        est = n_d / n_s * unreached
+        share = min(1.0, (flagged - n_d + est) / total) if total else None
+        _C13_SHARE.update(sampled=n_s, why=f"{n_d} of a sample of {n_s} dead, about {est:,.0f} of {total:,} "
+                                         f"sitemap URLs (estimated)")
+        return _check_severity(base, share)
+    share = flagged / total if total else None
+    _C13_SHARE.update(why=f"{flagged} of {total} sitemap URLs")
+    return _check_severity(base, share)
+
+
 def _r2sub_warn(t):
     """Strip critical-sounding phrasing from a warning-only section title."""
     return re.sub(r'\s*—.*$', '', t).strip() or t
@@ -67,12 +104,13 @@ def read(p):
         return ""
 
 checks, trace, hack = read("checks.log"), read("trace.log"), read("hack.log")
+_fscan_title = None
 findings = []
 # base_url — the site's real homepage address, used by the WALK-THROUGH copy so a finding can tell
 # the reader the EXACT address to open ("Open your sitemap: https://example.com/sitemap.xml").
 base_url = ""
 try:
-    _bj = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+    _bj = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
     base_url = (_bj.get("seed") or "").rstrip("/")
     if not base_url:
         _p0 = (_bj.get("pages") or [{}])[0].get("url", "")
@@ -80,6 +118,97 @@ try:
         base_url = _m0.group(1) if _m0 else ""
 except Exception:
     base_url = ""
+# SITE IDENTITY (2026-10-15, site_identity.py): decided once from the crawl. Rule 1: the
+# local-only findings (check 3 "no LocalBusiness", 9 "no phone", 16 "schema has no phone/address",
+# 23 "contact only by calling") ship ONLY when the site type is "local". On 2026-10-15 they fired on
+# software and online businesses and the verifiers dropped 96 of them by hand. This gate also holds
+# for a checks.log written by an older audit-checks.py.
+import site_identity as _si
+try:
+    _crawl_si = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
+except Exception:
+    _crawl_si = {}
+SITE_TYPE, SITE_TYPE_BASIS = _si.site_type(_crawl_si) if _crawl_si else ("unknown", "crawl not readable")
+# Rule 2 (main address): every www-vs-bare judgement uses the host the home page redirects to,
+# confirmed by the home canonical tag, never the input host (six client sites,
+# 2026-10-15). Holds for an older checks.log too.
+CANON_HOST, CANON_BASIS = _si.canonical_host(_crawl_si) if _crawl_si else ("", "crawl not readable")
+_SEED_HOST = _si._host((_crawl_si or {}).get("seed") or "")
+_HOST_FIXED = []
+def _host_lines(num, body):
+    """Drop host-direction claims that the main address disproves (rule 2)."""
+    if not CANON_HOST:
+        return body
+    if num == "13":
+        def _keep13(l):
+            m = re.search(r"sitemap lists host (\[[^\]]*\]) but the site/canonical host is", l)
+            if not m:
+                return True
+            return CANON_HOST not in re.findall(r"'([^']+)'", m.group(1))
+        return "\n".join(l for l in body.splitlines() if _keep13(l))
+    if num == "12" and "NOT duplication" in body:
+        m = re.search(r"\{([^}]*)\}\s*(?:->|only because)", body)
+        if m:
+            cnt = {h: int(n) for h, n in re.findall(r"'([^']+)':\s*(\d+)", m.group(1))}
+            if _SEED_HOST in cnt and _SEED_HOST != CANON_HOST:
+                cnt[_SEED_HOST] -= 1            # the seed row is the address we typed, not a link
+            if not any(n > 0 for h, n in cnt.items() if h != CANON_HOST):
+                return "\n".join(l for l in body.splitlines() if "⚠️" not in l)
+    return body
+
+# Rule 3 (hidden on purpose): login / sign-up / account / cart / checkout / auth / onboarding /
+# app-shell pages, and subdomains that answer with a login page or are noindexed as a whole, are
+# not "pages asking Google not to show them", not "login pages indexable", not "extra live websites".
+_HIDDEN_SUBS = _si.hidden_subdomains(_crawl_si, CANON_HOST) if _crawl_si else {}
+_HIDDEN_DROPPED = []
+def _on_hidden_sub(u):
+    return _si.bare(_si._host(u or "")) in _HIDDEN_SUBS
+def _hidden_lines(num, body):
+    """Check 7 and check 13's auth list: keep LOGIN routes only (a public sign-up page is a choice)."""
+    if num == "7":
+        lines = body.splitlines()
+        keep = [l for l in lines if not (re.match(r"\s+\d+w\s+https?://", l)
+                                         and not _si.is_login_route(l.split()[-1]))]
+        if not any(re.match(r"\s+\d+w\s+https?://", l) for l in keep):
+            keep = [l for l in keep if "🚩" not in l]
+        return "\n".join(keep)
+    if num == "13" and "AUTH route(s) SUBMITTED" in body:
+        out, in_auth, kept = [], False, 0
+        for l in body.splitlines():
+            if "AUTH route(s) SUBMITTED" in l:
+                in_auth = True
+                out.append(l)
+                continue
+            if in_auth and re.match(r"\s+https?://", l):
+                if _si.is_login_route(l.strip()):
+                    out.append(l); kept += 1
+                continue
+            if in_auth and "asking Google to index your login pages" in l:
+                in_auth = False
+                if kept:
+                    out.append(l)
+                continue
+            in_auth = False if not re.match(r"\s+https?://", l) else in_auth
+            out.append(l)
+        if not kept:
+            out = [l for l in out if "AUTH route(s) SUBMITTED" not in l]
+        return "\n".join(out)
+    return body
+
+_LOCAL_ONLY_LINES = {
+    "3": re.compile(r"has Organization schema but NO LocalBusiness|NO LocalBusiness/Organization schema node anywhere"),
+    "9": re.compile(r"NO PHONE NUMBER anywhere"),
+    "16": re.compile(r"⚠️ single consistent business entity — but the homepage node carries NO"),
+    "23": re.compile(r"ZERO forms anywhere"),
+}
+_LOCAL_SUPPRESSED = []
+def _strip_local_only(num, body):
+    """Remove the local-only flag lines of check `num` (rule 1). Other lines stay."""
+    rx = _LOCAL_ONLY_LINES.get(num)
+    if not rx:
+        return body
+    return "\n".join(l for l in body.splitlines() if not rx.search(l))
+
 # RENDER-POISONED guard (a client site, 2026-08-04): render-check uses headless Chrome from THIS machine's IP, which
 # a residential-proxy curl crawl bypasses but Chrome does NOT — so on a bot-walled host (SiteGround
 # sgcaptcha) the render stage captures the CHALLENGE PAGE, not the site. Its verdict then reads
@@ -110,7 +239,7 @@ _render_zero = bool(re.search(r"CONTENT:\s+CSR\s+\(raw = 0% of rendered words", 
 # captured substantial words proves the raw HTML is NOT empty, so the render fetch was blocked.
 if _render_zero and not _render_poisoned:
     try:
-        _cz = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+        _cz = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
         _wc_ok = sum(1 for _p in (_cz.get("pages") or [])
                      if _p.get("status") == 200 and (_p.get("word_count") or 0) > 100)
         if _wc_ok >= 5:
@@ -132,7 +261,7 @@ if not _render_poisoned:
         if _m_struct and _m_title:
             _rl, _vl, _rh, _vh = (int(x) for x in _m_struct.groups())
             if _rl == 0 and _rh == 0 and (_vl > 0 or _vh > 0):
-                _cz2 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+                _cz2 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
                 # the crawl proves the raw HTML of this site DOES carry titles+links+headings
                 _ok2 = sum(1 for _p in (_cz2.get("pages") or [])
                            if _p.get("status") == 200 and (_p.get("title") or "").strip()
@@ -157,11 +286,11 @@ def _csr_evidence(log):
             return True
     return False
 _csr_blind = bool(re.search(r"CONTENT:\s+CSR", _render_log)) and not _render_poisoned and _csr_evidence(_render_log)
-# Owner rule (2026-10-14, example.com came back PARTIAL as "client-rendered"): a site with fewer than
+# (2026-10-14, example.com came back PARTIAL as "client-rendered"): a site with fewer than
 # 3 real pages, or whose pages carry no <script> at all, is never treated as client-rendered. Nothing
 # can be "blank until JavaScript runs" on a page that has no JavaScript.
 try:
-    _cz3 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+    _cz3 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
     _rows3 = [_p for _p in (_cz3.get("pages") or [])
               if _p.get("status") == 200 and "html" in str(_p.get("content_type", "")).lower()]
     _real_pages = len(_rows3)
@@ -171,7 +300,7 @@ except Exception:
 if _real_pages < 3 or not _site_has_scripts:
     _csr_blind = False
 
-# --- DATA THE CRAWL CAPTURED BUT NO STAGE REPORTED (DE-04 / SYNTHESIS D7, 2026-10-14) ------------
+# --- DATA THE CRAWL CAPTURED BUT NO STAGE REPORTED (2026-10-14) ------------
 # grep on 2026-10-14: no stage read the X-Robots-Tag header or the crawl's missing_title count.
 # Both are read here from the crawl rows. Pages a site owner does not want in Google (login, cart,
 # search, feeds, admin) are left out of the noindex finding.
@@ -186,7 +315,7 @@ _ASSET_D4 = re.compile(r"\.(jpe?g|png|gif|webp|avif|svg|ico|bmp|tiff?|mp4|webm|m
                        r"docx?|xlsx?|pptx?|zip|gz|rar|7z|css|js|mjs|json|xml|txt|woff2?|ttf|eot|otf)(\?|#|$)", re.I)
 _MISSING_TITLE_EMITTED = False
 try:
-    _d4 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+    _d4 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
     _rows_d4 = [_p for _p in (_d4.get("pages") or []) if isinstance(_p, dict)]
 except Exception:
     _rows_d4 = []
@@ -200,7 +329,9 @@ _live_d4 = [_p for _p in _rows_d4 if _p.get("status") == 200 and not _p.get("red
 # older crawls have no xrobots_headers key and are not measured, never "clean".
 _xr_noidx = [_p for _p in _live_d4 if isinstance(_p.get("xrobots_headers"), list)
              and _tx_d4.robots_noindex(_p["xrobots_headers"])
-             and not _NOT_WANTED_D4.search(_p.get("url") or "")]
+             and not _NOT_WANTED_D4.search(_p.get("url") or "")
+             and not _si.is_hidden_on_purpose(_p.get("url"))       # rule 3 (2026-10-15)
+             and not _on_hidden_sub(_p.get("url"))]
 if _xr_noidx:
     _n = len(_xr_noidx)
     _pg = "page" if _n == 1 else "pages"
@@ -277,9 +408,36 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     # split on the next numbered heading below bounds it correctly; the slice is just a guard.
     body = checks[m.end(): m.end() + 60000]
     body = re.split(r"^\d+b?\.\s", body, maxsplit=1, flags=re.M)[0].strip()
+    # "operator note:" lines (rule ids, crawl internals) stay in checks.log for the operator and
+    # never reach client text, whatever wording a check falls through to.
+    body = "\n".join(l for l in body.splitlines() if not re.match(r"\s*operator note:", l, re.I)).strip()
+    if SITE_TYPE != "local" and num in _LOCAL_ONLY_LINES:
+        _b_si = _strip_local_only(num, body)
+        if _b_si != body:
+            _LOCAL_SUPPRESSED.append(num)
+            body = _b_si
+    # 555-0100..0199 numbers are fiction (2026-10-15: product demos on
+    # two software sites). A check-9 flag whose listed numbers are ALL fiction measured nothing.
+    if num == "9" and "🚩" in body:
+        _shown9 = re.findall(r"\(?\b\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b", "\n".join(
+            l for l in body.splitlines() if l.strip().startswith(("shows:", "⚠️ shown in text"))))
+        if _shown9 and all(_si.is_fiction_phone(n) for n in _shown9) and "DIFFERENT phone numbers wired" not in body:
+            body = "\n".join(l for l in body.splitlines()
+                              if "🚩" not in l and not l.strip().startswith(("shows:", "⚠️ shown in text")))
+            _HIDDEN_DROPPED.append("9 (fiction 555-01xx numbers)")
+    if num in ("7", "13"):
+        _b_hd = _hidden_lines(num, body)
+        if _b_hd != body:
+            _HIDDEN_DROPPED.append(num)
+            body = _b_hd
+    if num in ("12", "13"):
+        _b_h = _host_lines(num, body)
+        if _b_h != body:
+            _HOST_FIXED.append(num)
+            body = _b_h
     if "🚩" not in body and "⚠️" not in body:
         continue                                    # section passed — skip
-    # 🔴 UNKNOWN IS NOT A FINDING (two independent clean-agent catches, 2026-08-05).
+    # 🔴 UNKNOWN IS NOT A FINDING (2026-08-05).
     # Checks use ⚠️ for BOTH "here is a warning" and "I could not measure this" (bot challenge,
     # blocked probe, unreachable host). This gate treated the second as a defect, so on every
     # bot-walled host an UNMEASURED check fell through to its canned client copy and fabricated a
@@ -298,6 +456,16 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
                                          l, re.I) for l in _warn_lines):
             continue                                # unmeasured, not defective — never invent copy
     sev, title = SEV.get(num, ("high", heading))
+    # Check 13 keeps its meaning; its severity follows the SHARE of sitemap
+    # addresses it flags (rules/core.py check_severity: the same scale as the rule catalog). 2 of 428 dead
+    # sitemap URLs shipped CRITICAL. A host contradiction is the whole sitemap (share 1).
+    if num == "13":
+        _C13_RANGE[0] = len(findings)
+        _C13_HOST[0] = bool(re.search(r"🚩\s*sitemap lists host", body))   # after _host_lines: shipped
+        _sev13_was = sev
+        sev = _check13_severity(body, sev)
+        if sev != _sev13_was:
+            print(f"   check 13 severity {_sev13_was} -> {sev} by share ({_C13_SHARE.get('why')})")
     # Plain-language framing per check: (client title, "what we did / what it means" preamble).
     CONTEXT = {
       "1":  ("Pages tell Google the 'real' version lives on another website",
@@ -431,7 +599,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     # pages, so the generic "missing structured description" title is false and the raw "805/980 pages
     # have schema. Types: ['Article',…]" body would ship a Python list to the client. Give it its own
     # title + plain-language detail; the specific gap is a missing local-entity node, not absent schema.
-    # check 26 SECURITY HEADERS — scope check (owner correction 2026-08-05): this measures FIVE
+    # check 26 SECURITY HEADERS — scope check (2026-08-05): this measures FIVE
     # specific response headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options,
     # Referrer-Policy). HTTPS/the padlock is NOT one of them, so the copy must never imply the
     # site is "not secure" — a site can be fully HTTPS and still miss all five.
@@ -439,17 +607,17 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     # goes nowhere or to a nonsense address. Not a 404 (no page was ever requested) — the address
     # itself is broken.
     # check 12 HOST DUPLICATION — the copy must reflect what was PROVEN, not assume sitewide.
-    # Owner catch 2026-08-05: probing only the two homepages and writing "the whole site is served
+    # 2026-08-05: probing only the two homepages and writing "the whole site is served
     # twice" is an unfounded generalisation. The check now samples inner pages; mirror its verdict.
     if num == "12":
-        # 🔴 OK-VERDICT GUARD (clean-agent catch, a moving-company site, 2026-08-05). The section-level gate
+        # 🔴 OK-VERDICT GUARD (a moving-company site, 2026-08-05). The section-level gate
         # (line ~140) fires this handler whenever the block contains ANY 🚩 — but check 12 emits TWO
         # independent signals: (a) apex-vs-www duplication and (b) http:// not redirecting to https.
         # On that site www 301s to the apex and the check printed "ok — one canonical host", yet
         # the http:// 🚩 dragged in a CRITICAL "Your site answers at two different addresses" that
         # CONTRADICTED the very lines above it (§49 family: a finding must never contradict its own
         # evidence). Only ship the duplication finding when the check actually found duplication.
-        # 🔴 UNKNOWN-VERDICT GUARD (clean-agent catch, a client site, 2026-08-05). The guard below only
+        # 🔴 UNKNOWN-VERDICT GUARD (a client site, 2026-08-05). The guard below only
         # recognised the POSITIVE clean verdict ("ok — one canonical host"). But check 12 has a THIRD
         # outcome: "⚠️ UNKNOWN — a bot challenge or block interfered", emitted when the probe measured
         # a WAF (SiteGround 202) instead of the site. That string is neither "ok" nor a 🚩, so _dup12
@@ -506,13 +674,13 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
                         "half of the problem."),
                     "urls": [f"{_httphost.replace('https://', 'http://')}/"]})
             continue
-        # MITIGATION (clean-agent catch 2026-08-05): if every page already self-canonicals to ONE
+        # MITIGATION (2026-08-05): if every page already self-canonicals to ONE
         # host, Google has an explicit signal for which version is real. That does not remove the
         # problem, but it changes it from "Google must guess" to "clean this up" — and the finding
         # must say so rather than implying the worst case.
         _canon_note12 = ""
         try:
-            _cj12 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+            _cj12 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
             _p12s = [p for p in (_cj12.get("pages") or [])
                      if p.get("status") == 200 and not p.get("redirected")]
             _selfc = [p for p in _p12s
@@ -565,11 +733,8 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             "youll_see": (
                 "Both load your site, and the address bar keeps whichever version you typed. Neither "
                 "one changes to the other. That is the problem — normally one should change."),
-            # Owner framing (his own words, from his recorded audits): the headline consequence is
-            # SPLIT CRAWL BUDGET and DUPLICATE CONTENT, not just split link equity. "Crawl budget is
-            # the amount of times that Google will come by and crawl your website. So if you're
-            # serving two different versions, you're essentially cutting that crawl budget in half."
-            # Lead with that; it is what makes a business owner act.
+            # The headline consequence is SPLIT CRAWL BUDGET and DUPLICATE CONTENT, not just split
+            # link equity. Lead with that; it is what makes a business owner act.
             "why": (
                 "1) Google has to crawl twice as much. Every site gets a certain amount of crawl "
                 "budget — simply how many times Google comes by and crawls your pages. Serving two "
@@ -597,7 +762,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             "urls": re.findall(r"https?://\S+", body)[:4]})
         continue
     if num == "10":
-        # 🔴 OK-VERDICT GUARD (clean-agent catch, a client site, 2026-08-05) — same defect class
+        # 🔴 OK-VERDICT GUARD (a client site, 2026-08-05) — same defect class
         # as the check-12 guard above. Check 10 emits TWO INDEPENDENT signals:
         #   (a) MALFORMED hrefs (address typed wrong in the code), and
         #   (b) PLACEHOLDER links — href="#" on nav text whose page was never built.
@@ -679,13 +844,31 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             "urls": _bad10})
         continue
     # check 17 NOINDEX INVENTORY — mechanism is specifically the `noindex` META TAG on 200 pages
-    # (robots.txt is a different thing and is NOT what this measures). Owner teaching 2026-08-05:
+    # (robots.txt is a different thing and is NOT what this measures). 2026-08-05:
     # noindex is a REQUEST, not a guarantee, and the durable answer is to stop linking to it.
     if num == "17":
         _ni_urls = re.findall(r"^\s+(https?://\S+)", body, re.M)[:25]
         _nn = len(re.findall(r"^\s+https?://\S+", body, re.M)) or len(_ni_urls)
+        # rule 3: count and list from the crawl, without pages hidden on purpose (the log lists 6 at
+        # most, so the old title said "6 of your pages" whatever the count; one client site had 89)
+        if _crawl_si:
+            _ni_rows = [p for p in (_crawl_si.get("pages") or []) if isinstance(p, dict)
+                        and p.get("status") == 200 and not p.get("redirected") and p.get("noindex") is True
+                        and _html_page_d4(p)
+                        and not re.search(r"/wp-login\.php|/wp-admin/", p.get("url") or "")
+                        and not _si.is_hidden_on_purpose(p.get("url"))
+                        and not _on_hidden_sub(p.get("url"))]
+            if len(_ni_rows) != _nn:
+                _HIDDEN_DROPPED.append("17")
+            if not _ni_rows:
+                continue
+            _ni_urls = [p.get("url") for p in _ni_rows[:25]]
+            _nn = len(_ni_rows)
+        _sw17, _sw17_why = _sitewide_noindex(_crawl_si) if _crawl_si else (False, "")
+        if _sw17:
+            print(f"   check 17: sitewide noindex ({_sw17_why}) -> critical (always serious)")
         findings.append({
-            "severity": "medium",
+            "severity": "critical" if _sw17 else "medium",
             "title": (f"{_nn} of your pages are asking Google not to show them — confirm that's on purpose"
                       if _nn != 1 else
                       "1 of your pages is asking Google not to show it — confirm that's on purpose"),
@@ -762,7 +945,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             "urls": []})
         continue
     if num == "3" and "has Organization schema but NO LocalBusiness" in body:
-        # SCOPE (owner correction 2026-08-05): this check reads SCHEMA ONLY — the hidden JSON-LD
+        # SCOPE (2026-08-05): this check reads SCHEMA ONLY — the hidden JSON-LD
         # block in the page code. It says NOTHING about whether the address is visible in the
         # footer or elsewhere on the site. Copy must not imply "Google can't tell where you are"
         # (the visible address may well be there) — it's specifically the machine-readable label.
@@ -802,8 +985,18 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     # check 6 wrong-host case (a SaaS site owner, 2026-08-02: "2 URLs" chip vs "1 URL" body, plural
     # "links and images" for one link, source page listed as if it were a second problem)
     if num == "6" and "WRONG host variant" in body:
-        _pairs6 = [(_t, _s) for _t, _s in re.findall(r"(https?://\S+?)\s+referenced from:\s+(https?://\S+)", body)
-                   if _tx_d4.is_real_page(_s.rstrip(":,)"))]   # sources must be real pages (2026-10-14)
+        _pairs6_all = re.findall(r"(https?://\S+?)\s+referenced from:\s+(https?://\S+)", body)
+        # "found on" lists real pages only (2026-10-14, crawl_transport.is_page_source)
+        _pairs6 = [(t, s) for t, s in _pairs6_all if _tx_d4.is_page_source(s.rstrip(":,)"))]
+        # rule 2: a link to the MAIN ADDRESS is never "the wrong host" (backwards on
+        # six client sites, 2026-10-15: www was the main address)
+        if CANON_HOST:
+            _pairs6_h = [(t, s) for t, s in _pairs6 if _si._host(t.rstrip(":,)")) != CANON_HOST]
+            if len(_pairs6_h) != len(_pairs6):
+                _HOST_FIXED.append("6")
+            _pairs6 = _pairs6_h
+        if _pairs6_all and not _pairs6:
+            continue
         _n6 = len(_pairs6) or int((re.search(r"(\d+) URL\(s\) referenced", body) or ["", "1"])[1])
         _www6 = _pairs6 and _pairs6[0][0].startswith("https://www.")
         title = (f"{_n6} link{'s' if _n6 != 1 else ''} use{'s' if _n6 == 1 else ''} the "
@@ -812,7 +1005,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
         # 3 of 5 www links terminate in a 404, so "the page still loads" was false for them)
         _dead6 = set()
         try:
-            _cr6 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+            _cr6 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
             _apex6 = re.sub(r"^www\.", "", (_cr6.get("site") or ""))
             _st6 = {}
             for _p in (_cr6.get("pages") or []):
@@ -916,7 +1109,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     if num in ("8", "22") and _csr_blind:
         continue
     # the blank-title lines of check 8 are reported by the dedicated missing-title finding above
-    # (DE-04); keep check 8 for duplicate/placeholder titles only, never the same pages twice.
+    # ; keep check 8 for duplicate/placeholder titles only, never the same pages twice.
     if num == "8" and _MISSING_TITLE_EMITTED:
         body = re.sub(r"[^\n]*BLANK <title>[^\n]*\n?(?:[ \t]+https?://\S+[ \t]*\n?)*", "", body)
         if "🚩" not in body and "⚠️" not in body:
@@ -927,7 +1120,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     if num in ("3", "4", "23", "25") and _csr_blind:
         NOT_MEASURED_CSR.append(num); continue
     if num == "16" and re.search(r"NO (phone|address|phone or address)", body) and "🚩" not in body:
-        # SCOPE (owner correction 2026-08-05): check 16 reads the homepage SCHEMA NODE's telephone/
+        # SCOPE (2026-08-05): check 16 reads the homepage SCHEMA NODE's telephone/
         # address properties — NOT whether the number is visible on the page. Check 9 does the
         # visible one. Never phrase this as "you don't have your phone number on the homepage": the
         # number may be in the header in 40px type while the hidden label omits it, and a client who
@@ -1048,7 +1241,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
         _pairs = re.findall(r"(https?://\S+)\s*\n\s*-> now forwards to:\s*(https?://\S+)", body)
         _npair = re.search(r"(\d+) sitemap URL\(s\) REDIRECT", body)
         _np = int(_npair.group(1)) if _npair else len(_pairs)
-        # WALK-THROUGH copy (owner directive 2026-08-05). The mail analogy is the owner's and it
+        # WALK-THROUGH copy (2026-08-05). The mail analogy
         # carries the whole lesson: a forwarded letter still arrives, so why not just write the
         # right address the first time? Reader is assumed to know nothing about URLs or redirects.
         _first_old = _pairs[0][0] if _pairs else ""
@@ -1095,14 +1288,14 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             urls.append(f"      ↳ forwards to: {_nw}   ← put THIS one in the sitemap instead")
         findings.append({"severity": sev, "title": title, "urls": urls, **_walk})
         continue
-    # Check 15 special case (2026-07-31, owner: "this accordion doesn't make sense"). The log body
+    # Check 15 special case (2026-07-31). The log body
     # is counts + delimiters; the reader's real questions are WHICH link, forwards to WHERE, and
     # what to write instead. The crawl JSON has the answer (url -> final_url) — use it, and split
     # genuinely-renamed pages (path changed) from www/trailing-slash variants (same page, minor).
     if num == "15":
         try:
             from urllib.parse import urlparse as _up
-            _cr = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+            _cr = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
             _pgs = _cr.get("pages", _cr) if isinstance(_cr, dict) else _cr
             _nh = lambda h: re.sub(r"^www\.", "", h or "")
             _counts = {u: int(n) for n, u in re.findall(r"(\d+)x\s+(https?://\S+)", body)}
@@ -1270,42 +1463,43 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     findings.append({"severity": sev, "title": f"{title}", "detail": detail,
                      "urls": list(dict.fromkeys(urls))[:(60 if num in ("14",) else 25)]})
 
+# A check 13 severity estimated from the live sample says so in the finding.
+if _C13_SHARE.get("sampled") and _C13_RANGE[0] is not None:
+    _c13_note = (f" How many: estimated from a sample of {_C13_SHARE['sampled']} of the sitemap addresses our "
+                 "crawl did not reach, tested live.")
+    for _f13 in findings[_C13_RANGE[0]:]:
+        if not re.search(r"sitemap", _f13.get("title", ""), re.I):
+            continue
+        if "detail" in _f13 or "whats_happening" not in _f13:
+            _f13["detail"] = (_f13.get("detail") or "") + _c13_note
+        else:
+            _f13["whats_happening"] += "\n\n" + _c13_note.strip()
+
 # --- trace-errors: broken internal links WITH their source pages ----------------------------
 # RE-VERIFY before shipping (2026-07-31): a crawl-time 5xx is often a transient hiccup. Four
-# "Broken internal link (504)" CRITICALS shipped on a chiropractic site whose URLs were
+# "Broken internal link (504)" CRITICALS shipped on a client site whose URLs were
 # 301/200/200/200 minutes later. Re-fetch each non-200 once; drop it if it now resolves.
 import urllib.request as _u
 import os as _os_tx, sys as _sys_tx
 _sys_tx.path.insert(0, _os_tx.path.dirname(_os_tx.path.abspath(__file__)))
 import crawl_transport as _tx          # honours CRAWL_PROXY + CRAWL_UA (§45, a garage-door site 2026-09-22)
-_UAH = dict(_tx.HDRS)
-# challenge markers in a re-check answer (Cloudflare, SiteGround, Sucuri, generic WAF pages)
-_CHALLENGE_RE = re.compile(r"Just a moment|Checking your browser|cf-chl|challenge-platform|Attention Required|"
-                           r"sgcaptcha|sg-captcha|Robot Challenge|captcha|Verifying you are human|Access Denied",
-                           re.I)
+if base_url:
+    _tx.set_audited(base_url)           # the one site re-checked even with a broken certificate
+# RE-CHECK ON THE CRAWL'S TRANSPORT, NO REDIRECT-FOLLOWING (a Shopify store, 2026-10-15): the
+# old re-check was a bare urlopen with HDRS (Accept text/html,...) that FOLLOWED redirects. Shopify
+# varies on Accept and answers a missing product with 302 -> / for that header, so all 11 crawl 404s
+# "re-verified OK -> 200" (the homepage) and the broken-link finding was lost. crawl_transport.
+# status_check sends what the crawler sent (curl when the crawl used curl, Accept */*), keeps the
+# FIRST status, and returns 'unknown' for 429/403/challenge/no answer, never OK.
+_CHALLENGE_RE = _tx.CHALLENGE_RE
 def _recheck_full(u):
-    """-> (status or None, challenged: bool). Never raises."""
-    try:
-        r = _u.urlopen(_u.Request(u, headers=_UAH), timeout=15)
-        st, hdrs, body = r.status, r.headers, r.read(65536)
-    except Exception as e:
-        st, hdrs, body = getattr(e, "code", None), getattr(e, "headers", None), b""
-        try:
-            body = e.read(65536)
-        except Exception:
-            pass
-    _ch = False
-    try:
-        _ch = bool(hdrs and (hdrs.get("cf-mitigated") or "").lower() == "challenge")
-    except Exception:
-        pass
-    if not _ch and st in (202, 403, 429, 503):
-        _ch = bool(_CHALLENGE_RE.search((body or b"").decode("utf-8", "replace")))
-    return st, _ch
+    """-> (status or None, challenged: bool, verdict, location). Never raises."""
+    r = _tx.status_check(u, timeout=15)
+    return r["status"], r["challenged"], r["verdict"], r["location"]
 def _recheck(u):
     return _recheck_full(u)[0]
 
-# DE-05 (a client site behind Cloudflare, 2026-10-14): 46 Cloudflare bot-check 403s + 3 real 404s shipped as "49 links on
+# (a client site behind Cloudflare, 2026-10-14): 46 Cloudflare bot-check 403s + 3 real 404s shipped as "49 links on
 # your site lead to pages that aren't there". RFC 9110 §15.5.5/§15.5.11: only 404 and 410 say a page
 # is not there. 401/403/406/429, "no answer" and challenge pages mean the site refused our checker:
 # we could not check. Persistent 5xx (crawl AND re-check) stays a real error; visitors get it too.
@@ -1315,14 +1509,35 @@ _could_not = []          # (code, url, why)
 _broken = []
 for blk in re.finditer(r"^\[(\d{1,3})\]\s+(\S+)(.*?)(?=^\[|\Z)", trace, re.M | re.S):
     code, url, rest = blk.group(1), blk.group(2), blk.group(3)
-    # sources must be real pages (2026-10-14: admin-ajax like-button URLs were counted as pages)
-    srcs = [x for x in re.findall(r"linked from:\s*(\S+)", rest) if x.startswith("http") and _tx.is_real_page(x)]
-    _now, _chal = _recheck_full(url)
-    if _now and 200 <= _now < 400 and _now != 202:
+    # Only real pages count as "linked from" (a client site, 2026-10-14: WordPress like-button requests,
+    # /wp-admin/admin-ajax.php?action=..., inflated "linked from 11 pages"). Same rule as
+    # trace-errors.py and the builder: crawl_transport.is_page_source. Filtered here too so an
+    # older trace.log cannot bring them back.
+    srcs = [s for s in re.findall(r"linked from:\s*(\S+)", rest) if _tx.is_page_source(s)]
+    # Cloudflare's email-protection address is a working mailto: for
+    # every visitor with JavaScript. Never broken, never a finding, never re-checked (an older
+    # trace.log still lists it). A LOW "email hidden behind a Cloudflare link" note is
+    # not a problem either: verifiers dropped it on three client sites (2026-10-15).
+    if _tx.is_cf_email_protection(url):
+        print(f"   (Cloudflare email-protection address, not a broken link: {url})")
+        continue
+    _now, _chal, _verdict, _loc = _recheck_full(url)
+    if _verdict == "ok" or (_verdict == "redirect" and code.startswith("5")):
+        # the page loads now (2xx), or a server error became a working redirect
         print(f"   (re-verified OK, dropped: [{code}] -> {_now}  {url})")
         continue
-    if code in _REFUSED or _chal:
+    if code in _REFUSED:
         _could_not.append((code, url, "challenge" if _chal else "refused"))
+        continue
+    if code in _NOT_FOUND:
+        # The crawl MEASURED a not-found. A re-check that redirects is judged by its FIRST status
+        # (a 404 that now 302s to the homepage is still a link to a missing page), and a re-check
+        # that was blocked/challenged (429/403) measured nothing, so it cannot overturn the crawl.
+        if _verdict != "not_found":
+            print(f"   (re-check of [{code}] {url}: {_verdict} {_now or 'no answer'}"
+                  + (f" -> {_loc}" if _loc else "") + f"; kept as {code})")
+    elif _chal:
+        _could_not.append((code, url, "challenge"))
         continue
     if code.startswith("5") and _now in (404, 410):
         code = str(_now)                     # the server error became a real not-found
@@ -1334,7 +1549,7 @@ for blk in re.finditer(r"^\[(\d{1,3})\]\s+(\S+)(.*?)(?=^\[|\Z)", trace, re.M | r
         _could_not.append((code, url, "other status"))
         continue
     # /cdn-cgi/l/email-protection is CLOUDFLARE's email-obfuscation endpoint, not a link the
-    # owner wrote: with JS it becomes a working mailto:. It shipped as TWO separate HIGH broken-
+    # site wrote: with JS it becomes a working mailto:. It shipped as TWO separate HIGH broken-
     # link findings on a roofing site (2026-07-31). Note it once, at LOW, in plain words.
     if "/cdn-cgi/l/email-protection" in url:
         if not any("email address is hidden" in f.get("title", "") for f in findings):
@@ -1362,13 +1577,13 @@ for blk in re.finditer(r"^\[(\d{1,3})\]\s+(\S+)(.*?)(?=^\[|\Z)", trace, re.M | r
 
 if _broken:
     _urls = []
-    # DISGUISED 404s (a client site, 2026-08-02, owner: "this doesn't return as 404 for me"): a custom
+    # DISGUISED 404s (a client site, 2026-08-02): a custom
     # error page can serve a full normal-looking page (here: a copy of "Our Story") while the
-    # status line says 404. The owner clicks, sees content, and distrusts the report — say it.
+    # status line says 404. A person clicks, sees content, and distrusts the report — say it.
     _rows_by_url = {}
     _crawled_n = 0
     try:
-        _cr9 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+        _cr9 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
         for _p9 in (_cr9.get("pages") or []):
             _rows_by_url[(_p9.get("url") or "").rstrip("/")] = _p9
         # §66: the sample size we can honestly claim to have followed links across — real
@@ -1384,7 +1599,7 @@ if _broken:
     _srcpages = {x for _, _, ss in _broken for x in ss}
     if not _crawled_n:
         _crawled_n = len(_srcpages) or 1
-    # "N of M checked links" (DE-05): M = distinct internal link targets that the crawl fetched
+    # "N of M checked links" : M = distinct internal link targets that the crawl fetched
     # (each one has a status in the crawl). Falls back to the broken + could-not-check count.
     _checked_m = 0
     try:
@@ -1415,13 +1630,13 @@ if _broken:
     _n = len(_broken)
     _all_nf = all(c in _NOT_FOUND for c, _, _ in _broken)
     _any_nf = any(c in _NOT_FOUND for c, _, _ in _broken)
-    # WALK-THROUGH copy (owner directive 2026-08-05): name the page the link SITS ON, the page it
+    # WALK-THROUGH copy (2026-08-05): name the page the link SITS ON, the page it
     # POINTS TO, and tell the reader exactly what to click and what they'll see.
     _ex_src = (_broken[0][2][0] if _broken and _broken[0][2] else "")
     _ex_dst = _broken[0][1] if _broken else ""
     findings.append({
         "severity": "high" if all(c.startswith("4") for c, _, _ in _broken) else "critical",
-        # "N of M checked links" (DE-05). Keep "aren't there" / "broken link" in the title: the
+        # "N of M checked links" . Keep "aren't there" / "broken link" in the title: the
         # builder merges its own broken-link finding by matching those words (AP 2026-09-30).
         "title": (f"{_n} of {_checked_m} checked link{'s' if _checked_m != 1 else ''} on your site "
                   + ("lead to pages that aren't there" if _all_nf and _n > 1 else
@@ -1511,7 +1726,7 @@ elif "🚩" in disc and not _csr_blind:
     # site's dead URLs are a redirect-mapping opportunity. Frame it honestly as a lost-equity note,
     # NOT as orphan pages, and pull the sample URLs from the discovery log's Wayback section so the
     # finding is never a bodiless/URL-less accordion.
-    # ARCHIVED ASSETS ARE NOT DEAD PAGES (JP-05, two client sites 2026-10-14;
+    # ARCHIVED ASSETS ARE NOT DEAD PAGES (two client sites 2026-10-14;
     # a third 2026-10-10). url-discovery samples every archived URL, so old images, fonts, CSS,
     # scripts and Cloudflare /cdn-cgi/ endpoints counted as "dead old pages": one site had 12 of
     # 13 dead were /_webedit/cached-images/, the other 8 of 8 were /assets/ + /cdn-cgi/. Judge
@@ -1560,7 +1775,7 @@ elif "🚩" in disc and not _csr_blind:
 # page all declared canonical=/, telling Google they are duplicates of the homepage — check 2
 # caught it, it never became a client finding) --------------------------------------------------
 try:
-    _cr2 = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+    _cr2 = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
     _apex2 = re.sub(r"^www\.", "", (_cr2.get("site") or "")).rstrip("/")
     _home_forms = {f"https://{_apex2}", f"https://www.{_apex2}", f"http://{_apex2}"}
     _home_canon = []
@@ -1599,7 +1814,7 @@ _shell_titled = 0   # how many listed shells DO have a title  (§66: copy must m
 _shell_h1 = 0       # how many listed shells DO have an H1
 if _csr_mode:
     try:
-        _crs = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+        _crs = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
         for _p in (_crs.get("pages") or []):
             if _p.get("status") != 200 or _p.get("redirected"):
                 continue
@@ -1679,7 +1894,7 @@ if _tds and not _render_poisoned:
         "urls": _urls_td})
 
 # --- filter/facet URL space (filter-url-scan stage 6d) ---------------------------------------
-# Consumes the scanner's FILTER-MATH line. Owner reframe (2026-08-02): Google crawls LINKED URLs,
+# Consumes the scanner's FILTER-MATH line. 2026-08-02: Google crawls LINKED URLs,
 # not synthetic ones the server happens to accept — so the HEADLINE number is the REAL exposed
 # count (URLs the site actually links / its filter UI generates / the sitemap declares), carried
 # as `linked=N`. A separate `unvalidated=yes` flag means the server serves arbitrary filter values
@@ -1745,7 +1960,7 @@ if _fverdict and (_fmath or _fcombos):
             _role = "self-canonical — the filtered view claims to be its own indexable page"
         else:
             _role = "canonical points to the clean listing — protected from duplicate-content harm"
-        # DE-01 (2026-10-14): `robots=` is the page's META robots tag (filter-url-scan reads
+        # (2026-10-14): `robots=` is the page's META robots tag (filter-url-scan reads
         # <meta name="robots">), NOT robots.txt. Any value, even "index, follow", used to print
         # "blocked in robots.txt" (public pages on four client sites). Say what
         # was measured. robots.txt is not fetched here, so it is never named. The scanner prints
@@ -1839,6 +2054,7 @@ if _fverdict and (_fmath or _fcombos):
         "title": _title,
         "detail": _detail,
         "urls": _url_lines})
+    _fscan_title = _title          # trap-scan (6f) replaces this finding when it measures the same lists
 
 # --- render-check: VISUALLY GATED pages (a client site, 2026-08-02: homepage no-JS paint = 32%,
 # every project image a data-src blank; the stage even printed "report it as a finding" and the
@@ -1852,7 +2068,7 @@ if _render_poisoned or _real_pages < 3 or not _site_has_scripts:
     _gated = []
 if _gated:
     _pct_g = _gated[0]
-    # Explain SCRIPT and RENDERING in plain words (owner directive 2026-08-05) — the reader does
+    # Explain SCRIPT and RENDERING in plain words (2026-08-05) — the reader does
     # not know what either word means. Measured signal: pixel coverage of the no-JS paint vs the
     # JS paint (<70% = GATED).
     _is_anim = bool(re.search(r"elementor|entrance animation|animated|aos[- ]", read("render.log"), re.I))
@@ -1929,7 +2145,7 @@ discovery_log = read("discovery.log")
 _subs = re.findall(r"^\s+([a-z0-9.-]+)\s+\d{3}\s+<-- LIVE, not the main site", discovery_log, re.M)
 _sub_links = {}
 try:
-    _crsub = json.load(open(os.path.join(rdir, f"{slug}-full.json")))
+    _crsub = _load_crawl(os.path.join(rdir, f"{slug}-full.json"))
     _site_apex = re.sub(r"^www\.", "", (_crsub.get("site") or ""))
     for _p in (_crsub.get("pages") or []):
         for _l in (_p.get("internal_links") or []) + (_p.get("external_links") or []):
@@ -1944,6 +2160,14 @@ try:
 except Exception:
     pass
 _subs = [x for x in dict.fromkeys(_subs) if not x.startswith("www.")]
+# rule 3: a subdomain that answers with a login page (every crawled page a login/app page or
+# noindexed, or a cPanel webmail/cpanel host) is not an "extra live website" (app., demo., cpanel. and
+# webmail. hosts on four client sites, 2026-10-15)
+_subs_hidden = [x for x in _subs if _si.bare(x) in _HIDDEN_SUBS or _si.subdomain_is_login_service(x)]
+if _subs_hidden:
+    _HIDDEN_DROPPED.append("subdomains")
+    print(f"   (not reported as extra websites, login/app hosts: {', '.join(_subs_hidden)})")
+_subs = [x for x in _subs if x not in _subs_hidden]
 # ENRICH with what the crawl actually saw on each subdomain (2026-08-04): the crawler now crawls
 # subdomains of the audited site, so instead of "N additional sites we didn't look at", report each
 # subdomain's REAL crawled status — pages seen, whether any are indexable, and whether it duplicates
@@ -1974,7 +2198,7 @@ try:
                 d["sample"].append(_p.get("url"))
     # any crawled subdomain host is definitely a real subdomain to report
     for _h in _sub_crawled:
-        if _h not in _subs:
+        if _h not in _subs and _h not in _subs_hidden and _si.bare(_h) not in _HIDDEN_SUBS:
             _subs.append(_h)
 except Exception:
     pass
@@ -2043,7 +2267,7 @@ if _cms_deep:
             continue
         _n, _src = int(_m.group(1)), _m.group(2)
         # pull the sample URLs printed under that flag.
-        # SECTION-BOUND (clean-agent catch, a client site, 2026-08-05): a FIXED 1400-char window
+        # SECTION-BOUND (a client site, 2026-08-05): a FIXED 1400-char window
         # ran past the end of its own block into the NEXT archive type's flag, so the category
         # finding listed .../author/<name>/ among its "category pages" — a URL that visibly is not
         # one, in a report whose whole premise is "open these and see for yourself". Cut the segment
@@ -2188,7 +2412,7 @@ if _cms_deep:
         _bits = []
         if _mv:
             _bits.append("every page carries a hidden line naming the exact version of the software "
-                         f"your site runs ({_ver})")
+                         f"your site runs")
         if _readme_pub:
             _bits.append("a leftover release-notes file from the original install is still sitting on "
                          "your site for anyone to open")
@@ -2206,7 +2430,7 @@ if _cms_deep:
                 if _mv else
                 f"Open this in your browser: {base_url.rstrip('/')}/readme.html"),
             "youll_see": (
-                (f"A line of code naming the software and its version number — {_ver}. Visitors "
+                ("A line of code naming the software and its version number. Visitors "
                  "never see this on the page itself, but it is sent to everyone who loads it.")
                 if _mv else
                 "A plain page of release notes from the software that runs your site."),
@@ -2237,7 +2461,7 @@ if _cms_deep:
     if not _mold:
         _mold = re.search(r"🚩 WordPress ([0-9][0-9.]*) is SEVERELY out of date", _cms_deep)
     if _mold:
-        _ov = _mold.group(1)
+        _ov = ".".join(_mold.group(1).split(".")[:2])      # the branch: an exact version never goes in a client document
         _oyr = _mold.group(3) if _mold.lastindex and _mold.lastindex >= 3 else None
         _oage = _mold.group(4) if _mold.lastindex and _mold.lastindex >= 4 else None
         _age_txt = (f"about {_oage} years old" if _oage else "many years old")
@@ -2293,14 +2517,21 @@ if "🚨" in hack:
 # --- sitemap orphans: crawl-vs-sitemap needs NO Google data, so this must NOT be gated on the
 # 🚩 index-estimate flag (2026-07-31: with SerpAPI quota exhausted there was no 🚩 and the orphan
 # finding silently never fired — the check's input is the crawl and the sitemap, nothing else).
-if "🚨" not in hack:
+# CRAWL CAP (2026-11-19, a client site): a 1,000-page crawl dropped 6,249 queued addresses
+# (stage_counters "stage1.budget"), and the orphan check then called 4,293 sitemap pages "linked from
+# nowhere". When the crawl hit its page limit, "in the sitemap but not crawled" is the limit, not orphans.
+try:
+    _cap_drop = int(((_load_crawl(os.path.join(rdir, f"{slug}-full.json")) or {}).get("stage_counters") or {}).get("stage1.budget") or 0)
+except Exception:
+    _cap_drop = 0
+if "🚨" not in hack and not _cap_drop:
     import re as _re2
     _orph = _re2.search(r"in sitemap but NOT reached by crawl[^:]*:\s*(\d+)", hack)
     _n_orph = int(_orph.group(1)) if _orph else 0
     # threshold: a handful of unreached sitemap URLs is normal churn; 10+ is a real pattern
     if 3 <= _n_orph < 10 and not _csr_blind:
         _ourls_s = _re2.findall(r"^\s+ORPHAN:\s+(\S+)", hack, _re2.M)
-        # Internal-linking teaching (owner directive 2026-08-05): the sitemap alone is not enough —
+        # Internal-linking teaching (2026-08-05): the sitemap alone is not enough —
         # Google wants multiple reference points, and the more important the page (money page), the
         # more links it should have pointing at it.
         findings.append({
@@ -2338,8 +2569,7 @@ if "🚨" not in hack:
             "urls": _ourls_s[:9]})
     if _n_orph >= 10 and not _csr_blind:
         _ourls = _re2.findall(r"^\s+ORPHAN:\s+(\S+)", hack, _re2.M)
-        # SECTION/LOCALE concentration (a multilingual client site, 2026-08-02, owner: "most of those pages
-        # are in a different language"): 184 orphans = tag archives x 8 locales with translated
+        # SECTION/LOCALE concentration (a multilingual client site, 2026-08-02): 184 orphans = tag archives x 8 locales with translated
         # slugs — ONE template gap, not 184 page problems. Name the pattern and the single fix.
         _LANGP_O = ('/de/', '/es/', '/fr/', '/nl/', '/hi/', '/pt-br/', '/af/', '/pt/', '/it/',
                     '/ja/', '/zh/', '/pl/', '/ru/', '/ko/')
@@ -2482,7 +2712,7 @@ if "🚨" not in hack:
                 "confirm coverage is the Pages report in Google Search Console."),
             "urls": []})
 
-# INDEXED PARAMETER URLS (owner correction, a client site 2026-09-22). filter-url-scan.py now asks
+# INDEXED PARAMETER URLS (a client site 2026-09-22). filter-url-scan.py now asks
 # Google's index directly (site:<host> "?sort" / "?q=" / "?page=" / "?filter" / detected params).
 # The markup/robots verdict above says what COULD be crawled; this says what IS indexed. A
 # robots-blocked URL that the site links to gets indexed URL-only (Disallow hides the canonical).
@@ -2512,6 +2742,345 @@ if _ipm and int(_ipm.group(1)) > 0:
 elif re.search(r"INDEX-CHECK: skipped", _fscan or ""):
     pass   # UNKNOWN — never claim clean
 
+# --- CRAWL TRAPS (trap-scan.py stage 6f, 2026-11-18) -------------------------------------------------
+# Built from a client case: a blank site search listed thousands of posts on hundreds of indexable
+# pages, filter lists added hundreds more, canonicals pointed at pages listing other posts, and made-up
+# addresses answered 200. Every
+# number here is what the site links or answers; nothing is invented to be counted.
+_ts = {}
+try:
+    _ts = json.load(open(os.path.join(rdir, f"{slug}-trapscan.json")))
+except Exception:
+    _ts = {}
+if _ts:
+    _tv = set(_ts.get("verdicts") or [])
+    _srch = _ts.get("search") or {}
+    _bare = (_srch.get("bare") or {}) if (_srch.get("bare") or {}).get("status") == 200 else (_srch.get("blank") or {})
+    _bp = _srch.get("blank_pages") or {}
+    # C2: blank search lists everything, on pages Google may index
+    if "BLANK-LISTS-ALL" in _tv and "SELF-CANONICAL-NO-NOINDEX" in _tv:
+        _pg = _bp.get("pages")
+        _pp = _bp.get("per_page") or _bare.get("posts_listed") or 0
+        _amt = ("" if _bp.get("exact") else "at least ") + (f"{_pg:,}" if _pg else "many")
+        _tot = _bp.get("posts_total") or (_pg * _pp if _pg and _pp else 0)
+        _posts = f"about {_tot:,} posts" if _tot else "all of your posts"
+        _junk = _srch.get("junk_segment") or {}
+        findings.append({
+            "severity": "medium",
+            "title": f"Your blank site search turns {_posts} into {_amt} pages Google can crawl and index",
+            "detail": (f"Open {_bare.get('url')}: with no search word, your site search lists your posts, {_pp} to a page, "
+                       f"with a page-number bar at the bottom. We followed that bar to the last page with posts: "
+                       f"{_bp.get('last_url') or 'not reached'}. None of these pages tells Google to stay out of the index "
+                       "(no noindex), and each names itself as the main version, so each one can be indexed as its own page "
+                       "showing a list of other pages' posts."
+                       + (f" A made-up address under the search page ({_junk.get('url')}) also loads as a normal page." if _junk.get("status") == 200 else "")
+                       + " Fix, in this order: add a noindex to every search results page and make the search refuse an empty "
+                       "query (most search tools have a 'require a search word' setting); answer made-up addresses under it with "
+                       "'page not found' (404); only after Google has dropped those pages, block the search address in robots.txt."),
+            "urls": [x for x in [_bare.get("url"), *(_bare.get("pager_links") or []), _bp.get("last_url"), _junk.get("url") if _junk.get("status") == 200 else None] if x]})
+    # C2: the search word shows up in the title / description
+    if "ECHOES-IN-TITLE" in _tv:
+        _w = _srch.get("word") or {}
+        findings.append({
+            "severity": "medium",
+            "title": "Anyone can put their own words into your search page titles",
+            "detail": (f"We searched your site for a made-up word ({_srch.get('made_up_word')}) and it came back in the page's "
+                       "title or description. Spammers use this: they link to your search page with their own words in it, "
+                       "and Google can index your page showing their text. Fix: noindex search results pages and keep the "
+                       "search words out of the title and description."),
+            "urls": [_srch.get("results_address")] if _srch.get("results_address") else []})
+    # C4 + C1: filter lists from the site's own links, with their pager pages
+    _flt = _ts.get("filters") or {}
+    _paths = [g for g in (_ts.get("pager_paths") or []) if g.get("listings", 0) > 1]
+    _fpages = sum(g.get("pages_implied_total") or 0 for g in _paths)
+    # 20+ lists alone is not a problem (self-canonical category lists are fine); it needs a sign of
+    # harm: canonicals naming other pages, copied parameters, made-up values loading, or sheer size.
+    _harm = _tv & {"CANONICAL-MISMATCH", "PARAM-REFLECTED", "SOFT-404-FILTER-VALUE", "TITLE-ECHO-PARAM"}
+    if (_flt.get("lists") or 0) >= 20 and (_harm or (_flt.get("lists") or 0) >= 100):
+        _params = _flt.get("parameters") or {}
+        _ptxt = ", ".join(f'"{k}" ({v} value{"s" if v != 1 else ""})' for k, v in list(_params.items())[:6])
+        _comb = _flt.get("combined") or []
+        _ctxt = ("; the site combines " + " + ".join(f'"{x}"' for x in _comb[0]["params"]) + " in one address") if _comb else ""
+        findings.append({
+            "severity": "medium",
+            "title": (f"Your filters (faceted navigation) create {_flt['lists']:,} filter lists"
+                      + (f" with at least {_fpages:,} linked pages" if _fpages else "") + " for Google to crawl"),
+            "detail": (f"Your pages carry {_flt.get('links', 0):,} links to filtered lists on {_flt.get('on_pages', 0):,} pages. "
+                       f"The filters are {_ptxt}{_ctxt}. Each distinct filter set is its own list, and each list has its own "
+                       "page numbers, so the addresses multiply. "
+                       + (f"The page count is a floor: each list's page bar only links the next few pages "
+                          f"({', '.join(g['path'].replace('/{PAGE}', '') + ': ' + format(g['pages_implied_total'], ',') for g in _paths[:3])}). " if _fpages else "")
+                       + "Fix: decide which filter lists are worth a page in Google (usually a few top categories); give those a "
+                       "real address and their own canonical, and noindex the rest. Remove filter links nobody uses."),
+            "urls": [(_ts.get("site") or "").rstrip("/") + x["path"] + "?" + __import__("urllib.parse").parse.urlencode([tuple(f) for f in x.get("filters") or []], safe=":")
+                     for x in (_flt.get("list_examples") or [])[:10]]})
+        if _fscan_title:
+            findings[:] = [f for f in findings if f.get("title") != _fscan_title]
+    # C3: canonical points at a page with different posts
+    _cc = [x for x in (_ts.get("canonical_check") or []) if x.get("verdict") in ("CANONICAL-MISMATCH", "CANONICAL-MATCH")]
+    _mm = [x for x in _cc if x["verdict"] == "CANONICAL-MISMATCH"]
+    if _mm:
+        _e = _mm[0]
+        findings.append({
+            "severity": "medium",
+            "title": f"{len(_mm)} of {len(_cc)} filter and page-number addresses we checked name a main version that lists different posts",
+            "detail": (f"Example: {_e['url']} says its main version (canonical) is {_e['canonical']}, but the two pages share "
+                       f"{_e['shared_with_target']} of {_e['posts_on_page']} posts. Google treats the canonical as a hint and "
+                       "ignores it when the pages differ, so these addresses get crawled and indexed as pages of their own. "
+                       "This is a sample: one or two addresses per kind of list. Fix: a filtered or numbered list should name "
+                       "itself as its main version if it should be in Google, or carry a noindex if it should not."),
+            "urls": [f"{x['url']}  -> canonical {x['canonical']} ({x['shared_with_target']} of {x['posts_on_page']} posts shared)" for x in _mm]})
+    # C5: made-up addresses load as normal pages
+    _pr = _ts.get("probes") or []
+    _soft = [p for p in _pr if any(v.startswith("SOFT-404") for v in p.get("verdicts") or [])]
+    if _soft:
+        _ex = []
+        for p in _soft:
+            for k in ("past_last", "junk_segment", "made_up_filter"):
+                x = p.get(k) or {}
+                if x.get("status") == 200 and (k != "past_last" or not x.get("posts")):
+                    _ex.append(f"{x['url']}  — loads (200)")
+        findings.append({
+            "severity": "low",
+            "title": f"Made-up page numbers, filter values and addresses on {len(_soft)} of your list types load as normal pages",
+            "detail": ("We asked for a page past the last one, a filter value that does not exist and a made-up address under "
+                       "each list. Each came back as a normal page instead of 'page not found', so any bad or old link to them "
+                       "stays in Google's crawl and can be indexed as an empty or duplicate page. Fix: answer these with a 404."),
+            "urls": _ex[:15]})
+    # C6: extra address parts copied into page links / titles
+    _te = [p for p in _pr if "TITLE-ECHO-PARAM" in (p.get("verdicts") or [])]
+    if _te:
+        _t = _te[0]["title_echo"]
+        findings.append({
+            "severity": "medium",
+            "title": "Anyone can put their own words into your list page titles through the address",
+            "detail": (f"The '{_t['param']}' part of your list addresses is printed into the page title. We swapped it for a "
+                       f"made-up word and the page title became: '{_t['title']}'. Anyone can link to your site with their own "
+                       "words in that slot and Google can index the page with their words in your title. Fix: build the title "
+                       "from the filter itself (the category name), not from text in the address."),
+            "urls": [p["title_echo"]["url"] for p in _te]})
+    _rf = [p for p in _pr if "PARAM-REFLECTED" in (p.get("verdicts") or [])]
+    if _rf:
+        findings.append({
+            "severity": "low",
+            "title": "Your list pages copy any extra part of the address into their page-number links",
+            "detail": ("We added a made-up part (zzparam=1) to a list address and every page-number link on that page "
+                       "carried it. So one stray link creates a whole new set of addresses Google can crawl, with no end. "
+                       "Fix: build page-number links only from the filters the list actually uses."),
+            "urls": [p["param_echo"]["url"] for p in _rf]})
+    # C7: Google has some of these templates indexed
+    _ix = _ts.get("index") or {}
+    _iu = list(dict.fromkeys(_ix.get("indexed_urls") or []))
+    if _iu:
+        findings.append({
+            "severity": "medium",
+            "title": f"Google has indexed at least {len(_iu)} of your search, filter and page-number addresses",
+            "detail": ("We searched Google for the exact address patterns found above (site: searches). These addresses came "
+                       "back from Google's index. Google's own result estimates move between checks, so this count is a floor."),
+            "urls": [f"{u}  — in Google's index" for u in _iu[:30]]})
+
+# --- RULE 4: UNKNOWN IS NOT A PASS, A FAILING SERVER IS NOT A BLOCK (2026-10-15) ---------
+# Each unmeasured probe becomes a typed not_measured line (the builder lists them under "What we could
+# not check"); none is ever read as "ok" or 0.
+NOT_MEASURED = []
+# Our own SerpAPI limit says nothing about the client's site,
+# so it never goes into the client sidecar or the report page. It is kept for the operator only.
+NOT_MEASURED_OPERATOR = []
+# (a) the Google-index lookup for parameter addresses. On 2026-10-15 every run got 429 on every
+# lookup and the log said "0 ... in Google's index". The 429 is OUR SerpAPI account's limit.
+_fs_err = re.findall(r"^INDEX-CHECK: site:\S+ \S+ -> error (.*)$", _fscan or "", re.M)
+_fs_ok = re.findall(r'^INDEX-CHECK: "', _fscan or "", re.M)
+_fs_unknown = re.search(r"^INDEXED-PARAMS: UNKNOWN", _fscan or "", re.M)
+_fs_all_failed = bool(_fs_err) and not re.search(r"est=(?!None)", _fscan or "") and \
+    not re.search(r"^\s+INDEXED: ", _fscan or "", re.M)
+if _fs_unknown or _fs_all_failed:
+    _fs_429 = all("429" in e for e in _fs_err) if _fs_err else "HTTP 429" in (_fscan or "")
+    NOT_MEASURED_OPERATOR.append({
+        "step": "filterscan",
+        "what": "Whether Google has indexed your filter, sort and search addresses",
+        "why": ("our search-data provider (SerpAPI) refused the lookups with HTTP 429, its rate or quota "
+                "limit on our account; this is not Google and not your site" if _fs_429 else
+                "the search lookups failed, so this was not measured")})
+if _cap_drop:
+    NOT_MEASURED.append({
+        "step": "crawl",
+        "what": "Pages beyond our crawl limit",
+        "why": (f"Our crawl stopped at its page limit with {_cap_drop:,} more linked addresses waiting, so it "
+                "did not follow those links. Counts of broken links, old links and pages nothing links to are "
+                "minimums, and we did not judge which sitemap pages are linked from your site.")})
+# (b) WordPress public user list. "blocked" (401/403/429/challenge) never proved the list private.
+if re.search(r"UNKNOWN — REST user list NOT MEASURED|ok — REST user list is blocked", _cms_deep or ""):
+    NOT_MEASURED.append({
+        "step": "cmsdeep",
+        "what": "Whether your site's public user list (/wp-json/wp/v2/users) shows login names",
+        "why": "the site's security refused or challenged our check, which says nothing either way",
+        "minor": True})       # a locked-down user list is normal: listed, but the run is not PARTIAL for it
+# (c) the SERVER failing is a site finding, not a block (a client site: Cloudflare 1102 on 34 of 60 pages).
+# Same threshold the crawl guard uses for blocked responses (run-full-audit.sh: >2 and >=10%).
+if _crawl_si:
+    _q = _tx_d4.crawl_quality(_crawl_si.get("pages") or [])
+    if _q["server_error"] > 2 and _q["server_error"] * 100 // max(1, _q["total"]) >= 10:
+        _se_rows = [p for p in (_crawl_si.get("pages") or []) if isinstance(p, dict)
+                    and isinstance(p.get("status"), int) and p["status"] >= 500
+                    and not _tx_d4.CHALLENGE_RE.search(p.get("title") or "")]
+        findings.append({
+            "severity": "high",
+            "title": f"Your server failed {_q['server_error']} of {_q['total']} requests while we checked the site",
+            "detail": (f"{_q['server_error']} of the {_q['total']} pages we requested came back with a server "
+                       "error (5xx) instead of the page. Visitors and Google get the same error when it "
+                       "happens. This is your server or host failing, not a security block: ask your "
+                       "host to check the error logs and resource limits for these times."),
+            "urls": [f"{p.get('url')}  — HTTP {p.get('status')}" for p in _se_rows[:20]]})
+
+# --- RULE CATALOG (rules/run.py -> <case>/rules.json, step 2a) -------------------------------
+# One grouped finding per CLIENT rule that FAILS, severity from the share of pages affected (rules/core.py). A rule whose catalog entry names an existing check in `overlaps` adds no finding: that
+# check already ships the fact. Warnings stay in the Technical checklist only. Operator rules go to the
+# operator file, never to the client sidecar. A rules.json that says not measured is declared (step "rules").
+RULES_OPERATOR, RULES_OVERLAPPING = [], []
+_A11Y_GROUPS = []          # (rules.json row, its failing items) of the client Accessibility rules
+def _check_measured(num):
+    """True when existing check <num> measured this run (its section is in checks.log and is not UNKNOWN)."""
+    if not num:
+        return False
+    if num == "13:host":                 # only when check 13 flagged the host mismatch itself
+        return _C13_HOST[0]
+    if str(num).startswith("12:tls:"):   # only when check 12 itself flagged THIS host's certificate
+        return bool(re.search(rf"🚩 {re.escape(str(num)[7:])} has a BROKEN HTTPS CERTIFICATE", checks))
+    m = re.search(rf"^{re.escape(str(num))}\.\s.*?$(.*?)(?=^\d+b?\.\s|\Z)", checks, re.M | re.S)
+    return bool(m) and not re.search(r"UNKNOWN|not probed|NOT MEASURED", m.group(1))
+_rules_path = os.path.join(adir, "rules.json")
+_rj = None
+if os.path.exists(_rules_path):
+    try:
+        _rj = json.load(open(_rules_path, encoding="utf-8"))
+    except Exception as _e_rj:
+        _rj = {"run_status": "not_measured", "why": f"rules.json unreadable ({type(_e_rj).__name__})", "rules": []}
+if _rj is not None:
+    if _rj.get("run_status") != "ok":
+        NOT_MEASURED.append({"step": "rules", "what": "The technical checklist (crawl, sitemap and robots.txt rules)",
+                             "why": "our rule check could not read this run's crawl, so none of its rules was measured"})
+        print(f"   rules.json NOT MEASURED: {_rj.get('why')}")
+    # LONG REDIRECT CHAINS. The rule about links to redirects (lk-link-to-redirect) is left to check 15, which reports a
+    # template-wide pattern only: one link into 15 redirects reads "ok" there. More than 5 redirects stop some crawlers,
+    # so such an address ships here unless check 15 reported that very address. (A chain that never ends is
+    # rd-redirect-loop's, which ships by itself.)
+    if _rj.get("run_status") == "ok" and _crawl_si:
+        _m15 = re.search(r"^15\.\s.*?$(.*?)(?=^\d+b?\.\s|\Z)", checks, re.M | re.S)
+        _b15 = _m15.group(1) if _m15 else ""
+        _said15 = {u.rstrip("/") for u in re.findall(r"\d+x\s+(https?://\S+)", _b15)} if re.search("🚩|⚠️", _b15) else set()
+        _pages15 = [p for p in _crawl_si.get("pages") or [] if isinstance(p, dict)]
+        _from15 = {}
+        for _p in _pages15:
+            for _h in {(l.get("href") or "").split("#")[0].rstrip("/") for l in _p.get("internal_links") or [] if isinstance(l, dict)}:
+                _from15.setdefault(_h, []).append(_p.get("url"))
+        _long15 = []
+        for _p in _pages15:
+            _u, _n = _p.get("url") or "", max(len(_p.get("redirect_hops") or []), _p.get("redirect_hops_n") or 0)
+            _k = _u.split("#")[0].rstrip("/")
+            if (_n > 5 and isinstance(_p.get("status"), int) and not 300 <= _p["status"] < 400 and _k in _from15 and _k not in _said15
+                    and not _si.is_hidden_on_purpose(_u)):
+                _long15.append((_n, _u, _p.get("final_url"), _from15[_k]))
+        if _long15:
+            _long15.sort(key=lambda x: (-x[0], x[1]))
+            _one15 = len(_long15) == 1
+            findings.append({
+                "severity": "medium",
+                "title": ("1 link address on your site goes through a long chain of redirects" if _one15 else
+                          f"{len(_long15)} link addresses on your site go through long chains of redirects"),
+                "detail": ("What we checked: addresses your own pages link to that send the visitor on more than 5 times before a page "
+                           "opens. Why it matters: every step is an extra wait for visitors. Some crawlers give up after 5 or 10 "
+                           "redirects and Google after 20, so the page at the end may never be read through this link. FIX: change "
+                           "the link to the final address, and point the old address straight at it with one redirect."),
+                "urls": [f"{u}  — {n} redirects, ends at {f}; linked from {len(s)} page(s), e.g. {s[0]}" for n, u, f, s in _long15],
+                "rule_id": "lk-link-to-redirect", "source": "rules.json"})
+    for _r in _rj.get("rules") or []:
+        if _r.get("status") not in ("fail", "warn"):
+            continue
+        _brief = {k: _r.get(k) for k in ("id", "name", "status", "severity", "affected", "checked", "share",
+                                         "overlaps", "examples")}
+        if _r.get("audience") != "client":
+            RULES_OPERATOR.append(_brief)
+            continue
+        if _r.get("status") != "fail":
+            continue
+        if _r.get("overlaps"):
+            RULES_OVERLAPPING.append(_brief)
+            continue
+        # An item another check ships (covered_by, e.g. a canonical that redirects = check 2b)
+        # is left to it, but only when that check MEASURED this run; the rest ships here.
+        _items = [x for x in (_r.get("affected_urls") or []) if not _check_measured(x.get("covered_by"))]
+        if not any(x.get("level") == "fail" for x in _items):
+            RULES_OVERLAPPING.append(_brief)
+            continue
+        if _r.get("category") == "Accessibility":
+            # The accessibility rules ship as ONE finding under an "Accessibility" heading, a group per
+            # rule; only the problems go to the client (warnings: moderate/minor, best practice, AAA, experimental,
+            # stay in the checklist), and each group's title counts exactly the pages it lists, of the pages judged.
+            _A11Y_GROUPS.append((_r, [x for x in _items if x.get("level") == "fail"]))
+            continue
+        _sev = _r.get("severity") or "low"
+        _ttl = _r.get("client_title")
+        if len(_items) != len(_r.get("affected_urls") or []):
+            try:
+                from rules.catalog import by_id as _rby, title as _rtitle
+                from rules.core import severity as _rsev
+                _rr = _rby(_r["id"])
+                _ttl = _rtitle(_rr, len(_items))
+                _pop = _r.get("population") or len(_items)
+                _sev = _rsev(_rr, "fail", min(1.0, len(_items) / _pop) if _pop else 1.0,
+                             next((x["serious"] for x in _items if x.get("serious") and x.get("level") == "fail"), ""))
+            except Exception as _e_rt:
+                print(f"   rule {_r.get('id')}: could not re-title the uncovered part ({_e_rt})")
+        _ru = [f"{x['url']}  — {x['note']}" if x.get("note") else x["url"] for x in _items]
+        findings.append({
+            "severity": _sev,
+            "title": _ttl or f"{_r.get('name')} ({len(_items)})",
+            "detail": _client_copy(f"What we checked: {_r.get('checks') or ''} Why it matters: {_r.get('why') or ''} "
+                                   f"FIX: {_r.get('fix') or ''}"),
+            "urls": _ru,
+            "rule_id": _r.get("id"), "source": "rules.json"})
+    if _A11Y_GROUPS:
+        try:
+            from rules.catalog import by_id as _rby, title as _rtitle
+            from rules.core import severity as _rsev, LEVELS as _RLV
+        except Exception as _e_a11y:
+            _rby = None
+            print(f"   accessibility rules: the catalog could not be loaded ({_e_a11y}); titles from rules.json")
+        _groups, _sevs, _ids = [], [], []
+        for _r, _fails in _A11Y_GROUPS:
+            _pop = _r.get("population") or len(_fails)
+            if _rby is not None:
+                _rr = _rby(_r["id"])
+                _gt = _rtitle(_rr, len(_fails), _pop)
+                _sevs.append(_rsev(_rr, "fail", min(1.0, len(_fails) / _pop) if _pop else 1.0,
+                                   next((x["serious"] for x in _fails if x.get("serious")), "")))
+            else:
+                _gt = _r.get("client_title") or f"{_r.get('name')} ({len(_fails)})"
+                _sevs.append(_r.get("severity") or "low")
+            _ids.append(_r.get("id"))
+            _groups.append({"label": _client_copy(f"{_gt}. {_r.get('why') or ''} FIX: {_r.get('fix') or ''}"),
+                            "urls": [f"{x['url']}  — {x['note']}" if x.get("note") else x["url"] for x in _fails]})
+        _order = ["low", "medium", "high", "critical"]
+        _sampled = any((_r.get("needs") or "") != "crawl" for _r, _ in _A11Y_GROUPS)
+        findings.append({
+            "severity": max(_sevs, key=_order.index),
+            "title": f"Accessibility: {len(_groups)} problem{'s' if len(_groups) != 1 else ''} for visitors who use "
+                     "screen readers, keyboards or zoom",
+            "detail": _client_copy(
+                "What we checked: our browser opened your pages the way a phone does and ran axe-core, the "
+                "accessibility test built into browser developer tools, in each one"
+                + (" (a sample of your pages: each group says on how many of the pages we tested)" if _sampled else "")
+                + "; the page language and the zoom setting were read on every page we crawled. Each group below is "
+                "one kind of barrier, with the pages and the elements where we saw it. Why it matters: visitors who "
+                "cannot see well, use a keyboard instead of a mouse or listen to a screen reader cannot use these "
+                "parts of the site, and several of them (link text, page language, form labels) are also what search "
+                "engines read."),
+            "urls": [], "groups": _groups,
+            "rule_id": "accessibility", "rule_ids": _ids, "source": "rules.json:accessibility"})
+    print(f"   rule catalog: {sum(1 for f in findings if f.get('source') == 'rules.json')} finding(s) from "
+          f"rules.json; {len(RULES_OVERLAPPING)} failing rule(s) left to the existing checks; "
+          f"{len(RULES_OPERATOR)} operator rule(s) to the operator file")
+
 order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
 findings.sort(key=lambda f: order.get(f["severity"], 9))
 
@@ -2519,15 +3088,15 @@ findings.sort(key=lambda f: order.get(f["severity"], 9))
 # (e.g. "examplecleaning.com"), NOT the audit slug ("example-cleaning"). Writing the audit slug
 # meant the builder silently ignored the sidecar and reported "5 findings" while 7 sat on disk.
 # Write BOTH spellings so either lookup succeeds.
-# 2026-10-13 (objections/SYNTHESIS.md item 3): ONE sidecar, named by the RUN slug, which is the
+# 2026-10-13: ONE sidecar, named by the RUN slug, which is the
 # name build-crawl-report.js reads first. The host-named alias was a decoy: hand edits to it were
 # silently ignored (a client run). And the pre-consent tracker finding NEVER goes into the client
-# sidecar (owner rule); it is written to an operator-only file instead.
+# sidecar; it is written to an operator-only file instead.
 _OPERATOR = re.compile(r"consent|tracker", re.I)
 operator_only = [f for f in findings if _OPERATOR.search(f.get("title", ""))]
 findings = [f for f in findings if not _OPERATOR.search(f.get("title", ""))]
 out = os.path.join(rdir, f"{slug}-findings.json")
-# DE-05: linked addresses the site refused to show our checker (401/403/406/429, no answer, bot
+# linked addresses the site refused to show our checker (401/403/406/429, no answer, bot
 # challenge). Not findings and not passes: listed for the "What we could not check" section. The
 # builder already lists the same crawl rows as "refused our checker", so this key is for the verifier
 # and the gate, and it is NOT copied into not_measured (that would list them twice).
@@ -2546,10 +3115,23 @@ if _could_not:
     print(f"   could not check {len(_could_not)} linked address(es) (refused/challenge/no answer) — not reported as broken")
 json.dump({"findings": findings,
            "perf_note": "See the Performance accordion; reference only, not a priority fix.",
-           "could_not_check": _cnc},
+           "could_not_check": _cnc,
+           "not_measured": NOT_MEASURED,
+           "site": {"site_type": SITE_TYPE, "site_type_basis": SITE_TYPE_BASIS,
+                    "canonical_host": CANON_HOST, "canonical_basis": CANON_BASIS}},
           open(out, "w"), indent=1)
+if _HIDDEN_DROPPED:
+    print(f"   hidden-on-purpose pages/hosts left out of: {', '.join(sorted(set(_HIDDEN_DROPPED)))}")
+if _HOST_FIXED:
+    print(f"   main address {CANON_HOST} ({CANON_BASIS}): host-direction claims of check(s) "
+          f"{', '.join(sorted(set(_HOST_FIXED)))} judged against it")
+if _LOCAL_SUPPRESSED:
+    print(f"   site type {SITE_TYPE} ({SITE_TYPE_BASIS}): local-business-only lines of check(s) "
+          f"{', '.join(sorted(set(_LOCAL_SUPPRESSED)))} not reported")
 json.dump({"operator_only": operator_only, "not_measured_csr_checks": sorted(set(NOT_MEASURED_CSR)),
-           "note": "Never shown to clients (owner rule). Review by hand if useful."},
+           "not_measured_operator": NOT_MEASURED_OPERATOR,
+           "rules_operator": RULES_OPERATOR, "rules_left_to_existing_checks": RULES_OVERLAPPING,
+           "note": "Never shown to clients. Review by hand if useful."},
           open(os.path.join(rdir, f"{slug}-operator-findings.json"), "w"), indent=1)
 if operator_only:
     print(f"   operator-only (not in client report): {len(operator_only)} finding(s)")

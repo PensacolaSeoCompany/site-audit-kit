@@ -1,0 +1,1587 @@
+{
+ "schema": "render.v1",
+ "tool": "render-check.py",
+ "seed": "https://limits.example/",
+ "generated": "2026-12-17T12:20:00Z",
+ "complete": true,
+ "transport": {
+  "crawl_proxy": false,
+  "chrome_direct": false
+ },
+ "verdict": {
+  "page_time_ms": 5000,
+  "late_page_time_ms": 15000,
+  "window": "stretched to the page height (at most 30000 px), never scrolled",
+  "screenshot": "at 4700 ms of page time in the 1300x3000 window, before the stretch",
+  "phone_screen_facts_ms": 8000
+ },
+ "phone": {
+  "max": 10,
+  "budget_s": 240.0,
+  "used_s": 21.0,
+  "done": 8,
+  "stopped": null
+ },
+ "pages": [
+  {
+   "url": "https://limits.example/",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "blocked": [],
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/csr",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "CSR",
+   "words_ratio": 0.2,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 2500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /csr",
+    "description": "About /csr",
+    "has_description": true,
+    "h1": [
+     "Heading /csr"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csr",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /csr",
+    "description": "About /csr",
+    "has_description": true,
+    "h1": [
+     "Heading /csr"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csr",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 30,
+    "links_internal": 30,
+    "words": 2500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/csr",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "blocked": [],
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /csr",
+    "description": "About /csr",
+    "has_description": true,
+    "h1": [
+     "Heading /csr"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csr",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 30,
+    "links_internal": 30,
+    "words": 2500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/csr",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/rate-own",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /rate-own",
+    "description": "About /rate-own",
+    "has_description": true,
+    "h1": [
+     "Heading /rate-own"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/rate-own",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /rate-own",
+    "description": "About /rate-own",
+    "has_description": true,
+    "h1": [
+     "Heading /rate-own"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/rate-own",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/rate-own",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "blocked": [],
+     "failed_n": 1,
+     "failed": [
+      {
+       "url": "https://limits.example/js/app.js",
+       "type": "Script",
+       "status": 429,
+       "error": null
+      }
+     ],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /rate-own",
+    "description": "About /rate-own",
+    "has_description": true,
+    "h1": [
+     "Heading /rate-own"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/rate-own",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/rate-own",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/rate-other",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /rate-other",
+    "description": "About /rate-other",
+    "has_description": true,
+    "h1": [
+     "Heading /rate-other"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/rate-other",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /rate-other",
+    "description": "About /rate-other",
+    "has_description": true,
+    "h1": [
+     "Heading /rate-other"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/rate-other",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/rate-other",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "blocked": [],
+     "failed_n": 1,
+     "failed": [
+      {
+       "url": "https://cdn.other.example/widget.js",
+       "type": "Script",
+       "status": 429,
+       "error": null
+      }
+     ],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /rate-other",
+    "description": "About /rate-other",
+    "has_description": true,
+    "h1": [
+     "Heading /rate-other"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/rate-other",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/rate-other",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/csp-own",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /csp-own",
+    "description": "About /csp-own",
+    "has_description": true,
+    "h1": [
+     "Heading /csp-own"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csp-own",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /csp-own",
+    "description": "About /csp-own",
+    "has_description": true,
+    "h1": [
+     "Heading /csp-own"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csp-own",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/csp-own",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 1,
+     "blocked": [
+      {
+       "url": "https://limits.example/js/menu.js",
+       "type": "Script",
+       "status": null,
+       "error": "failed",
+       "reason": "csp"
+      }
+     ],
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 2,
+     "policy": [
+      {
+       "source": "security",
+       "csp": true,
+       "report_only": false,
+       "directive": "script-src https://cdn.allowed.example",
+       "page": "https://limits.example/csp-own",
+       "text": "Executing inline script violates the following Content Security Policy directive",
+       "kind": "script",
+       "blocked": "inline"
+      },
+      {
+       "source": "security",
+       "csp": true,
+       "report_only": false,
+       "directive": "script-src https://cdn.allowed.example",
+       "page": "https://limits.example/csp-own",
+       "text": "Loading the script violates the following Content Security Policy directive",
+       "kind": "script",
+       "blocked": "https://limits.example/js/menu.js"
+      }
+     ]
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /csp-own",
+    "description": "About /csp-own",
+    "has_description": true,
+    "h1": [
+     "Heading /csp-own"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csp-own",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/csp-own",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 2,
+     "policy": [
+      {
+       "source": "security",
+       "csp": true,
+       "report_only": false,
+       "directive": "script-src https://cdn.allowed.example",
+       "page": "https://limits.example/csp-own",
+       "text": "Executing inline script violates the following Content Security Policy directive",
+       "kind": "script",
+       "blocked": "inline"
+      },
+      {
+       "source": "security",
+       "csp": true,
+       "report_only": false,
+       "directive": "script-src https://cdn.allowed.example",
+       "page": "https://limits.example/csp-own",
+       "text": "Loading the script violates the following Content Security Policy directive",
+       "kind": "script",
+       "blocked": "https://limits.example/js/menu.js"
+      }
+     ]
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/csp-report-only",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /csp-report-only",
+    "description": "About /csp-report-only",
+    "has_description": true,
+    "h1": [
+     "Heading /csp-report-only"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csp-report-only",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /csp-report-only",
+    "description": "About /csp-report-only",
+    "has_description": true,
+    "h1": [
+     "Heading /csp-report-only"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csp-report-only",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/csp-report-only",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 1,
+     "blocked": [
+      {
+       "url": "https://tracker.other.example/b.js",
+       "type": "Script",
+       "status": null,
+       "error": "failed",
+       "reason": "csp"
+      }
+     ],
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 1,
+     "policy": [
+      {
+       "source": "security",
+       "csp": true,
+       "report_only": true,
+       "directive": "script-src 'self'",
+       "page": "https://limits.example/csp-report-only",
+       "text": "[Report Only] Executing inline script violates the following Content Security Policy directive",
+       "kind": "script",
+       "blocked": "inline"
+      }
+     ]
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /csp-report-only",
+    "description": "About /csp-report-only",
+    "has_description": true,
+    "h1": [
+     "Heading /csp-report-only"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/csp-report-only",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/csp-report-only",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 1,
+     "policy": [
+      {
+       "source": "security",
+       "csp": true,
+       "report_only": true,
+       "directive": "script-src 'self'",
+       "page": "https://limits.example/csp-report-only",
+       "text": "[Report Only] Executing inline script violates the following Content Security Policy directive",
+       "kind": "script",
+       "blocked": "inline"
+      }
+     ]
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/phone-less",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /phone-less",
+    "description": "About /phone-less",
+    "has_description": true,
+    "h1": [
+     "Heading /phone-less"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/phone-less",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /phone-less",
+    "description": "About /phone-less",
+    "has_description": true,
+    "h1": [
+     "Heading /phone-less"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/phone-less",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 12,
+    "links_internal": 12,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/phone-less",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "blocked": [],
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /phone-less",
+    "description": "About /phone-less",
+    "has_description": true,
+    "h1": [
+     "Heading /phone-less"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/phone-less",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/phone-less",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 5001,
+     "budget_spent": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  },
+  {
+   "url": "https://limits.example/late-read",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "CSR",
+   "words_ratio": 0.2,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 2500,
+   "content_read": "page time 5000 ms, window stretched to the page height",
+   "phone_status": "rendered",
+   "phone_s": 3.0,
+   "raw": {
+    "title": "Page /late-read",
+    "description": "About /late-read",
+    "has_description": true,
+    "h1": [
+     "Heading /late-read"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/late-read",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ]
+   },
+   "desktop": {
+    "title": "Page /late-read",
+    "description": "About /late-read",
+    "has_description": true,
+    "h1": [
+     "Heading /late-read"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/late-read",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 30,
+    "links_internal": 30,
+    "words": 2500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/late-read",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 12,
+     "blocked_n": 0,
+     "blocked": [],
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 7065,
+     "budget_spent": true,
+     "late_read": true
+    },
+    "window": {
+     "width": 1300,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "late": {
+     "at_ms": 15000,
+     "budget_spent": true,
+     "words": 500,
+     "text_len": 3000,
+     "links": 2,
+     "links_internal": 2,
+     "jsonld_blocks": 1,
+     "jsonld_types": [
+      "Organization"
+     ],
+     "added": {
+      "words": 0,
+      "text_len": 0,
+      "links": 0,
+      "links_internal": 0,
+      "jsonld_blocks": 0,
+      "jsonld_types": []
+     }
+    }
+   },
+   "phone": {
+    "title": "Page /late-read",
+    "description": "About /late-read",
+    "has_description": true,
+    "h1": [
+     "Heading /late-read"
+    ],
+    "h1_n": 1,
+    "canonical": "https://limits.example/late-read",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 2,
+    "links_internal": 2,
+    "words": 2500,
+    "text_len": 3000,
+    "jsonld_blocks": 1,
+    "jsonld_types": [
+     "Organization"
+    ],
+    "final_url": "https://limits.example/late-read",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": [],
+     "policy_n": 0,
+     "policy": []
+    },
+    "clock": {
+     "verdict_ms": 5000,
+     "load_ms": 250,
+     "read_ms": 7065,
+     "budget_spent": true,
+     "late_read": true
+    },
+    "window": {
+     "width": 412,
+     "height": 4200,
+     "scroll_height": 4200,
+     "capped": false,
+     "cap": 30000,
+     "scroll_y": 0,
+     "inner_height": 4200,
+     "scroll_height_at_read": 4200
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 3000,
+    "small_chars": 100,
+    "overlays": [],
+    "requests": {
+     "n": 10,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    }
+   }
+  }
+ ]
+}

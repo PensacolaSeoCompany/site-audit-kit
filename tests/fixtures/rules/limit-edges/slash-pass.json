@@ -1,0 +1,1204 @@
+{
+ "site": "c.example",
+ "seed": "https://c.example/",
+ "pages_crawled": 11,
+ "extract_schema": 9,
+ "extract_oids": [
+  "20261217T150000Z-fixture"
+ ],
+ "max_pages": 1000,
+ "stage_counters": {
+  "stage4.rows": 11
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6,
+  "max_redirects": 25
+ },
+ "robots_txt": {
+  "url": "https://c.example/robots.txt",
+  "status": 200,
+  "text": "User-agent: *\nAllow: /\n",
+  "truncated": false,
+  "bytes": 23
+ },
+ "robots_attempts": [
+  {
+   "status": 200,
+   "at": "2026-12-17T15:00:00Z"
+  }
+ ],
+ "sitemaps": {
+  "files": [
+   {
+    "url": "https://c.example/sitemap.xml",
+    "status": 200,
+    "kind": "urlset",
+    "n_entries": 1,
+    "bytes": 200,
+    "xml_error": null
+   }
+  ],
+  "entries": {
+   "https://c.example/sitemap.xml": [
+    [
+     "https://c.example/",
+     null
+    ]
+   ]
+  },
+  "entries_truncated": false,
+  "walk": {
+   "roots": [
+    "https://c.example/sitemap.xml"
+   ],
+   "truncated": false,
+   "any_ok": true,
+   "n_urls": 1,
+   "transient": {},
+   "robots_status": 200
+  },
+  "errors": []
+ },
+ "external_checked": true,
+ "external_links": [],
+ "image_checks": null,
+ "_doc": "Fixture: the menu links /about/, which answers 200 (tests/test_rules_limits.py; written by make-fixtures.py).",
+ "pages": [
+  {
+   "url": "https://c.example/",
+   "final_url": "https://c.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/",
+   "title": "Page /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/a/",
+   "final_url": "https://c.example/a/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/a/",
+   "title": "Page /a/",
+   "headings": {
+    "h1": [
+     "Heading /a/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/b/",
+   "final_url": "https://c.example/b/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/b/",
+   "title": "Page /b/",
+   "headings": {
+    "h1": [
+     "Heading /b/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p0/",
+   "final_url": "https://c.example/p0/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p0/",
+   "title": "Page /p0/",
+   "headings": {
+    "h1": [
+     "Heading /p0/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p1/",
+   "final_url": "https://c.example/p1/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p1/",
+   "title": "Page /p1/",
+   "headings": {
+    "h1": [
+     "Heading /p1/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p2/",
+   "final_url": "https://c.example/p2/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p2/",
+   "title": "Page /p2/",
+   "headings": {
+    "h1": [
+     "Heading /p2/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p3/",
+   "final_url": "https://c.example/p3/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p3/",
+   "title": "Page /p3/",
+   "headings": {
+    "h1": [
+     "Heading /p3/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p4/",
+   "final_url": "https://c.example/p4/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p4/",
+   "title": "Page /p4/",
+   "headings": {
+    "h1": [
+     "Heading /p4/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p5/",
+   "final_url": "https://c.example/p5/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p5/",
+   "title": "Page /p5/",
+   "headings": {
+    "h1": [
+     "Heading /p5/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/p6/",
+   "final_url": "https://c.example/p6/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/p6/",
+   "title": "Page /p6/",
+   "headings": {
+    "h1": [
+     "Heading /p6/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p0/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p1/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p2/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p3/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p4/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p5/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/p6/",
+     "anchor": "link",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/about/",
+     "anchor": "About",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/about/",
+   "final_url": "https://c.example/about/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/about/",
+   "title": "Page /about/",
+   "headings": {
+    "h1": [
+     "Heading /about/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  }
+ ]
+}

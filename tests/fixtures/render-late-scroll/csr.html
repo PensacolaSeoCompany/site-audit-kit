@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset=utf-8><title></title></head><body><div id="app"></div><script>
+let h='<header><nav><a href="/csr-about/">About us</a> <a href="/csr-pricing/">Pricing</a> <a href="/csr-contact/">Contact</a></nav></header><main><h1>Acme Roofing of Springfield</h1>';
+for(let i=1;i<=40;i++)h+='<p>Paragraph '+i+' describes our roofing work, our crews and our warranty in some detail for readers.</p>';
+h+='</main>';document.getElementById('app').innerHTML=h;document.title='Acme Roofing';
+const s=document.createElement('script');s.type='application/ld+json';s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"RoofingContractor","name":"Acme"});document.head.appendChild(s);
+</script></body></html>

@@ -24,9 +24,12 @@
 #     missing or broken, or page_forbidden matches anywhere in the page, or finding_forbidden matches
 #     finding text
 #   - a "goes nowhere" finding without a click-test.js "does nothing" result in <case>/evidence/
+#   - the page links the crawl data download (big crawls) and that crawl file is missing or was replaced
+#     after the page was built (audit-lib/crawl_export.py); for kind=correction this is only a warning
 #   - the target exists and was stamped with a DIFFERENT kind (a report would overwrite an approved email)
 # Every overwrite is backed up first to $KIT_WORK/publish-backups/<domain>/ (outside $REPORTS_DIR;
-# an earlier in-folder _backup/ was public). Nothing is deleted.
+# an earlier in-folder _backup/ was public), once per content (<name>.<sha16>). Nothing is deleted.
+# A page that links <slug>-site-audit-raw.json.gz gets that file published next to it, before the page.
 set -u
 SLUG="${1:?slug}"; KIND="${2:?kind report|email|detailed|linkmap|correction}"; SRC="${3:?source html}"
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/kit-paths.sh"
@@ -37,12 +40,14 @@ refuse() { echo "REFUSED: $*"; exit 3; }
 
 [[ "$SLUG" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || refuse "slug '$SLUG' has characters outside a-z 0-9 . _ -"
 DOMAIN="${4:-${PUBLISH_DOMAIN:-}}"
-if [ -z "$DOMAIN" ] && [ -s "$CRAWL_DIR/$SLUG-full.json" ]; then
-  DOMAIN="$("$PY" - "$CRAWL_DIR/$SLUG-full.json" <<'EOF' 2>&1 | tail -1
-import json, sys
+if [ -z "$DOMAIN" ]; then
+  DOMAIN="$("$PY" - "$CRAWL_DIR/$SLUG-full.json" "$KIT_HOME" <<'EOF' 2>&1 | tail -1
+import sys
+sys.path.insert(0, sys.argv[2])
 from urllib.parse import urlparse
 try:
-    d = json.load(open(sys.argv[1]))
+    import crawl_io
+    d = crawl_io.load_crawl(sys.argv[1])
     s = d.get('site') or ''
     if '/' in s: s = urlparse(s).hostname or ''
     if not s:
@@ -133,7 +138,13 @@ if [ -f "$TGT" ]; then
     [ "$OLD" = "email" ] && echo "         Publish the builder page as: publish-run.sh $SLUG detailed $SRC"
     exit 3; fi
   mkdir -p "$BACKUP_ROOT/$DOMAIN"
-  cp -p "$TGT" "$BACKUP_ROOT/$DOMAIN/$(basename "$TGT").$(date -u +%Y%m%dT%H%M%SZ)"
+  cp -pn "$TGT" "$BACKUP_ROOT/$DOMAIN/$(basename "$TGT").$(sha256sum "$TGT" | cut -c1-16)"
+fi
+
+# the crawl data download of a big report goes out BEFORE the page, so its link is never dead
+if [ "$KIND" != linkmap ]; then
+  "$PY" "$KIT_HOME/audit-lib/crawl_export.py" "$SRC" "$CRAWL_DIR/$SLUG-full.json" "$SLUG" "$DEST" \
+    || { [ "$KIND" = correction ] || exit 3; echo "WARNING: the crawl data download stays as it is."; }
 fi
 
 SHA=$(sha256sum "$SRC" | cut -c1-16)

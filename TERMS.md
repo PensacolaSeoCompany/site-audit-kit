@@ -16,8 +16,11 @@ Read this before you run the kit or act on one of its reports.
 
 ## What the kit does to your site
 
-- **Nothing is changed on your site.** The crawl is read-only: it sends only GET and HEAD requests.
-  It never logs in, fills in a form, posts data or edits anything.
+- **It is built to change nothing on your site.** The kit itself sends only GET and HEAD requests. It never
+  logs in, fills in a form or edits anything. A few pages are also opened in a real browser, where the page's
+  own scripts run: they may send a request to fetch their content while the page loads, as they do for any
+  visitor. The kit blocks form sends, beacons, PUT, PATCH and DELETE there, and after a test click it blocks
+  POST too.
 - **It is polite.** By default it reads at most 500 pages, 2 requests at a time, 1 second apart,
   obeys robots.txt (and its Crawl-delay), and identifies itself as
   `GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)`.

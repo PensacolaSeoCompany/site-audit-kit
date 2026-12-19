@@ -1,0 +1,14 @@
+<!doctype html><html><head><title>Tall page</title><style>body{margin:0}.block{height:900px;border-bottom:1px solid #ccc}</style></head>
+<body><h1>Tall page</h1><p>Words written in the HTML of this tall page for the test.</p>
+<div class="block">one</div><div class="block">two</div><div class="block">three</div><div class="block">four</div>
+<div class="block">five</div><div class="block">six</div><div class="block">seven</div><div class="block">eight</div>
+<div id="sentinel">bottom</div><div id="io"></div><div id="scrolled"></div>
+<script>
+new IntersectionObserver(function (es) {
+  if (es.some(function (e) { return e.isIntersecting; }) && !document.getElementById('io').innerHTML)
+    document.getElementById('io').innerHTML = '<p>inviewword loaded when the bottom came into view</p><a href="/in-view">In view</a>';
+}).observe(document.getElementById('sentinel'));
+window.addEventListener('scroll', function () {
+  document.getElementById('scrolled').innerHTML = '<p>scrollonlyword loaded only on a scroll event</p><a href="/scroll-only">Scroll only</a>';
+});
+</script></body></html>

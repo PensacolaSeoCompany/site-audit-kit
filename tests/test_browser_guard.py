@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""What the kit's browser may open and send (browser_guard.py, browser-guard.js), in every stage that opens a page:
+render-check.py, content-attribution.py, pixel-consent-check.py, perf-audit.sh (Lighthouse), filter-url-scan.py,
+click-test.js, onpage/render.js; and the spacing of requests across stages (crawl_transport.py, $KIT_WORK/pace.json).
+Run: python3 -I tests/test_browser_guard.py
+
+  forbidden   a page that leads to an address robots.txt forbids (meta refresh, script) is not followed and not judged;
+              a forbidden frame of the same site stays empty
+  writing     no beacon, form send, PUT or DELETE leaves Chrome, from the page or from a frame of another site; a POST the
+              page's own script needs to show its text does, so the render is the visitor's; after a click nothing but
+              GET and HEAD goes out
+  pace        the first request of a stage waits a full interval after the last one of the stage before
+
+The pages are written here and served by a local server (127.0.0.1 and localhost only). Each browser test is skipped,
+with the reason, when Chrome, puppeteer-core or Lighthouse is missing. Output under tests/_out/p3/guard/."""
+import http.server, json, os, shutil, socketserver, subprocess, sys, threading, time, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..'))
+OUT = os.path.join(HERE, '_out', 'p3', 'guard')
+VPY = os.path.join(ROOT, '.venv', 'bin', 'python')
+PY = VPY if os.path.exists(VPY) else sys.executable
+sys.path.insert(0, ROOT)
+import browser_guard, kit_env                                                  # noqa: E402
+import crawl_transport as tx                                                   # noqa: E402
+
+CHROME = kit_env.chrome_bin()
+NODE_OK = bool(CHROME) and subprocess.run(['node', '-e', kit_env.puppeteer_require_js()], cwd=ROOT,
+                                          capture_output=True).returncode == 0
+LH = os.access(os.path.join(ROOT, 'node_modules', '.bin', 'lighthouse'), os.X_OK) or shutil.which('lighthouse')
+WORDS = ' '.join(['plain'] * 60)
+
+
+def page(title, body='', head=''):
+    return f'<!DOCTYPE html><html><head><title>{title}</title>{head}</head><body><h1>{title}</h1><p>{WORDS}</p>{body}</body></html>'
+
+
+PAGES = {
+    '/meta': page('Meta', head='<meta http-equiv="refresh" content="0;url=/private/meta">'),
+    '/js': page('Js', '<script>setTimeout(function(){ location.href = "/private/js"; }, 300)</script>'),
+    '/frame': page('Frame', '<iframe src="/private/frame"></iframe>'),
+    # everything a page can send by itself, and text it reads with a POST
+    '/sends': page('Sends', '<div id="t"></div><iframe name="fr"></iframe><iframe src="http://localhost:PORT/inner"></iframe>'
+                   '<form id="f" method="post" action="/form" target="fr"><input name="a" value="1"></form><script>'
+                   'fetch("/api/text", {method: "POST", body: "{}"}).then(r => r.text()).then(x => { document.getElementById("t").textContent = x; });'
+                   'navigator.sendBeacon("/beacon", "x"); fetch("/put", {method: "PUT", body: "x"}).catch(() => 0);'
+                   'fetch("/delete", {method: "DELETE"}).catch(() => 0); document.getElementById("f").submit();'
+                   'addEventListener("pagehide", () => navigator.sendBeacon("/beacon-bye", "x"));</script>'),
+    '/inner': page('Inner', '<script>navigator.sendBeacon("/beacon-inner", "x"); fetch("/put-inner", {method: "PUT"}).catch(() => 0);</script>'),
+    '/shop': page('Shop', '<span role="button" data-tag="like" onclick="fetch(\'/like\', {method: \'POST\'})">Like this</span>'
+                  '<span role="button" data-category="red" onclick="location.href=\'/shop?category=red\'">Red</span>'
+                  '<span role="button" data-category="blue" onclick="history.pushState({}, \'\', \'/shop?size=s\')">Small</span>'
+                  '<span role="button" data-tag="x" onclick="location.href=\'/private/list?tag=x\'">Secret tag</span>'),
+}
+API_TEXT = 'arrived ' * 40
+
+
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def go(self):
+        n = int(self.headers.get('Content-Length') or 0)
+        if n:
+            self.rfile.read(n)
+        p = self.path.split('?')[0]
+        self.server.seen.append((self.command, p, time.monotonic()))
+        code, body, ct = 404, 'not found', 'text/html; charset=utf-8'
+        if p == '/robots.txt':
+            code, body, ct = 200, 'User-agent: *\nDisallow: /private/\n', 'text/plain'
+        elif p == '/api/text':
+            code, body, ct = 200, API_TEXT, 'text/plain'
+        elif p in PAGES:
+            code, body = 200, PAGES[p].replace('PORT', str(self.server.server_address[1]))
+        elif p.startswith('/private'):
+            code, body = 200, page('Private')
+        b = body.encode()
+        self.send_response(code)
+        self.send_header('Content-Type', ct)
+        self.send_header('Content-Length', str(len(b)))
+        self.end_headers()
+        if self.command != 'HEAD':
+            try:
+                self.wfile.write(b)
+            except OSError:                      # the browser was closed meanwhile
+                pass
+    do_GET = do_HEAD = do_POST = do_PUT = do_DELETE = do_OPTIONS = go
+
+
+class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+
+    def __init__(self):
+        super().__init__(('127.0.0.1', 0), H)
+        self.seen = []
+        self.base = f'http://127.0.0.1:{self.server_address[1]}'
+        threading.Thread(target=self.serve_forever, daemon=True).start()
+
+    def forbidden(self):
+        return [x[:2] for x in self.seen if x[1].startswith('/private')]
+
+    def writes(self):
+        return sorted({x[:2] for x in self.seen if x[0] not in ('GET', 'HEAD', 'OPTIONS')})
+
+
+def env(name, **kw):
+    e = {k: v for k, v in os.environ.items() if k not in ('CRAWL_PROXY', 'CRAWL_UA', 'RUN_TMP', 'KIT_HOME', 'CRAWL_DIR',
+                                                          'CASES_DIR', 'EMPTY_STDIN', 'GUARD_FDS', 'PY')}
+    e.update(CRAWL_DELAY='0', KIT_WORK=os.path.join(OUT, name), RENDER_AXE='0', NO_PROXY='*', no_proxy='*', **kw)
+    e['CHROME_BIN'] = CHROME or ''
+    return e
+
+
+class Stage(unittest.TestCase):
+    def setUp(self):
+        self.srv = Server()
+        self.addCleanup(lambda: (self.srv.shutdown(), self.srv.server_close()))
+
+    def run_stage(self, *argv, timeout=200, **kw):
+        os.makedirs(os.path.join(OUT, 'work'), exist_ok=True)
+        r = subprocess.run(list(argv), capture_output=True, text=True, env=env('work', **kw), cwd=ROOT,
+                           stdin=subprocess.DEVNULL, timeout=timeout)
+        self.assertNotIn('Traceback', r.stderr, r.stderr[-2000:])
+        return r
+
+    def u(self, p):
+        return self.srv.base + p
+
+
+@unittest.skipUnless(NODE_OK, 'no Chrome or no puppeteer-core')
+class Forbidden(Stage):
+    def test_content_attribution(self):
+        r = self.run_stage(PY, 'content-attribution.py', self.u('/meta'), self.u('/js'), self.u('/frame'))
+        self.assertEqual(self.srv.forbidden(), [], r.stdout)
+        self.assertEqual(r.stdout.count('where this page leads; not measured'), 2, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count('words: rendered='), 1, r.stdout)           # the page with the frame
+
+    def test_pixel_consent_check(self):
+        r = self.run_stage(PY, 'pixel-consent-check.py', self.u('/meta'), self.u('/js'), self.u('/frame'))
+        self.assertEqual(self.srv.forbidden(), [], r.stdout)
+        self.assertEqual(r.stdout.count('where this page leads; not measured'), 2, r.stdout + r.stderr)
+        self.assertEqual(r.stdout.count('network requests captured'), 1, r.stdout)
+
+    @unittest.skipUnless(LH, 'no Lighthouse')
+    def test_lighthouse_never_scores_a_page_that_leads_to_a_forbidden_one(self):
+        for p in ('/meta', '/js'):
+            out = os.path.join(OUT, 'perf')
+            r = self.run_stage('bash', os.path.join(ROOT, 'perf-audit.sh'), self.u(p), 'all', out, 'lead')
+            self.assertEqual(r.returncode, 3, r.stdout + r.stderr)
+            for t in ('mobile-3g', 'mobile-4g', 'desktop'):
+                with open(os.path.join(out, f'lead-{t}.json')) as f:
+                    d = json.load(f)
+                self.assertEqual((d['runtimeError']['code'], d['categories']['performance']['score']),
+                                 ('ROBOTS_DISALLOWED', None), (p, t))
+                self.assertIn('/private/', d['runtimeError']['message'])
+        self.assertEqual(self.srv.forbidden(), [])
+        r = self.run_stage('bash', os.path.join(ROOT, 'perf-audit.sh'), self.u('/frame'), 'desktop', out, 'frame')
+        self.assertIn('Performance score:', r.stdout, r.stderr)                      # the frame alone is left out
+        self.assertEqual(self.srv.forbidden(), [])
+
+    def test_onpage_render(self):
+        for p in ('/js', '/meta'):
+            out = os.path.join(OUT, 'onpage.json')
+            r = self.run_stage('node', 'onpage/render.js', self.u(p), out)
+            with open(out) as f:
+                d = json.load(f)
+            self.assertEqual((r.returncode, d['ok']), (5, False), d['error'])
+            self.assertIn('robots.txt disallows', d['error'])
+        self.assertEqual(self.srv.forbidden(), [])
+
+    def test_filter_scan(self):
+        r = self.run_stage(PY, 'filter-url-scan.py', self.u('/js'))
+        self.assertIn('FILTER-SCAN: skipped', r.stdout, r.stderr)
+        self.assertEqual(self.srv.forbidden(), [])
+
+
+@unittest.skipUnless(NODE_OK, 'no Chrome or no puppeteer-core')
+class Writing(Stage):
+    ALLOWED = [('POST', '/api/text')]
+
+    def test_render_check_keeps_the_text_a_post_brings(self):
+        out = os.path.join(OUT, 'sends', 'render.json')
+        r = self.run_stage(PY, 'render-check.py', '--json', out, self.u('/sends'))
+        self.assertEqual(self.srv.writes(), self.ALLOWED, r.stdout)
+        with open(out) as f:
+            d = json.load(f)['pages'][0]
+        self.assertEqual(d['status'], 'ok')
+        self.assertGreaterEqual(d['desktop']['words'] - d['raw']['words'], 40)         # the text came
+        self.assertFalse([x for x in d['desktop']['requests']['failed'] if 'favicon' not in x['url']])   # ours, not the page's
+
+    def test_the_node_stages(self):
+        self.run_stage(PY, 'content-attribution.py', self.u('/sends'))
+        self.assertEqual(self.srv.writes(), self.ALLOWED)
+        r = self.run_stage(PY, 'pixel-consent-check.py', self.u('/sends'))
+        self.assertEqual(self.srv.writes(), self.ALLOWED)
+        self.assertIn('network requests captured', r.stdout, r.stderr)
+        self.run_stage('node', 'onpage/render.js', self.u('/sends'), os.path.join(OUT, 'onpage-sends.json'))
+        self.assertEqual(self.srv.writes(), self.ALLOWED)
+
+    @unittest.skipUnless(LH, 'no Lighthouse')
+    def test_lighthouse(self):
+        r = self.run_stage('bash', os.path.join(ROOT, 'perf-audit.sh'), self.u('/sends'), 'desktop', os.path.join(OUT, 'perf'), 'sends')
+        self.assertIn('Performance score:', r.stdout, r.stderr)
+        self.assertEqual(self.srv.writes(), self.ALLOWED)
+
+    def test_clicks_send_nothing_and_still_count(self):
+        out = os.path.join(OUT, 'click.json')
+        self.run_stage('node', 'click-test.js', self.u('/shop'), out)
+        with open(out) as f:
+            by = {x['text']: x['verdict'] for x in json.load(f)['results']}
+        self.assertEqual(by.get('Like this'), 'works', by)
+        r = self.run_stage(PY, 'filter-url-scan.py', self.u('/shop'))
+        self.assertEqual((self.srv.writes(), self.srv.forbidden()), ([], []))
+        for key in ('category', 'size', 'tag'):                 # opened as a page, set by the script, forbidden: all found
+            self.assertIn(key, r.stdout, r.stdout + r.stderr)
+
+
+class Policy(unittest.TestCase):
+    """The decisions, without a browser."""
+
+    def setUp(self):
+        self.base = 'http://www.site.example'
+        for h in (self.base, 'http://site.example'):
+            tx.set_robots(h, tx.Robots('User-agent: *\nDisallow: /private/\n'))
+        self.g = browser_guard.Guard(self.base + '/', pace=False)
+
+    def test_navigations_and_frames(self):
+        d = self.g.decide
+        self.assertEqual(d(self.base + '/', main=True), '')
+        self.assertEqual(d('http://site.example/private/f'), 'robots')         # a frame, www. or not
+        self.assertIsNone(self.g.refused)
+        self.assertEqual(d('http://other.example/private/f'), '')              # another site's frame is part of the page
+        self.assertEqual(d('about:blank'), '')
+        self.assertEqual(d(self.base + '/private/x', main=True), 'robots')
+        self.assertIn('disallows ' + self.base + '/private/x', self.g.why())
+
+    def test_writing(self):
+        d, u = self.g.decide, 'http://other.example/x'
+        for m, k in (('POST', 'Ping'), ('POST', 'CSPViolationReport'), ('POST', 'Document'), ('PUT', 'Fetch'),
+                     ('DELETE', 'XHR'), ('PATCH', 'Fetch')):
+            self.assertEqual(d(u, m, k), 'write', (m, k))
+        for m, k in (('POST', 'Fetch'), ('POST', 'XHR'), ('GET', 'Fetch'), ('HEAD', 'Fetch'), ('OPTIONS', 'Fetch')):
+            self.assertEqual(d(u, m, k), '', (m, k))
+        self.g.clicked = True
+        self.assertEqual((d(u, 'POST', 'Fetch'), d(u, 'GET', 'Fetch')), ('write', ''))
+
+
+class Pace(Stage):
+    def stage(self, name, code, delay='1'):
+        r = subprocess.run([PY, '-c', f'import sys; sys.path.insert(0, {ROOT!r}); import crawl_transport as tx\n{code}'],
+                           capture_output=True, text=True, env=dict(env(name), CRAWL_DELAY=delay), timeout=60)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def gaps(self):
+        t = [x[2] for x in self.srv.seen]
+        return [b - a for a, b in zip(t, t[1:])]
+
+    def test_the_next_stage_waits_a_full_interval(self):
+        for _ in range(3):
+            self.stage('pace', f'tx.fetch({self.u("/frame")!r})')
+        self.assertEqual(len(self.srv.seen), 6)
+        self.assertGreaterEqual(min(self.gaps()), 0.95, self.gaps())
+
+    def test_a_browser_that_closed_counts_as_the_last_request(self):
+        self.stage('mark', f'import time; tx.fetch({self.u("/frame")!r}); time.sleep(1.5); tx.mark({self.srv.base!r})')
+        t = time.monotonic()
+        self.stage('mark', f'tx.fetch({self.u("/frame")!r})')
+        first = next(x[2] for x in self.srv.seen if x[2] > t)
+        self.assertGreaterEqual(first - t, 0.9)
+
+    def test_a_slow_site_keeps_its_crawl_delay_across_stages_and_a_bad_file_does_not_stop_one(self):
+        self.stage('slow', f'tx.set_robots({self.srv.base!r}, tx.Robots("User-agent: *\\nCrawl-delay: 3\\n"));'
+                           f'tx.fetch({self.u("/frame")!r})')
+        self.stage('slow', f'tx.fetch({self.u("/frame")!r})')
+        self.assertGreaterEqual(self.gaps()[0], 2.9, self.gaps())
+        with open(os.path.join(OUT, 'slow', 'pace.json'), 'w') as f:
+            f.write('not json')
+        n = len(self.srv.seen)
+        self.stage('slow', f'tx.fetch({self.u("/frame")!r})')
+        self.assertEqual(len(self.srv.seen) - n, 2)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

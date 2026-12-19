@@ -4,7 +4,7 @@
 Each test names the published defect it guards (2026-10-14 six-reviewer round 2). Fixture pages
 live on 127.0.0.1:9 (discard port, nothing listens), so the builder's live re-checks fail fast
 and closed. Output goes to tests/_out/builder/ (rebuilt every run)."""
-import json, os, re, shutil, subprocess, unittest
+import gzip, json, os, re, shutil, subprocess, sys, unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILDER = os.path.join(HERE, '..', 'build-crawl-report.js')
 OUT = os.path.join(HERE, '_out', 'builder')
@@ -124,7 +124,7 @@ class Builder(unittest.TestCase):
         side = {'findings': [{'severity': 'Critical ', 'title': 't', 'detail': 'd'}]}
         with self.assertRaises(AssertionError): build([page('/')], sidecar=side)
 
-    def test_noindex_definition_matches_the_crawler(self):  # DE-04: three definitions disagreed
+    def test_noindex_definition_matches_the_crawler(self):  # three definitions disagreed
         # A NOINDEX page must not be asked for a meta description; max-image-preview:none is indexable.
         a = audit_tab(build([page('/', md=''), page('/x', md='', title='X')], sidecar={'findings': []})[0])
         self.assertIn('2 pages don', a)
@@ -179,7 +179,7 @@ class NotRealSources(unittest.TestCase):
 
 
 class SafetyCopy(unittest.TestCase):
-    def test_disclaimers_in_html_and_md(self):  # owner safety rule 2026-10-14: verbatim, both outputs
+    def test_disclaimers_in_html_and_md(self):  # verbatim, both outputs
         html, _ = build([page('/')])
         md, _ = build([page('/')], out_name='report.md')
         for line in DISCLAIMERS:
@@ -225,6 +225,135 @@ class SafetyCopy(unittest.TestCase):
 
     def test_partial_from_incomplete_crawl(self):
         self._partial('crawl did not finish', crawl_extra={'partial': True})
+
+
+def rules_json(crawl='acme-full.json', **kw):
+    def r(id_, status, aud='client', cat='Crawlability', **x):
+        return dict({'id': id_, 'name': 'Name of ' + id_, 'checks': 'Checks ' + id_, 'category': cat, 'audience': aud,
+                     'status': status, 'checked': 10, 'affected': 0, 'examples': [], 'why_not_measured': None}, **x)
+    return dict({'schema': 'rules.v1', 'run_status': 'ok', 'crawl': crawl, 'rules': [
+        r('cr-a', 'pass'), r('cr-b', 'fail', affected=4, examples=[{'url': H + '/x', 'note': 'why x'}]),
+        r('cr-c', 'warn', affected=1, examples=[{'url': H + '/w', 'note': ''}]),
+        r('cr-d', 'not_measured', why_not_measured='no sitemap (made before extract schema 3)'),
+        r('op-secret', 'fail', aud='operator', affected=3, examples=[{'url': H + '/o', 'note': ''}]),
+        r('ax-a', 'fail', cat='Accessibility', affected=2, examples=[{'url': H + '/y', 'note': 'label'}])]}, **kw)
+
+
+class Checklist(unittest.TestCase):
+    """The Technical checklist: every client rule of <case>/rules.json, in the page and in report.md."""
+
+    def _build(self, rj, out_name='site-audit.html'):
+        build([page('/')])                                     # makes OUT; build() would remove rules.json, so run again
+        with open(os.path.join(OUT, 'rules.json'), 'w') as f: json.dump(rj, f)
+        out = os.path.join(OUT, out_name)
+        r = subprocess.run(['node', BUILDER, os.path.join(OUT, 'acme-full.json'), out, 'Acme'], capture_output=True,
+                           text=True, stdin=subprocess.DEVNULL, timeout=120)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(out) as f: return f.read(), r.stderr
+
+    def test_html_lists_client_rules_and_never_operator_rules(self):
+        a = audit_tab(self._build(rules_json())[0])
+        self.assertIn('Technical checklist', a)
+        self.assertIn('1 pass · 1 problem · 1 worth a look · 1 not measured', a)
+        for n in ('cr-a', 'cr-b', 'cr-c', 'cr-d', 'ax-a'): self.assertIn('Name of ' + n, a)
+        self.assertIn('<h3>Accessibility', a)
+        self.assertNotIn('op-secret', a)
+        self.assertNotIn('extract schema', a)
+
+    def test_markdown_lists_what_was_found_and_never_operator_rules(self):
+        md = self._build(rules_json(), 'report.md')[0]
+        self.assertIn('## Technical checklist (4 checks)', md)
+        self.assertIn('1 pass · 1 problem · 1 worth a look · 1 not measured', md)
+        self.assertRegex(md, r'\| Name of cr-b \| Problem found \| 4 of 10 \|')
+        self.assertIn('## Accessibility', md)
+        self.assertNotIn('op-secret', md)
+
+    def test_rules_of_another_crawl_are_not_shown(self):
+        html, err = self._build(rules_json(crawl='other-full.json'))
+        self.assertNotIn('Technical checklist', html)
+        self.assertIn('not shown', err)
+
+    def test_not_measured_run_says_so(self):
+        html, _ = self._build(rules_json(run_status='not_measured', rules=[]))
+        self.assertIn('Not measured on this run', html)
+
+
+class CrawlStore(unittest.TestCase):
+    """The crawl may be one JSON file, a .gz of it, or page rows named by crawls.jsonl (crawl_io.py)."""
+
+    def _run(self):
+        out = os.path.join(OUT, 'site-audit.html')
+        r = subprocess.run(['node', BUILDER, os.path.join(OUT, 'acme-full.json'), out, 'Acme'], capture_output=True,
+                           text=True, stdin=subprocess.DEVNULL, timeout=120)
+        return r, (open(out).read() if os.path.exists(out) else '')
+
+    def _prepare(self):
+        build([page('/', title='Stored page')])
+        with open(os.path.join(OUT, 'acme-full.json')) as f: d = json.load(f)
+        os.remove(os.path.join(OUT, 'acme-full.json')); os.remove(os.path.join(OUT, 'site-audit.html'))
+        return d
+
+    def test_gz(self):
+        d = self._prepare()
+        with gzip.open(os.path.join(OUT, 'acme-full.json.gz'), 'wt') as f: json.dump(d, f)
+        r, html = self._run()
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('Stored page', html)
+
+    def _rows(self, d, claimed):
+        os.makedirs(os.path.join(OUT, 'acme'))
+        meta = {k: v for k, v in d.items() if k != 'pages'}; meta['pages_crawled'] = claimed
+        with gzip.open(os.path.join(OUT, 'acme', 'o1.pages.jsonl.gz'), 'wt') as f:
+            for p in d['pages']: f.write(json.dumps(p) + '\n')
+            f.write(json.dumps({'crawl_meta': meta}) + '\n')
+        with open(os.path.join(OUT, 'acme', 'crawls.jsonl'), 'w') as f: f.write(json.dumps({'crawl_oid': 'o1'}) + '\n')
+
+    def test_page_rows(self):
+        self._rows(self._prepare(), 1)
+        r, html = self._run()
+        self.assertEqual(r.returncode, 0, r.stderr); self.assertIn('Stored page', html)
+
+    def test_page_rows_that_do_not_add_up_are_refused(self):
+        self._rows(self._prepare(), 7)
+        self.assertNotEqual(self._run()[0].returncode, 0)
+
+
+class NoServerVersion(unittest.TestCase):
+    """The exact version of the server's software never goes in a client file: neither the Raw tab nor the download."""
+    def _page(self):
+        p = page('/')
+        p['resp_headers'] = {'server': 'nginx/1.18.0 (Ubuntu)', 'x-powered-by': ['PHP/7.4.33'], 'x-aspnet-version': '4.0.30319', 'vary': 'Accept'}
+        return p
+
+    def test_raw_tab(self):
+        html, _ = build([self._page()])
+        self.assertIn('nginx (Ubuntu)', html)
+        for v in ('1.18', '7.4.33', '4.0.30319'): self.assertNotIn(v, html)
+
+    def test_download(self):
+        sys.path.insert(0, os.path.join(HERE, '..', 'audit-lib'))
+        import crawl_export
+        got = crawl_export.hide_versions({'pages': [self._page()]})['pages'][0]['resp_headers']
+        self.assertEqual(got, {'server': 'nginx (Ubuntu)', 'x-powered-by': ['PHP'], 'x-aspnet-version': 'present', 'vary': 'Accept'})
+
+
+class ListingAndEmail(unittest.TestCase):
+    def test_list_pages_are_left_out_of_headline_and_description_findings(self):
+        pages = [page('/'), page('/about', title='About', h1=0, md='')]
+        pages += [page(u, title='List', h1=0, md='') for u in ('/category/news/', '/tag/a/', '/blog/page/2/')]
+        a = audit_tab(build(pages, sidecar={'findings': []})[0])
+        self.assertIn('1 page missing a main headline', a)
+        self.assertIn('1 page doesn', a)
+
+    def test_cloudflare_email_link_is_never_an_error(self):
+        pages = [page('/', links=['/cdn-cgi/l/email-protection']), page('/cdn-cgi/l/email-protection', 404)]
+        a = audit_tab(build(pages, sidecar={'findings': []})[0])
+        self.assertRegex(a, r'class=pill>0 errors<')
+
+    def test_minor_not_measured_entry_is_listed_but_not_partial(self):
+        side = {'findings': [], 'not_measured': [{'step': 'cmsdeep', 'what': 'User list', 'why': 'refused', 'minor': True}]}
+        html, _ = build([page('/')], sidecar=side)
+        self.assertIn('User list', audit_tab(html))
+        self.assertNotIn('PARTIAL', html)
 
 
 if __name__ == '__main__':

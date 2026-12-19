@@ -1,5 +1,9 @@
 # 06. Engineering review: architecture, defects, fragile spots, and what to fix first
 
+> **A dated review: it describes the code of 2026-10-14 (version 1.0).** It is kept as a record and is not updated. Since
+> then the kit has changed: one shared request layer, the rule catalog, Lighthouse files per audit, severity by share, and
+> more. Several defects listed as open below are fixed. For what runs today read docs/01 to docs/03, RULES.md and CHANGELOG.md.
+
 Audience: an engineer (human or bot) who must decide what to change first in this kit's orchestrator, checks, findings converter and report builder, and who wants to know which outputs can be trusted today.
 
 Method. This review started from seven real audits run with the private tool this kit was forked from (2026-09-29 to 2026-10-13, written up in `docs/05-CASE-STUDIES.md`). Every defect below was then re-checked on 2026-10-14 against the code at the repo root. Defects that the kit (or the last weeks of hardening) already fixed are listed as fixed in section 3, not in the open register. No crawl and no network call was made for this document.

@@ -1,0 +1,272 @@
+{
+ "site": "c.example",
+ "seed": "https://c.example/",
+ "pages_crawled": 4,
+ "extract_schema": 9,
+ "extract_oids": [
+  "20261217T150000Z-fixture"
+ ],
+ "max_pages": 1000,
+ "stage_counters": {
+  "stage4.rows": 4
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6,
+  "max_redirects": 25
+ },
+ "robots_txt": {
+  "url": "https://c.example/robots.txt",
+  "status": 200,
+  "text": "User-agent: *\nAllow: /\n",
+  "truncated": false,
+  "bytes": 23
+ },
+ "robots_attempts": [
+  {
+   "status": 200,
+   "at": "2026-12-17T15:00:00Z"
+  }
+ ],
+ "sitemaps": {
+  "files": [
+   {
+    "url": "https://c.example/sitemap.xml",
+    "status": 200,
+    "kind": "urlset",
+    "n_entries": 1,
+    "bytes": 200,
+    "xml_error": null
+   }
+  ],
+  "entries": {
+   "https://c.example/sitemap.xml": [
+    [
+     "https://c.example/",
+     null
+    ]
+   ]
+  },
+  "entries_truncated": false,
+  "walk": {
+   "roots": [
+    "https://c.example/sitemap.xml"
+   ],
+   "truncated": false,
+   "any_ok": true,
+   "n_urls": 1,
+   "transient": {},
+   "robots_status": 200
+  },
+  "errors": []
+ },
+ "external_checked": true,
+ "external_links": [],
+ "image_checks": null,
+ "_doc": "Fixture: a bare-host link, no redirect hop recorded (tests/test_rules_limits.py; written by make-fixtures.py).",
+ "pages": [
+  {
+   "url": "https://c.example/",
+   "final_url": "https://c.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/",
+   "title": "Page /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "A",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "B",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/a/",
+   "final_url": "https://c.example/a/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/a/",
+   "title": "Page /a/",
+   "headings": {
+    "h1": [
+     "Heading /a/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "A",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "B",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example/b/",
+   "final_url": "https://c.example/b/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "canonical": "https://c.example/b/",
+   "title": "Page /b/",
+   "headings": {
+    "h1": [
+     "Heading /b/"
+    ]
+   },
+   "word_count": 400,
+   "internal_links": [
+    {
+     "href": "https://c.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/a/",
+     "anchor": "A",
+     "rel": "",
+     "pos": "body"
+    },
+    {
+     "href": "https://c.example/b/",
+     "anchor": "B",
+     "rel": "",
+     "pos": "body"
+    }
+   ],
+   "external_links": [],
+   "body_bytes": 30000,
+   "body_bytes_raw": 30000,
+   "header_bytes": 320,
+   "past_cut": null,
+   "onclick_nav": [],
+   "onclick_nav_n": 0,
+   "click_attr_urls": [],
+   "click_attr_urls_n": 0,
+   "href_odd": [],
+   "href_odd_n": {},
+   "contact_links": [],
+   "contact_links_n": 0,
+   "fragment_links": {
+    "n": 0,
+    "missing": []
+   },
+   "local_file_refs": [],
+   "resp_headers": {
+    "server": "nginx"
+   }
+  },
+  {
+   "url": "https://c.example",
+   "final_url": "https://c.example/",
+   "status": 200,
+   "redirected": true,
+   "redirect_hops": [],
+   "redirect_hops_n": 0,
+   "content_type": "text/html",
+   "internal_links": [],
+   "external_links": []
+  }
+ ]
+}

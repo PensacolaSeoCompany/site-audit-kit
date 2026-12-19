@@ -1,0 +1,150 @@
+{
+ "summary_of": "lighthouse",
+ "lighthouseVersion": "12.8.2",
+ "requestedUrl": "https://a11ybad.example/",
+ "finalDisplayedUrl": "https://a11ybad.example/",
+ "fetchTime": "2026-12-06T12:40:00.000Z",
+ "categories": {
+  "performance": {
+   "score": 0.9
+  }
+ },
+ "audits": {},
+ "rule_audits": {},
+ "a11y_audits": {
+  "button-name": {
+   "score": 0,
+   "mode": "binary",
+   "impact": "critical",
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 1,
+   "sel": [
+    "body > .button-name"
+   ]
+  },
+  "link-name": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "label": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "color-contrast": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2aa"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "list": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "listitem": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "target-size": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag22aa"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "landmark-one-main": {
+   "score": 0,
+   "mode": "binary",
+   "impact": "moderate",
+   "wcag": [],
+   "bp": true,
+   "n": 1,
+   "sel": [
+    "body > .landmark-one-main"
+   ]
+  },
+  "image-alt": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "document-title": {
+   "score": 1,
+   "mode": "binary",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "video-caption": {
+   "score": null,
+   "mode": "notApplicable",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  },
+  "frame-title": {
+   "score": null,
+   "mode": "notApplicable",
+   "impact": null,
+   "wcag": [
+    "wcag2a"
+   ],
+   "bp": false,
+   "n": 0,
+   "sel": []
+  }
+ }
+}

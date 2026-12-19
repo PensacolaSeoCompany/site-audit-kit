@@ -1,0 +1,7 @@
+# good robots.txt
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Crawl-delay: 1
+
+Sitemap: https://coregood.example/sitemap.xml

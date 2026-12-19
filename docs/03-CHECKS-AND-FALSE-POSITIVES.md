@@ -10,6 +10,13 @@ What it covers: every automatic check that produced a false or misleading findin
 - **Verify before shipping**: the step to run before the finding goes in a report.
 - **Guard**: the code fix, with the control that must fail without it. "Status" says whether the guard is in the code as of 2026-10-14; "(confirm)" means it was not checked line by line.
 
+## What runs
+
+Two layers look at the same crawl:
+
+1. The **28 numbered checks** in `audit-checks.py`, with the scans beside them (render, filter addresses, crawl traps, hacks, discovery). The cards below are about these.
+2. The **rule catalog** in `rules/`: 388 rules, 232 for the client and 156 for the operator. Card 18 says how their results are used; `RULES.md` has one entry per rule, with a "when it can be wrong" line that plays the part of a card.
+
 ## Paths used on this page
 
 | Name | Path |
@@ -20,7 +27,7 @@ What it covers: every automatic check that produced a false or misleading findin
 | Crawl JSON | `$KIT_WORK/crawl/<slug>-full.json` (rows under `pages`) |
 | Tool sidecar (the findings file the builder reads) | `$KIT_WORK/crawl/<slug>-findings.json` |
 | Operator-only findings | `$KIT_WORK/crawl/<slug>-operator-findings.json` (never shown to a client) |
-| Case folder | `$KIT_WORK/cases/<slug>/`: stage logs (`checks.log`, `hack.log`, `discovery.log`, `render.log`, `attribution.log`, `cms.log`, `pixel.log`), `run1.log`, `evidence/` |
+| Case folder | `$KIT_WORK/cases/<slug>/`: stage logs (`checks.log`, `hack.log`, `discovery.log`, `render.log`, `attribution.log`, `cms.log`, `pixel.log`, `rules.log`, `trapscan.log`), `rules.json`, `render.json`, `run1.log`, `evidence/` |
 | Final report | `$KIT_HOME/reports/<domain>/` (site-audit.html, report.md, report.pdf, findings.json, linkmap.html) |
 
 Tool output quoted here has its long dashes replaced by a plain hyphen and its flag emoji replaced by the word "(flag)". Domains, paths, numbers and addresses from real sites are replaced with placeholders.
@@ -479,6 +486,56 @@ This is not a check, but it produced a wrong or doubled finding on 6 of the 7 au
 
 ---
 
+## Card 18. The rule catalog and the Technical checklist (rules/run.py, steps 2a and 5c)
+
+**Location.** `rules/` (one module per subject), run by `rules/run.py`, result in `$KIT_WORK/cases/<slug>/rules.json`. `checks-to-findings.py` turns failing client rules into findings; `build-crawl-report.js` prints the checklist.
+
+**What it measures.** Each rule reads what the crawl, the browser render and Lighthouse saved. It makes no request. The result is pass, warn, fail or not measured.
+
+**How a result reaches the report.**
+- A **client** rule that **fails** becomes one finding, with the addresses it lists. It does not when its entry names an existing check under *overlaps*: that check already reports the fact.
+- A **warning** stays in the checklist ("Worth a look"). It is never a finding.
+- An **operator** rule goes to `<slug>-operator-findings.json` (`rules_operator`). It is never in site-audit.html, report.md or findings.json.
+- Failing Accessibility rules ship as one finding, with a group per rule.
+- **Severity** follows the share of pages affected: half or more is high, a tenth or more is medium, less is low, never above the rule's own limit. Check 13 (sitemap) uses the same scale. A few conditions are critical whatever the share: noindex on the home page or nearly the whole site, a canonical on another website, robots.txt blocking the home page or failing on every try, hacked content.
+
+**What a reader assumes.** That "pass" means tested and fine on every page. Look at the count: "0 of 0, nothing to check" is also a pass. Rules on the render judge only the pages that were rendered, and say "of N sampled pages".
+
+**Verify before shipping.**
+1. Open two of the listed addresses and confirm the fact. The note after each address says what the rule saw.
+2. Read the rule's last line in `RULES.md` (when it can be wrong).
+3. Accessibility: the note names the axe rule and the element. Open the page at phone width and find the element in the browser's developer tools.
+4. If `rules.json` says `run_status: not_measured`, the checklist is unknown, not clean. `rules.log` has the reason.
+
+**Guard.** A rule whose input is missing raises "not measured"; a rule that crashes is "not measured", never a pass. Tests: `tests/test_rules_*.py`, `tests/test_site_rules.py`.
+
+---
+
+## Card 19. What kind of site, which address, and hidden on purpose (site_identity.py)
+
+**What it decides.** Once per run, from the crawl: (1) is this a local business, (2) which host is the main address, (3) which pages and subdomains are kept out of Google on purpose.
+
+**Why.** On one day in 2026-10, a third of the findings that verifiers dropped by hand came from three causes: "no phone number" and "no local business label" on software sites; "wrong host" claims that had the direction backwards, because the audit was started on the address that redirects; and noindexed login, cart and sign-up pages reported as a problem.
+
+**How it works.** Local-only findings ship only when the type is `local`; `unknown` is not local. The main address is the one the home page redirects to, confirmed by its canonical tag, never simply the address that was typed. Login, sign-up, account, cart, checkout and app pages, and subdomains that only show a login, are left out of the noindex, login-page and extra-website findings. Phone numbers 555-0100 to 555-0199 are fiction (product demos) and are never compared.
+
+**Verify before shipping.** Read `site` in the findings file: it gives each decision with its basis. A local business with no schema and no "City, ST" in the home page title or description comes out `unknown`, and then the phone and address findings are missing. Add them by hand if they are true.
+
+---
+
+## Card 20. Crawl traps (trap-scan.py, step 6f)
+
+**What it measures.** Site search, page numbers and filters, from the site's own links: how many addresses they make, and what a blank search, a made-up filter value and a page past the last one answer. Data: `$KIT_WORK/crawl/<slug>-trapscan.json`.
+
+**Verify before shipping.**
+1. Blank search: open the address, read the page bar, check for noindex.
+2. Canonical mismatch: open both addresses and compare the lists. It is a sample, one or two addresses per kind of list: say so.
+3. Page counts are a floor, because each page bar links only the next few pages: say "at least".
+4. Never call a search or filter page "hacked".
+5. A crawl that stopped at its page limit reports no orphan pages: "in the sitemap but not crawled" is then the limit, not a fact about the site.
+
+---
+
 # Pre-ship verification checklist
 
 Order: how often each trap bit in the seven audits of docs/05-CASE-STUDIES.md. Count = audits where it produced a wrong, doubled or misleading result, or (item 2) needed a by-rule removal. `verify-audit.py` gathers most of the evidence in one run; `VERIFY-AGENT-BRIEF.md` is the step list for a verify agent.
@@ -498,3 +555,5 @@ Order: how often each trap bit in the seven audits of docs/05-CASE-STUDIES.md. C
 13. **CMS `unknown` (4 of 7, no false claim).** Identify the platform by hand and read the JS bundle on app builders. Card 15.
 14. **"Links go nowhere / buttons do nothing".** Ship only elements that `click-test.js` marks "does nothing"; `publish-run.sh` refuses the wording without that evidence. A source-only candidate list is never enough (an older audit shipped a working tab group as "7 buttons go nowhere"). docs/07-RUNBOOK.md, step 4.
 15. **Not measured (every audit).** Every `✗ <step> - SKIPPED` line in the run log is declared in `not_measured`; every `NOT MEASURED` section of `evidence.md` stays unknown, never zero; a failed Lighthouse run reads "Not measured". No title or meta description length findings.
+16. **Counts.** A title that states a number lists every item it counts, so the title, the badge and the list agree. Never put "examples" under a total. A sample is titled as what was measured ("108 of the 640 old pages we tested").
+17. **Rule findings.** Two listed addresses opened and confirmed, per rule. No operator rule in any client file. Card 18.

@@ -1,0 +1,354 @@
+{
+ "site": "rendergood.example",
+ "seed": "https://rendergood.example/",
+ "pages_crawled": 6,
+ "extract_schema": 7,
+ "extract_oids": [
+  "20261206T120000Z-b5fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 6
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "pages": [
+  {
+   "url": "https://rendergood.example/",
+   "final_url": "https://rendergood.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://rendergood.example/",
+   "title": "Page /",
+   "meta_description": "About /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://rendergood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://rendergood.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://rendergood.example/about",
+   "final_url": "https://rendergood.example/about",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://rendergood.example/about",
+   "title": "Page /about",
+   "meta_description": "About /about",
+   "headings": {
+    "h1": [
+     "Heading /about"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://rendergood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://rendergood.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://rendergood.example/services",
+   "final_url": "https://rendergood.example/services",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://rendergood.example/services",
+   "title": "Page /services",
+   "meta_description": "About /services",
+   "headings": {
+    "h1": [
+     "Heading /services"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://rendergood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://rendergood.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://rendergood.example/dupe-vp",
+   "final_url": "https://rendergood.example/dupe-vp",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://rendergood.example/dupe-vp",
+   "title": "Page /dupe-vp",
+   "meta_description": "About /dupe-vp",
+   "headings": {
+    "h1": [
+     "Heading /dupe-vp"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://rendergood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://rendergood.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1",
+    "initial-scale=1, width=device-width"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://rendergood.example/no-scale",
+   "final_url": "https://rendergood.example/no-scale",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://rendergood.example/no-scale",
+   "title": "Page /no-scale",
+   "meta_description": "About /no-scale",
+   "headings": {
+    "h1": [
+     "Heading /no-scale"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://rendergood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://rendergood.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://rendergood.example/do-nothing",
+   "final_url": "https://rendergood.example/do-nothing",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://rendergood.example/do-nothing",
+   "title": "Page /do-nothing",
+   "meta_description": "About /do-nothing",
+   "headings": {
+    "h1": [
+     "Heading /do-nothing"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://rendergood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    },
+    {
+     "href": "https://rendergood.example/about",
+     "anchor": "About",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "jsonld_types": [
+    "Organization"
+   ],
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  }
+ ]
+}

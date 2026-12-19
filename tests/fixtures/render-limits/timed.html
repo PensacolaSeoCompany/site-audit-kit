@@ -1,0 +1,13 @@
+<!doctype html><html><head><title>Timed page</title></head>
+<body><h1>Timed page</h1><p>Words written in the HTML of this page for the test.</p>
+<div id="t3"></div><div id="t7"></div>
+<script>
+setTimeout(function () {
+  document.getElementById('t3').innerHTML = '<p>threesecondword appears after three seconds of page time</p><a href="/three">Three</a>';
+}, 3000);
+setTimeout(function () {
+  document.getElementById('t7').innerHTML = '<p>sevensecondword appears after seven seconds of page time with more words here</p>' +
+    '<a href="/seven">Seven</a><a href="/seven-b">Seven b</a>' +
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Late"}<\/script>';
+}, 7000);
+</script></body></html>

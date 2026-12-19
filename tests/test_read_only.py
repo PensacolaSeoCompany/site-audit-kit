@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""READ-ONLY guarantee (owner safety rule 2026-10-14). Run: python3 tests/test_read_only.py
+"""READ-ONLY guarantee (2026-10-14). Run: python3 tests/test_read_only.py
 
 1. A source scan: no tool in the kit may send a POST/PUT/PATCH/DELETE, a request body, or call
    form.submit()/requestSubmit(). The scanner is first run on planted samples (the control): it
@@ -40,7 +40,7 @@ PLANTED = [
 
 
 def tool_files():
-    pats = ['*.py', '*.js', 'cms/*.py', 'crawler/*.py', 'crawler/checks/*.py']
+    pats = ['*.py', '*.js', 'cms/*.py', 'crawler/*.py', 'crawler/checks/*.py', 'rules/*.py']
     return sorted(f for p in pats for f in glob.glob(os.path.join(ROOT, p)))
 
 
@@ -76,7 +76,8 @@ class SourceScan(unittest.TestCase):
                  'build-crawl-report.js', 'interlink-map.py', 'verify-audit.py', 'click-test.js',
                  'render-check.py', 'trace-errors.py', 'url-discovery.py', 'filter-url-scan.py',
                  'hack-scan.py', 'detect-cms.py', 'pixel-consent-check.py', 'content-attribution.py',
-                 'cms/wordpress.py', 'crawler/__init__.py', 'crawler/cli.py']
+                 'cms/wordpress.py', 'crawler/__init__.py', 'crawler/cli.py', 'trap-scan.py', 'sitemap_reader.py',
+                 'crawl_io.py', 'site_identity.py', 'b4_scrub.py']
         for t in tools:
             head = read(os.path.join(ROOT, t))[:6000]
             self.assertIn('READ-ONLY', head, t)
@@ -135,7 +136,7 @@ class FilterScanClicks(unittest.TestCase):
         self.assertEqual(SIDE, [], 'filter-url-scan clicked a control that changes something')
 
 
-class Pins(unittest.TestCase):  # owner rule 2026-10-14: every dependency pinned exactly
+class Pins(unittest.TestCase):  # every dependency pinned exactly
     def test_requirements_exact(self):
         import json
         for line in read(os.path.join(ROOT, 'requirements.txt')).splitlines():

@@ -31,7 +31,7 @@
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/kit-paths.sh"
 TMPD=$(mktemp -d "$KIT_WORK/tmp.XXXXXX"); SINK="$TMPD/sink"   # scratch under work/, removed on exit
 trap 'rm -rf "$TMPD"' EXIT
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+UA="$CRAWL_UA"   # the kit says who it is (kit-paths.sh); CRAWL_UA is your own override
 
 probe() {
   local u="$1"

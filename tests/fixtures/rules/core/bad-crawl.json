@@ -1,0 +1,4852 @@
+{
+ "site": "corebad.example",
+ "seed": "https://corebad.example/",
+ "pages_crawled": 58,
+ "extract_schema": 3,
+ "extract_oids": [
+  "20261206T120000Z-b1fixture"
+ ],
+ "max_pages": 1000,
+ "stage_counters": {
+  "stage4.rows": 58
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "_doc": "Fixture: every Core / Redirects / Technical SEO rule fires (tests/test_rules_core.py BAD).",
+ "robots_attempts": [
+  {
+   "status": 503,
+   "at": "2026-12-06T12:00:00Z"
+  },
+  {
+   "status": 503,
+   "at": "2026-12-06T12:00:31Z"
+  },
+  {
+   "status": 200,
+   "at": "2026-12-06T12:01:02Z"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://corebad.example/",
+   "final_url": "https://corebad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/",
+   "canonical_all": [
+    "https://corebad.example/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /",
+   "title_outside_svg": "Title of /",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [
+    {
+     "href": "https://corebad.example/no-title",
+     "anchor": "/no-title",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/svg-title",
+     "anchor": "/svg-title",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/no-desc",
+     "anchor": "/no-desc",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/mixed",
+     "anchor": "/mixed",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/mixed/",
+     "anchor": "/mixed/",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/a",
+     "anchor": "/a",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/My_Page",
+     "anchor": "/My_Page",
+     "rel": ""
+    },
+    {
+     "href": "https://corebad.example/search",
+     "anchor": "/search",
+     "rel": ""
+    }
+   ],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [],
+   "amphtml": [],
+   "forms": [
+    {
+     "method": "",
+     "action": "/search",
+     "text_inputs": [
+      "q"
+     ]
+    }
+   ],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/a",
+   "final_url": "https://corebad.example/a",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/a",
+   "canonical_all": [
+    "https://corebad.example/a"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/a",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /a",
+   "title_outside_svg": "Title of /a",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/other",
+   "final_url": "https://corebad.example/other",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/other",
+   "canonical_all": [
+    "https://corebad.example/other"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/other",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /other",
+   "title_outside_svg": "Title of /other",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-title",
+   "final_url": "https://corebad.example/no-title",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/no-title",
+   "canonical_all": [
+    "https://corebad.example/no-title"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/no-title",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "",
+   "title_outside_svg": "",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/svg-title",
+   "final_url": "https://corebad.example/svg-title",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/svg-title",
+   "canonical_all": [
+    "https://corebad.example/svg-title"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/svg-title",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "icon",
+   "title_outside_svg": "",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-desc",
+   "final_url": "https://corebad.example/no-desc",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/no-desc",
+   "canonical_all": [
+    "https://corebad.example/no-desc"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/no-desc",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /no-desc",
+   "title_outside_svg": "Title of /no-desc",
+   "meta_description": "",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-canon",
+   "final_url": "https://corebad.example/no-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "",
+   "canonical_all": [],
+   "canonical_tags": [],
+   "title": "Title of /no-canon",
+   "title_outside_svg": "Title of /no-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-canon?ref=mail",
+   "final_url": "https://corebad.example/no-canon?ref=mail",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "",
+   "canonical_all": [],
+   "canonical_tags": [],
+   "title": "Title of /no-canon?ref=mail",
+   "title_outside_svg": "Title of /no-canon?ref=mail",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/empty-canon",
+   "final_url": "https://corebad.example/empty-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "",
+   "canonical_all": [
+    ""
+   ],
+   "canonical_tags": [
+    {
+     "href": "",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /empty-canon",
+   "title_outside_svg": "Title of /empty-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/rel-canon",
+   "final_url": "https://corebad.example/rel-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "/rel-canon",
+   "canonical_all": [
+    "/rel-canon"
+   ],
+   "canonical_tags": [
+    {
+     "href": "/rel-canon",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /rel-canon",
+   "title_outside_svg": "Title of /rel-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-viewport",
+   "final_url": "https://corebad.example/no-viewport",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/no-viewport",
+   "canonical_all": [
+    "https://corebad.example/no-viewport"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/no-viewport",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /no-viewport",
+   "title_outside_svg": "Title of /no-viewport",
+   "meta_description": "A page.",
+   "viewport": "",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-h1",
+   "final_url": "https://corebad.example/no-h1",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/no-h1",
+   "canonical_all": [
+    "https://corebad.example/no-h1"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/no-h1",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /no-h1",
+   "title_outside_svg": "Title of /no-h1",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": []
+   },
+   "heading_counts": {
+    "h1": 0
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/two-h1",
+   "final_url": "https://corebad.example/two-h1",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/two-h1",
+   "canonical_all": [
+    "https://corebad.example/two-h1"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/two-h1",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /two-h1",
+   "title_outside_svg": "Title of /two-h1",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "One",
+     "Two"
+    ]
+   },
+   "heading_counts": {
+    "h1": 2
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/hdr-same",
+   "final_url": "https://corebad.example/hdr-same",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/hdr-same",
+   "canonical_all": [
+    "https://corebad.example/hdr-same"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/hdr-same",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /hdr-same",
+   "title_outside_svg": "Title of /hdr-same",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [
+    "https://corebad.example/hdr-same"
+   ],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/hdr-conflict",
+   "final_url": "https://corebad.example/hdr-conflict",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/hdr-conflict",
+   "canonical_all": [
+    "https://corebad.example/hdr-conflict"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/hdr-conflict",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /hdr-conflict",
+   "title_outside_svg": "Title of /hdr-conflict",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [
+    "https://corebad.example/other"
+   ],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/nosnippet",
+   "final_url": "https://corebad.example/nosnippet",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "nosnippet",
+   "meta_robots_tag": "nosnippet",
+   "xrobots_headers": [],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "nosnippet"
+    }
+   ],
+   "canonical": "https://corebad.example/nosnippet",
+   "canonical_all": [
+    "https://corebad.example/nosnippet"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/nosnippet",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /nosnippet",
+   "title_outside_svg": "Title of /nosnippet",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/nofollow",
+   "final_url": "https://corebad.example/nofollow",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "nofollow",
+   "meta_robots_tag": "nofollow",
+   "xrobots_headers": [],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "nofollow"
+    }
+   ],
+   "canonical": "https://corebad.example/nofollow",
+   "canonical_all": [
+    "https://corebad.example/nofollow"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/nofollow",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /nofollow",
+   "title_outside_svg": "Title of /nofollow",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/dup-title-a",
+   "final_url": "https://corebad.example/dup-title-a",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/dup-title-a",
+   "canonical_all": [
+    "https://corebad.example/dup-title-a"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/dup-title-a",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Same Title",
+   "title_outside_svg": "Same Title",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/dup-title-b",
+   "final_url": "https://corebad.example/dup-title-b",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/dup-title-b",
+   "canonical_all": [
+    "https://corebad.example/dup-title-b"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/dup-title-b",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "same  title",
+   "title_outside_svg": "same  title",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/to-home",
+   "final_url": "https://corebad.example/to-home",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/",
+   "canonical_all": [
+    "https://corebad.example/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /to-home",
+   "title_outside_svg": "Title of /to-home",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/http-canon",
+   "final_url": "https://corebad.example/http-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "http://corebad.example/http-canon",
+   "canonical_all": [
+    "http://corebad.example/http-canon"
+   ],
+   "canonical_tags": [
+    {
+     "href": "http://corebad.example/http-canon",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /http-canon",
+   "title_outside_svg": "Title of /http-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/noidx-canon",
+   "final_url": "https://corebad.example/noidx-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "indexable": false,
+   "meta_robots": "noindex",
+   "meta_robots_tag": "noindex",
+   "xrobots_headers": [],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "noindex"
+    }
+   ],
+   "canonical": "https://corebad.example/a",
+   "canonical_all": [
+    "https://corebad.example/a"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/a",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /noidx-canon",
+   "title_outside_svg": "Title of /noidx-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/canon-body",
+   "final_url": "https://corebad.example/canon-body",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/canon-body",
+   "canonical_all": [
+    "https://corebad.example/canon-body"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/canon-body",
+     "in_head": false,
+     "extra": []
+    }
+   ],
+   "title": "Title of /canon-body",
+   "title_outside_svg": "Title of /canon-body",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/canon-attr",
+   "final_url": "https://corebad.example/canon-attr",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/canon-attr",
+   "canonical_all": [
+    "https://corebad.example/canon-attr"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/canon-attr",
+     "in_head": true,
+     "extra": [
+      "hreflang"
+     ]
+    }
+   ],
+   "title": "Title of /canon-attr",
+   "title_outside_svg": "Title of /canon-attr",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/two-canon",
+   "final_url": "https://corebad.example/two-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/two-canon",
+   "canonical_all": [
+    "https://corebad.example/two-canon",
+    "https://corebad.example/a"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/two-canon",
+     "in_head": true,
+     "extra": []
+    },
+    {
+     "href": "https://corebad.example/a",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /two-canon",
+   "title_outside_svg": "Title of /two-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/hdr-disagree",
+   "final_url": "https://corebad.example/hdr-disagree",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "index, follow nofollow",
+   "meta_robots_tag": "index, follow",
+   "xrobots_headers": [
+    "nofollow"
+   ],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "index, follow"
+    }
+   ],
+   "canonical": "https://corebad.example/hdr-disagree",
+   "canonical_all": [
+    "https://corebad.example/hdr-disagree"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/hdr-disagree",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /hdr-disagree",
+   "title_outside_svg": "Title of /hdr-disagree",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/hdr-noindex",
+   "final_url": "https://corebad.example/hdr-noindex",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "indexable": false,
+   "meta_robots": "index noindex",
+   "meta_robots_tag": "index",
+   "xrobots_headers": [
+    "noindex"
+   ],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "index"
+    }
+   ],
+   "canonical": "https://corebad.example/hdr-noindex",
+   "canonical_all": [
+    "https://corebad.example/hdr-noindex"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/hdr-noindex",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /hdr-noindex",
+   "title_outside_svg": "Title of /hdr-noindex",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/expired",
+   "final_url": "https://corebad.example/expired",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "unavailable_after: 2020-01-01",
+   "meta_robots_tag": "unavailable_after: 2020-01-01",
+   "xrobots_headers": [],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "unavailable_after: 2020-01-01"
+    }
+   ],
+   "canonical": "https://corebad.example/expired",
+   "canonical_all": [
+    "https://corebad.example/expired"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/expired",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /expired",
+   "title_outside_svg": "Title of /expired",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/noodp",
+   "final_url": "https://corebad.example/noodp",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "noodp",
+   "meta_robots_tag": "noodp",
+   "xrobots_headers": [],
+   "robots_meta_raw": [
+    {
+     "name": "robots",
+     "content": "noodp"
+    }
+   ],
+   "canonical": "https://corebad.example/noodp",
+   "canonical_all": [
+    "https://corebad.example/noodp"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/noodp",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /noodp",
+   "title_outside_svg": "Title of /noodp",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/frag-canon",
+   "final_url": "https://corebad.example/frag-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/frag-canon#top",
+   "canonical_all": [
+    "https://corebad.example/frag-canon#top"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/frag-canon#top",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /frag-canon",
+   "title_outside_svg": "Title of /frag-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/other-site-canon",
+   "final_url": "https://corebad.example/other-site-canon",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://elsewhere.example/x",
+   "canonical_all": [
+    "https://elsewhere.example/x"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://elsewhere.example/x",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /other-site-canon",
+   "title_outside_svg": "Title of /other-site-canon",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/meta-refresh",
+   "final_url": "https://corebad.example/meta-refresh",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/meta-refresh",
+   "canonical_all": [
+    "https://corebad.example/meta-refresh"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/meta-refresh",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /meta-refresh",
+   "title_outside_svg": "Title of /meta-refresh",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [
+    {
+     "name": "refresh",
+     "content": "0; url=https://corebad.example/a"
+    }
+   ],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/js-redir",
+   "final_url": "https://corebad.example/js-redir",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/js-redir",
+   "canonical_all": [
+    "https://corebad.example/js-redir"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/js-redir",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /js-redir",
+   "title_outside_svg": "Title of /js-redir",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [
+    "window.location.href = \"/a\""
+   ],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/refresh-hdr",
+   "final_url": "https://corebad.example/refresh-hdr",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/refresh-hdr",
+   "canonical_all": [
+    "https://corebad.example/refresh-hdr"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/refresh-hdr",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /refresh-hdr",
+   "title_outside_svg": "Title of /refresh-hdr",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": "0; url=/a",
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/loop",
+   "final_url": "https://corebad.example/loop",
+   "status": null,
+   "redirected": false,
+   "redirect_hops": null,
+   "content_type": "",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/loop",
+   "canonical_all": [
+    "https://corebad.example/loop"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/loop",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title_outside_svg": "Title of /loop",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": "too many redirects (3 hops)",
+   "non_html": true,
+   "loop_hops": [
+    {
+     "url": "https://corebad.example/loop",
+     "status": 301
+    },
+    {
+     "url": "https://corebad.example/loop2",
+     "status": 301
+    },
+    {
+     "url": "https://corebad.example/loop",
+     "status": 301
+    }
+   ]
+  },
+  {
+   "url": "https://corebad.example/temp",
+   "final_url": "https://corebad.example/a",
+   "status": 200,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://corebad.example/temp",
+     "status": 302
+    }
+   ],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/temp",
+   "canonical_all": [
+    "https://corebad.example/temp"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/temp",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /temp",
+   "title_outside_svg": "Title of /temp",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/redir-404",
+   "final_url": "https://corebad.example/gone",
+   "status": 404,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://corebad.example/redir-404",
+     "status": 301
+    }
+   ],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/redir-404",
+   "canonical_all": [
+    "https://corebad.example/redir-404"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/redir-404",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /redir-404",
+   "title_outside_svg": "Title of /redir-404",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/redir-403",
+   "final_url": "https://corebad.example/walled",
+   "status": 403,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://corebad.example/redir-403",
+     "status": 301
+    }
+   ],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/redir-403",
+   "canonical_all": [
+    "https://corebad.example/redir-403"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/redir-403",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /redir-403",
+   "title_outside_svg": "Title of /redir-403",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/mixed-res",
+   "final_url": "https://corebad.example/mixed-res",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/mixed-res",
+   "canonical_all": [
+    "https://corebad.example/mixed-res"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/mixed-res",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /mixed-res",
+   "title_outside_svg": "Title of /mixed-res",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [
+     "http://cdn.example/a.css"
+    ],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/http-img",
+   "final_url": "https://corebad.example/http-img",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/http-img",
+   "canonical_all": [
+    "https://corebad.example/http-img"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/http-img",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /http-img",
+   "title_outside_svg": "Title of /http-img",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": [
+     "http://cdn.example/a.jpg"
+    ]
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/Case-Page",
+   "final_url": "https://corebad.example/Case-Page",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/case-page",
+   "canonical_all": [
+    "https://corebad.example/case-page"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/case-page",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /Case-Page",
+   "title_outside_svg": "Title of /Case-Page",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/My_Page",
+   "final_url": "https://corebad.example/My_Page",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/My_Page",
+   "canonical_all": [
+    "https://corebad.example/My_Page"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/My_Page",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /My_Page",
+   "title_outside_svg": "Title of /My_Page",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/mixed",
+   "final_url": "https://corebad.example/mixed",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/mixed",
+   "canonical_all": [
+    "https://corebad.example/mixed"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/mixed",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /mixed",
+   "title_outside_svg": "Title of /mixed",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [
+    {
+     "href": "https://corebad.example/mixed/",
+     "anchor": "/mixed/",
+     "rel": ""
+    }
+   ],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://www.corebad.example/",
+   "final_url": "https://www.corebad.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://www.corebad.example/",
+   "canonical_all": [
+    "https://www.corebad.example/"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://www.corebad.example/",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /",
+   "title_outside_svg": "Title of /",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/missing",
+   "final_url": "https://corebad.example/missing",
+   "status": 404,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/missing",
+   "canonical_all": [
+    "https://corebad.example/missing"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/missing",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "404 Not Found",
+   "title_outside_svg": "404 Not Found",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 4,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/amp-src",
+   "final_url": "https://corebad.example/amp-src",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/amp-src",
+   "canonical_all": [
+    "https://corebad.example/amp-src"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/amp-src",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /amp-src",
+   "title_outside_svg": "Title of /amp-src",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [
+    "/amp-src/amp"
+   ],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/amp-src/amp",
+   "final_url": "https://corebad.example/amp-src/amp",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/amp-src/amp",
+   "canonical_all": [
+    "https://corebad.example/amp-src/amp"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/amp-src/amp",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /amp-src/amp",
+   "title_outside_svg": "Title of /amp-src/amp",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/soft",
+   "final_url": "https://corebad.example/soft",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/soft",
+   "canonical_all": [
+    "https://corebad.example/soft"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/soft",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Page Not Found | Core Bad",
+   "title_outside_svg": "Page Not Found | Core Bad",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 40,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/err500",
+   "final_url": "https://corebad.example/err500",
+   "status": 500,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/err500",
+   "canonical_all": [
+    "https://corebad.example/err500"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/err500",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /err500",
+   "title_outside_svg": "Title of /err500",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/err400",
+   "final_url": "https://corebad.example/err400",
+   "status": 400,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/err400",
+   "canonical_all": [
+    "https://corebad.example/err400"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/err400",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /err400",
+   "title_outside_svg": "Title of /err400",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/err410",
+   "final_url": "https://corebad.example/err410",
+   "status": 410,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/err410",
+   "canonical_all": [
+    "https://corebad.example/err410"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/err410",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /err410",
+   "title_outside_svg": "Title of /err410",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/err429",
+   "final_url": "https://corebad.example/err429",
+   "status": 429,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/err429",
+   "canonical_all": [
+    "https://corebad.example/err429"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/err429",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /err429",
+   "title_outside_svg": "Title of /err429",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/slow",
+   "final_url": "https://corebad.example/slow",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/slow",
+   "canonical_all": [
+    "https://corebad.example/slow"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/slow",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /slow",
+   "title_outside_svg": "Title of /slow",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 12000,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/slowish",
+   "final_url": "https://corebad.example/slowish",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/slowish",
+   "canonical_all": [
+    "https://corebad.example/slowish"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/slowish",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /slowish",
+   "title_outside_svg": "Title of /slowish",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 4200,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/plain",
+   "final_url": "https://corebad.example/plain",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/plain",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/plain",
+   "canonical_all": [
+    "https://corebad.example/plain"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/plain",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /plain",
+   "title_outside_svg": "Title of /plain",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/no-charset",
+   "final_url": "https://corebad.example/no-charset",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/no-charset",
+   "canonical_all": [
+    "https://corebad.example/no-charset"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/no-charset",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /no-charset",
+   "title_outside_svg": "Title of /no-charset",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/empty",
+   "final_url": "https://corebad.example/empty",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/empty",
+   "canonical_all": [
+    "https://corebad.example/empty"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/empty",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "",
+   "title_outside_svg": "",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": []
+   },
+   "heading_counts": {
+    "h1": 0
+   },
+   "word_count": 0,
+   "html_tag_inventory": {},
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 0,
+   "response_ms": 300,
+   "fetch_error": null
+  },
+  {
+   "url": "https://corebad.example/search?q=shoes",
+   "final_url": "https://corebad.example/search?q=shoes",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "xrobots_headers": [],
+   "robots_meta_raw": [],
+   "canonical": "https://corebad.example/search?q=shoes",
+   "canonical_all": [
+    "https://corebad.example/search?q=shoes"
+   ],
+   "canonical_tags": [
+    {
+     "href": "https://corebad.example/search?q=shoes",
+     "in_head": true,
+     "extra": []
+    }
+   ],
+   "title": "Title of /search?q=shoes",
+   "title_outside_svg": "Title of /search?q=shoes",
+   "meta_description": "A page.",
+   "viewport": "width=device-width, initial-scale=1",
+   "lang": "en",
+   "charset": "utf-8",
+   "headings": {
+    "h1": [
+     "Head"
+    ]
+   },
+   "heading_counts": {
+    "h1": 1
+   },
+   "word_count": 300,
+   "html_tag_inventory": {
+    "html": 1,
+    "head": 1,
+    "body": 1,
+    "title": 1,
+    "p": 3,
+    "a": 2
+   },
+   "jsonld_types": [],
+   "internal_links": [],
+   "external_links": [],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null,
+   "link_header_canonical": [],
+   "refresh_header": null,
+   "http_equiv": [],
+   "js_redirects": [],
+   "http_resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "icon_links": [
+    {
+     "rel": "icon",
+     "href": "/favicon.ico"
+    }
+   ],
+   "amphtml": [],
+   "forms": [],
+   "body_bytes": 5000,
+   "response_ms": 300,
+   "fetch_error": null
+  }
+ ]
+}

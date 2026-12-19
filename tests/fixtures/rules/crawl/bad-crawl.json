@@ -1,0 +1,995 @@
+{
+ "site": "bad.example",
+ "seed": "https://bad.example/",
+ "pages_crawled": 30,
+ "extract_schema": 2,
+ "extract_oids": [
+  "20261206T120000Z-fixture"
+ ],
+ "stage_counters": {
+  "stage4.rows": 30
+ },
+ "_doc": "Fixture: every Crawlability rule fires on this site (robots-bad.txt, sitemap-bad.xml, sitemap-bad-2.xml). Hand-made.",
+ "pages": [
+  {
+   "url": "https://bad.example/",
+   "final_url": "https://bad.example/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/",
+   "title": "T /",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [
+    {
+     "href": "https://bad.example/a",
+     "anchor": "/a",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/b",
+     "anchor": "/b",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/private/p",
+     "anchor": "/private/p",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/noidx-sm",
+     "anchor": "/noidx-sm",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/noidx-target",
+     "anchor": "/noidx-target",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/canon-away",
+     "anchor": "/canon-away",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/c1",
+     "anchor": "/c1",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/c2",
+     "anchor": "/c2",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/c3",
+     "anchor": "/c3",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/c4",
+     "anchor": "/c4",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/chain1",
+     "anchor": "/chain1",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/chain2",
+     "anchor": "/chain2",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/chain3",
+     "anchor": "/chain3",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/loop1",
+     "anchor": "/loop1",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/loop2",
+     "anchor": "/loop2",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/en/",
+     "anchor": "/en/",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/es/",
+     "anchor": "/es/",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/it/",
+     "anchor": "/it/",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/http-canon",
+     "anchor": "/http-canon",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/blog/page/3/",
+     "anchor": "/blog/page/3/",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/blog/page/4/",
+     "anchor": "/blog/page/4/",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/blog/?page=5",
+     "anchor": "/blog/?page=5",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/files/big.pdf",
+     "anchor": "/files/big.pdf",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/old",
+     "anchor": "/old",
+     "rel": ""
+    },
+    {
+     "href": "https://bad.example/gone",
+     "anchor": "/gone",
+     "rel": ""
+    }
+   ],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [
+     "https://bad.example/assets/site.css"
+    ],
+    "js": [
+     "https://bad.example/assets/js/app.js"
+    ],
+    "img": [
+     "https://bad.example/images/blocked/x.jpg",
+     "https://bad.example/images/ok.jpg"
+    ]
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/a",
+   "final_url": "https://bad.example/a",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/a",
+   "title": "T /a",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/a"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [
+    "2026-06-01T00:00:00Z"
+   ],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/b",
+   "final_url": "https://bad.example/b",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/b",
+   "title": "T /b",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/b"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/private/p",
+   "final_url": "https://bad.example/private/p",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/private/p",
+   "title": "T /private/p",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/private/p"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/noidx-sm",
+   "final_url": "https://bad.example/noidx-sm",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "meta_robots": "noindex, follow",
+   "canonical": "https://bad.example/noidx-sm",
+   "title": "T /noidx-sm",
+   "word_count": 300,
+   "jsonld_types": [
+    "Product"
+   ],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/noidx-sm"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/noidx-target",
+   "final_url": "https://bad.example/noidx-target",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "meta_robots": "noindex, follow",
+   "canonical": "https://bad.example/noidx-target",
+   "title": "T /noidx-target",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [
+    {
+     "href": "https://bad.example/iso1",
+     "anchor": "/iso1",
+     "rel": ""
+    }
+   ],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/noidx-target"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/iso1",
+   "final_url": "https://bad.example/iso1",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/iso1",
+   "title": "T /iso1",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/iso1"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/canon-away",
+   "final_url": "https://bad.example/canon-away",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/a",
+   "title": "T /canon-away",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/a"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/c1",
+   "final_url": "https://bad.example/c1",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/noidx-target",
+   "title": "T /c1",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/noidx-target"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/c2",
+   "final_url": "https://bad.example/c2",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/private/q",
+   "title": "T /c2",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/private/q"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/c3",
+   "final_url": "https://bad.example/c3",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/old",
+   "title": "T /c3",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/old"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/c4",
+   "final_url": "https://bad.example/c4",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/gone",
+   "title": "T /c4",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/gone"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/chain1",
+   "final_url": "https://bad.example/chain1",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/chain2",
+   "title": "T /chain1",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/chain2"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/chain2",
+   "final_url": "https://bad.example/chain2",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/chain3",
+   "title": "T /chain2",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/chain3"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/chain3",
+   "final_url": "https://bad.example/chain3",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/chain3",
+   "title": "T /chain3",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/chain3"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/loop1",
+   "final_url": "https://bad.example/loop1",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/loop2",
+   "title": "T /loop1",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/loop2"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/loop2",
+   "final_url": "https://bad.example/loop2",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/loop1",
+   "title": "T /loop2",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/loop1"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/http-canon",
+   "final_url": "https://bad.example/http-canon",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "http://bad.example/http-canon",
+   "title": "T /http-canon",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "http://bad.example/http-canon"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/blog/page/2/",
+   "final_url": "https://bad.example/blog/page/2/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "meta_robots": "noindex, follow",
+   "canonical": "https://bad.example/blog/",
+   "title": "T /blog/page/2/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/blog/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/blog/page/3/",
+   "final_url": "https://bad.example/blog/page/3/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/blog/page/3/",
+   "title": "T /blog/page/3/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/blog/page/3/"
+   ],
+   "rel_next": [
+    "http://[::1"
+   ],
+   "rel_prev": [
+    "/blog/page/3/"
+   ],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/blog/page/4/",
+   "final_url": "https://bad.example/blog/page/4/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/blog/page/4/",
+   "title": "T /blog/page/4/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/blog/page/4/"
+   ],
+   "rel_next": [
+    "/blog/page/5/"
+   ],
+   "rel_prev": [
+    "/blog/page/5/"
+   ],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/blog/?page=5",
+   "final_url": "https://bad.example/blog/?page=5",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/blog/?page=5",
+   "title": "T /blog/?page=5",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/blog/?page=5"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/en/",
+   "final_url": "https://bad.example/en/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/en/",
+   "title": "T /en/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/en/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [
+    {
+     "lang": "en",
+     "href": "/en/"
+    },
+    {
+     "lang": "es",
+     "href": "/es/"
+    },
+    {
+     "lang": "fr",
+     "href": "/fr-noidx/"
+    },
+    {
+     "lang": "de",
+     "href": "/private/de"
+    },
+    {
+     "lang": "x-default",
+     "href": "/en/"
+    }
+   ],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/es/",
+   "final_url": "https://bad.example/es/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/es/",
+   "title": "T /es/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/es/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [
+    {
+     "lang": "es",
+     "href": "/es/"
+    }
+   ],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/it/",
+   "final_url": "https://bad.example/it/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/it/",
+   "title": "T /it/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/it/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [
+    {
+     "lang": "it",
+     "href": "/es/"
+    },
+    {
+     "lang": "it",
+     "href": "/it/"
+    }
+   ],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/fr-noidx/",
+   "final_url": "https://bad.example/fr-noidx/",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": true,
+   "meta_robots": "noindex, follow",
+   "canonical": "https://bad.example/fr-noidx/",
+   "title": "T /fr-noidx/",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/fr-noidx/"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/orphan",
+   "final_url": "https://bad.example/orphan",
+   "status": 200,
+   "redirected": false,
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "meta_robots": "",
+   "canonical": "https://bad.example/orphan",
+   "title": "T /orphan",
+   "word_count": 300,
+   "jsonld_types": [],
+   "internal_links": [],
+   "robots_meta_raw": [],
+   "canonical_all": [
+    "https://bad.example/orphan"
+   ],
+   "rel_next": [],
+   "rel_prev": [],
+   "hreflang": [],
+   "jsonld_date_modified": [],
+   "resources": {
+    "css": [],
+    "js": [],
+    "img": []
+   },
+   "content_length": null
+  },
+  {
+   "url": "https://bad.example/old",
+   "final_url": "https://bad.example/new",
+   "status": 200,
+   "redirected": true,
+   "redirect_hops": [
+    {
+     "url": "https://bad.example/old",
+     "status": 301
+    }
+   ],
+   "content_type": "text/html",
+   "noindex": false,
+   "canonical": "https://bad.example/new",
+   "internal_links": []
+  },
+  {
+   "url": "https://bad.example/gone",
+   "final_url": "https://bad.example/gone",
+   "status": 404,
+   "redirected": false,
+   "content_type": "text/html",
+   "noindex": false,
+   "internal_links": []
+  },
+  {
+   "url": "https://bad.example/files/big.pdf",
+   "final_url": "https://bad.example/files/big.pdf",
+   "status": 200,
+   "redirected": false,
+   "content_type": "application/pdf",
+   "non_html": true,
+   "body_cut": "non_html",
+   "noindex": false,
+   "content_length": "20000000",
+   "internal_links": [],
+   "external_links": []
+  }
+ ]
+}

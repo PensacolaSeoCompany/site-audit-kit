@@ -2,7 +2,7 @@
 """Tests for the robots.txt matcher in crawl_transport.py and the polite stage-1 crawl in
 full-extract.py. Run: python3 tests/test_robots.py
 
-Why (owner safety requirement, 2026-10-14): the stage-1 crawl never read robots.txt, and the
+Why (2026-10-14): the stage-1 crawl never read robots.txt, and the
 crawler/ package's robots_parser.py uses Python's urllib.robotparser, which gets the five RFC 9309
 cases below wrong (it takes the FIRST matching rule, has no "*" or "$", and reads only the first
 group for an agent). Each RFC case also runs against urllib.robotparser as a control: the control
@@ -97,7 +97,7 @@ class Matcher(unittest.TestCase):
         missing = tx.robots_from_response(404, '', TOKEN)
         self.assertEqual(missing.state, 'missing')
         self.assertTrue(missing.allowed('/x'))
-        for st in (500, 503, None):
+        for st in (500, 503, 429, None):
             with self.subTest(status=st):
                 down = tx.robots_from_response(st, '', TOKEN)
                 self.assertEqual(down.state, 'unreachable')
@@ -109,7 +109,7 @@ class Matcher(unittest.TestCase):
 
 
 # ------------------------------------------------------------------ crawl integration
-ROBOTS = {'body': 'User-agent: *\nDisallow: /private/\nCrawl-delay: 1\n', 'status': 200}
+ROBOTS = {'body': 'User-agent: *\nDisallow: /private/\nCrawl-delay: 1\n', 'status': 200, 'first': []}   # first: answers before it
 HITS = []      # (time, path, user-agent)
 
 
@@ -124,17 +124,34 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def do_HEAD(self):
+        self.do_GET()
+
     def do_GET(self):
         HITS.append((time.monotonic(), self.path, self.headers.get('User-Agent', '')))
         if self.path == '/robots.txt':
+            st = ROBOTS['first'].pop(0) if ROBOTS['first'] else ROBOTS['status']
+            if st is None:                     # no answer at all
+                self.close_connection = True
+                return self.connection.close()
             b = ROBOTS['body'].encode()
-            self.send_response(ROBOTS['status'])
+            self.send_response(st)
             self.send_header('Content-Type', 'text/plain')
         elif self.path == '/sitemap.xml':
             locs = ''.join(f'<url><loc>http://127.0.0.1:{PORT}{p}</loc></url>' for p in ('/', '/a', '/b', '/private/secret'))
             b = f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{locs}</urlset>'.encode()
             self.send_response(200)
             self.send_header('Content-Type', 'application/xml')
+        elif self.path in ('/hop', '/to-sub'):     # redirects: to a forbidden page, through a page of another host
+            b = b''
+            self.send_response(302)
+            self.send_header('Location', '/private/secret' if self.path == '/hop' else f'http://localhost:{PORT}/private/x')
+        elif self.path == '/media':
+            b = (f'<!doctype html><html><head><title>M</title></head><body><img src="/private/i.png" alt="a">'
+                 f'<img src="/ok.png" alt="b"><a href="/hop">hop</a><a href="http://localhost:{PORT}/private/ext">e1</a>'
+                 f'<a href="http://localhost:{PORT}/ext-ok">e2</a></body></html>').encode()
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html')
         elif self.path in ('/', '/a', '/b', '/private/secret'):
             b = _page(['/a', '/b', '/private/secret'] if self.path == '/' else ['/']).encode()
             self.send_response(200)
@@ -169,15 +186,16 @@ def tearDownModule():
     SRV.server_close()
 
 
-def crawl(name, extra_env=None, args=()):
+def crawl(name, extra_env=None, args=(), path='/'):
     out = os.path.join(OUT, f'{name}.json')
     if os.path.exists(out):
         open(out, 'w').close()
     env = {k: v for k, v in os.environ.items() if not k.startswith('CRAWL_') and k.lower() not in ('http_proxy', 'https_proxy')}
     env['NO_PROXY'] = env['no_proxy'] = '127.0.0.1,localhost'
+    env['CRAWL_ROBOTS_RETRY_S'] = '0.2'          # 30 s on a real run
     env.update(extra_env or {})
     HITS.clear()
-    r = subprocess.run([PY, os.path.join(ROOT, 'full-extract.py'), f'http://127.0.0.1:{PORT}/', '--out', out, *args],
+    r = subprocess.run([PY, os.path.join(ROOT, 'full-extract.py'), f'http://127.0.0.1:{PORT}{path}', '--out', out, *args],
                        capture_output=True, text=True, env=env, stdin=subprocess.DEVNULL, timeout=180)
     d = {}
     if os.path.getsize(out):
@@ -188,7 +206,7 @@ def crawl(name, extra_env=None, args=()):
 
 class Crawl(unittest.TestCase):
     def setUp(self):
-        ROBOTS.update(body='User-agent: *\nDisallow: /private/\nCrawl-delay: 1\n', status=200)
+        ROBOTS.update(body='User-agent: *\nDisallow: /private/\nCrawl-delay: 1\n', status=200, first=[])
 
     def _check_polite(self, curl):
         r, d, hits = crawl('polite-curl' if curl else 'polite', {'CRAWL_CURL': '1'} if curl else None)
@@ -225,14 +243,81 @@ class Crawl(unittest.TestCase):
         self.assertTrue(gaps and min(gaps) >= 1.9, gaps)
         self.assertEqual(d['summary']['crawl_delay_s'], 2.0)
 
-    def test_robots_5xx_crawls_nothing(self):
-        ROBOTS['status'] = 503
-        r, d, hits = crawl('down', {'CRAWL_DELAY': '0'})
-        self.assertEqual([h[1] for h in hits], ['/robots.txt'], 'pages fetched although robots.txt failed')
-        self.assertEqual(d['pages'], [])
-        self.assertEqual(d['summary']['robots_txt'], 'unreachable')
-        self.assertTrue(d.get('partial'))
-        self.assertIn('robots.txt', r.stderr)
+    def test_robots_error_crawls_nothing_and_is_recorded(self):
+        """5xx, 429 or no answer on every try: three requests for robots.txt, no page, exit 4, and a complete
+        record, so a rule can report the robots.txt error."""
+        import crawl_io
+        for st in (503, 429, None):
+            with self.subTest(status=st):
+                ROBOTS.update(status=st, first=[])
+                r, d, hits = crawl(f'down-{st}', {'CRAWL_DELAY': '0'})
+                self.assertEqual(r.returncode, 4, r.stderr[-1500:])
+                self.assertEqual([h[1] for h in hits], ['/robots.txt'] * 3, 'pages fetched although robots.txt failed')
+                self.assertEqual(d['pages'], [])
+                self.assertEqual(d['summary']['robots_txt'], 'unreachable')
+                self.assertTrue(d.get('partial'))
+                self.assertEqual([a['status'] for a in d['robots_attempts']], [st] * 3)
+                self.assertRegex(d['robots_attempts'][0]['at'], r'^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$')
+                self.assertEqual(d['robots_txt']['status'], st)
+                self.assertEqual(d['extract_schema'], 9)
+                self.assertIn('robots.txt', r.stderr)
+                self.assertEqual(crawl_io.load_crawl(os.path.join(OUT, f'down-{st}.json')), d)   # both files, same crawl
+
+    def test_robots_is_asked_again_only_after_an_error(self):
+        ROBOTS.update(first=[503, 429])
+        r, d, hits = crawl('blip', {'CRAWL_DELAY': '0'})
+        self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+        self.assertEqual([a['status'] for a in d['robots_attempts']], [503, 429, 200])
+        self.assertEqual([h[1] for h in hits][:3], ['/robots.txt'] * 3)
+        self.assertEqual(len([h for h in hits if h[1] == '/robots.txt']), 3)
+        self.assertEqual(d['robots_txt']['status'], 200)
+        self.assertNotIn('/private/secret', [h[1] for h in hits])       # the third answer's rules are the ones obeyed
+        r, d, hits = crawl('healthy', {'CRAWL_DELAY': '0'})
+        self.assertEqual([a['status'] for a in d['robots_attempts']], [200])
+        with open(os.path.join(ROOT, 'full-extract.py')) as f:
+            self.assertIn('os.environ.get("CRAWL_ROBOTS_RETRY_S", 30)', f.read())
+
+    def test_redirects_images_and_external_links_obey_robots(self):
+        """/hop redirects to a forbidden page; one image and one external address are forbidden too (localhost is
+        another host with the same robots.txt). None may be requested, and none may read as broken."""
+        ROBOTS['body'] = 'User-agent: *\nDisallow: /private/\n'
+        for curl in (False, True):
+            with self.subTest(curl=curl):
+                r, d, hits = crawl(f'extras-{curl}', dict({'CRAWL_DELAY': '0'}, **({'CRAWL_CURL': '1'} if curl else {})),
+                                   ('--check-external', '--check-images', '5'), path='/media')
+                self.assertEqual(r.returncode, 0, r.stderr[-2000:])
+                paths = [h[1] for h in hits]
+                self.assertIn('/hop', paths)
+                self.assertIn('/ok.png', paths)
+                self.assertIn('/ext-ok', paths)
+                self.assertEqual([p for p in paths if p.startswith('/private')], [])
+                self.assertEqual([ua for _, _, ua in hits if not ua.startswith('GrokBot-SiteAudit')], [])
+                self.assertNotIn('/hop', [p['url'].split(str(PORT))[1] for p in d['pages']])
+                dis = {x['url'].split(str(PORT))[1]: x for x in d['robots_disallowed']}
+                self.assertIsNone(dis['/hop']['status'])
+                self.assertTrue(dis['/hop']['redirects_to'].endswith('/private/secret'))
+                ic = d['image_checks']
+                self.assertEqual([x['url'].split(str(PORT))[1] for x in ic['checked']], ['/ok.png'])
+                self.assertEqual([x.split(str(PORT))[1] for x in ic['robots_disallowed']], ['/private/i.png'])
+                ext = {x['url'].split(str(PORT))[1]: x for x in d['external_links']}
+                self.assertEqual((ext['/private/ext']['status'], ext['/private/ext']['note']), (None, 'robots-disallowed'))
+                self.assertEqual(ext['/ext-ok']['status'], 404)
+                self.assertIs(d['external_checked'], True)
+
+    def test_request_follows_redirects_only_where_robots_allows(self):
+        ROBOTS['body'] = 'User-agent: *\nDisallow: /private/\n'
+        code = ("import sys,json; sys.path.insert(0, %r); import crawl_transport as tx; "
+                "r=tx.request(sys.argv[1], follow=True); c=tx.status_check(sys.argv[2]); "
+                "print(json.dumps([r['status'], r['robots_disallowed'], r['final_url'], c['verdict'], c['robots_disallowed']]))" % ROOT)
+        env = {k: v for k, v in os.environ.items() if not k.startswith('CRAWL_')}
+        env.update(NO_PROXY='127.0.0.1,localhost', no_proxy='127.0.0.1,localhost', CRAWL_DELAY='0')
+        for extra in ({}, {'CRAWL_CURL': '1'}):
+            HITS.clear()
+            r = subprocess.run([PY, '-c', code, f'http://127.0.0.1:{PORT}/to-sub', f'http://127.0.0.1:{PORT}/private/secret'],
+                               capture_output=True, text=True, env=dict(env, **extra), timeout=60)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(json.loads(r.stdout), [None, True, f'http://localhost:{PORT}/private/x', 'unknown', True])
+            self.assertEqual([h[1] for h in HITS], ['/robots.txt', '/to-sub', '/robots.txt'])
 
     def test_robots_404_allows_all(self):
         ROBOTS.update(status=404, body='')
@@ -249,7 +334,7 @@ class Crawl(unittest.TestCase):
 
 # ------------------------------------------------------------------ every tool: bot UA + robots
 class ToolsUseBotUA(unittest.TestCase):
-    """Owner rule 2026-10-14: every request any kit tool sends to the audited site carries the
+    """Every request any kit tool sends to the audited site carries the
     GrokBot-SiteAudit user agent, is paced, and skips robots-disallowed URLs. The fixture server
     records the User-Agent of every hit; /private/ is disallowed and must never be requested."""
     W = os.path.join(OUT, 'tools')
@@ -270,7 +355,7 @@ class ToolsUseBotUA(unittest.TestCase):
                        'robots_disallowed': [{'url': U('/private/secret'), 'status': None, 'note': 'robots-disallowed'}]}, f)
 
     def setUp(self):
-        ROBOTS.update(body='User-agent: *\nDisallow: /private/\n', status=200)
+        ROBOTS.update(body='User-agent: *\nDisallow: /private/\n', status=200, first=[])
 
     def run_tool(self, args, name, cwd=None, extra_env=None):
         env = {k: v for k, v in os.environ.items() if not k.startswith(('CRAWL_', 'SERP')) and k.lower() not in ('http_proxy', 'https_proxy')}

@@ -1,0 +1,8 @@
+<!doctype html><html><head><title>Scroll sticky</title><style>body{margin:0}header{position:sticky;top:0;height:120px;background:#eee}header.small{height:50px}.block{height:900px;border-bottom:1px solid #ccc}#top{display:none}#top.on{display:block}</style></head>
+<body><header id="hd"><a href="/">Home</a> <a href="/contact">Contact</a></header><h1>Scroll sticky</h1><p>Words written in the HTML of this tall page for the test.</p><div class="block"><p>Block one of the page with its own words.</p></div><div class="block"><p>Block two of the page with its own words.</p></div><div class="block"><p>Block three of the page with its own words.</p></div><div class="block"><p>Block four of the page with its own words.</p></div><div class="block"><p>Block five of the page with its own words.</p></div><a id="top" href="#hd">Back to top</a>
+<script>
+window.addEventListener("scroll", function () {
+  document.getElementById("hd").classList.toggle("small", window.scrollY > 50);
+  document.getElementById("top").classList.toggle("on", window.scrollY > 400);
+});
+</script></body></html>

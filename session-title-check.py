@@ -11,26 +11,33 @@ Per hop it records: URL before, how it navigated, URL after, document.title read
 EARLY vs LATE distinguishes "never updates" from "updates late".
 
 Usage: $PY session-title-check.py <plan.json> <out.json>     (PY = the kit's .venv python)
-Chrome: env CHROME_BIN, else google-chrome / google-chrome-stable / chromium / chromium-browser on PATH.
+Chrome: CHROME_BIN, else the kit's recorded or local Chrome, else one on PATH (kit_env.py).
 The throwaway Chrome profile lives under $KIT_WORK (default <kit>/work) and is removed at the end.
 plan.json = {"start": "<url>", "hops": [ {...}, ... ], "label": "..."}
-Read-only: GET/HEAD only. It clicks ANCHORS (<a href>) and uses history back/forward; a "click"
+READ-ONLY: GET/HEAD only. It clicks ANCHORS (<a href>) and uses history back/forward; a "click"
 selector that is not an <a href> (a button, a submit, a form control) is refused, so no form is
 submitted and nothing is POSTed. It never types into a field or logs in.
+Polite (crawl_transport.py): the browser sends the kit's user agent; the start page and every link's address are
+checked against robots.txt first (a forbidden link is not clicked, its hop says refused) and wait their turn.
 hop kinds: {"click": "<css selector of an <a href>>"} | {"click_text": "<substring of link text>"}
-           | {"back": true} | {"forward": true}
+           | {"click_href": "<substring of an href>"} | {"back": true} | {"forward": true}
 """
 import json, os, re, subprocess, sys, time, socket, shutil, tempfile
 import websocket  # websocket-client
 import urllib.request
 
-KIT_HOME = os.path.dirname(os.path.abspath(__file__))
-KIT_WORK = os.environ.get("KIT_WORK") or os.path.join(KIT_HOME, "work")
-CHROME = os.environ.get("CHROME_BIN") or next(
-    (p for p in (shutil.which(n) for n in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser")) if p),
-    None)
-UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-      "Chrome/146.0.0.0 Safari/537.36")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kit_env
+import crawl_transport as _tx   # polite layer: bot user agent, pacing, robots.txt
+import browser_guard            # what a page may open and send in the browser
+
+KIT_WORK = str(kit_env.KIT_WORK)
+CHROME = kit_env.chrome_bin()
+UA = _tx.UA
+# Chrome's own debugging address on this machine: no proxy, no pacing, no robots.txt
+_LOCAL = urllib.request.OpenerDirector()
+for _h in (urllib.request.HTTPHandler(), urllib.request.HTTPErrorProcessor(), urllib.request.HTTPDefaultErrorHandler()):
+    _LOCAL.add_handler(_h)
 
 
 def free_port():
@@ -41,6 +48,25 @@ class CDP:
     def __init__(self, ws_url):
         self.ws = websocket.create_connection(ws_url, timeout=45, max_size=100 * 1024 * 1024)
         self.i = 0
+        self.guard = None              # browser_guard.Guard of the session (robots.txt, read-only)
+        self.main = None               # the page's own frame
+        self.refused = []              # addresses robots.txt forbids that a redirect or a script led to: never opened
+
+    def watch(self, url):
+        self.guard = browser_guard.Guard(url)
+        self.main = self.send("Page.getFrameTree")["frameTree"]["frame"]["id"]
+        for method, params in browser_guard.WATCH[:-1]:     # without the last: frames in other processes are left alone
+            self.send(method, params)
+
+    def decide(self, p):
+        q = p.get("request") or {}
+        no = self.guard.decide(q.get("url") or "", q.get("method"), p.get("resourceType"), p.get("frameId") == self.main)
+        if no == "robots" and self.guard.refused:
+            self.refused.append(self.guard.refused)
+        self.guard.refused = None
+        self.i += 1
+        self.ws.send(json.dumps({"id": self.i, "method": "Fetch.failRequest" if no else "Fetch.continueRequest",
+                                 "params": {"requestId": p.get("requestId"), **({"errorReason": "Aborted"} if no else {})}}))
 
     def send(self, method, params=None, timeout=45):
         self.i += 1
@@ -52,6 +78,9 @@ class CDP:
             try:
                 msg = json.loads(self.ws.recv())
             except websocket.WebSocketTimeoutException:
+                continue
+            if msg.get("method") == "Fetch.requestPaused":
+                self.decide(msg.get("params") or {})
                 continue
             if msg.get("id") == mid:
                 if "error" in msg:
@@ -108,9 +137,44 @@ def settle(c, extra=0.0):
         time.sleep(extra)
 
 
+# how each click hop finds its link: a JavaScript expression -> the <a href> element, or null / undefined
+FIND = {
+    "click": "document.querySelector(%s)",
+    "click_text": "[...document.querySelectorAll('a[href]')].find(a => "
+                  "(a.textContent || '').trim().toLowerCase().includes(%s.toLowerCase()))",
+    "click_href": "[...document.querySelectorAll('a[href]')].find(a => (a.getAttribute('href') || '').includes(%s))",
+}
+
+
+def click(c, kind, value):
+    """Click the link a hop names -> {found, href} (or refused with the reason). Two steps: read the link's address,
+    ask robots.txt, then click (browser_guard makes the page load wait its turn)."""
+    find = FIND[kind] % json.dumps(value)
+    got = c.ev("(()=>{const e=" + find + ";"
+               "if(!e)return {found:false,sample:[...document.querySelectorAll('a[href]')].slice(0,40)"
+               ".map(a=>(a.textContent||'').trim().slice(0,40)+' -> '+a.getAttribute('href'))};"
+               "if(e.tagName!=='A'||!e.hasAttribute('href'))return {found:false,refused:'not an <a href> (read-only: links only)'};"
+               "return {found:true,href:e.getAttribute('href'),to:e.href};})()")
+    if not isinstance(got, dict) or not got.get("found"):
+        return got
+    to = got.pop("to", "") or ""
+    if to.startswith(("http://", "https://")):
+        if not _tx.allowed(to):
+            return {"found": True, "href": got["href"], "refused": "robots.txt disallows this address; not clicked"}
+    c.ev("(()=>{const e=" + find + ";if(e){e.scrollIntoView();e.click();}})()")
+    return got
+
+
 def main():
     plan = json.load(open(sys.argv[1]))
     outpath = sys.argv[2]
+    try:
+        _tx.before_request(plan["start"])
+    except _tx.RobotsDisallowed:
+        json.dump({"meta": {"label": plan.get("label"), "start": plan["start"], "status": "not_measured",
+                            "why": "robots.txt disallows the start page; not opened"}, "rows": []},
+                  open(outpath, "w"), indent=2)
+        sys.exit(f"NOT MEASURED: robots.txt disallows {plan['start']}")
     port = free_port()
     if not CHROME:
         sys.exit("FATAL: no Chrome found. Install google-chrome or chromium, or set CHROME_BIN.")
@@ -126,7 +190,7 @@ def main():
     ws_url = None
     for _ in range(80):
         try:
-            j = json.load(urllib.request.urlopen(f"http://127.0.0.1:{port}/json/list", timeout=2))
+            j = json.load(_LOCAL.open(f"http://127.0.0.1:{port}/json/list", timeout=2))
             pages = [t for t in j if t["type"] == "page"]
             if pages:
                 ws_url = pages[0]["webSocketDebuggerUrl"]
@@ -144,6 +208,7 @@ def main():
             "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     try:
         c.send("Page.enable"); c.send("Runtime.enable"); c.send("Network.enable")
+        c.watch(plan["start"])
         # HOP 0 — the only goto in the whole session.
         c.send("Page.navigate", {"url": plan["start"]}, timeout=60)
         settle(c)
@@ -157,35 +222,10 @@ def main():
             before = probe(c)
             how = None
             ok = None
-            if "click" in hop:
-                how = f"click css: {hop['click']}"
-                ok = c.ev(
-                    "(()=>{const e=document.querySelector(%s);"
-                    "if(!e)return {found:false};"
-                    "if(e.tagName!=='A'||!e.hasAttribute('href'))return {found:false,refused:'not an <a href> (read-only: links only)'};"
-                    "const h=e.getAttribute('href');"
-                    "e.scrollIntoView();e.click();return {found:true,href:h};})()"
-                    % json.dumps(hop["click"]))
-            elif "click_text" in hop:
-                how = f"click text~: {hop['click_text']}"
-                ok = c.ev(
-                    "(()=>{const t=%s.toLowerCase();"
-                    "const as=[...document.querySelectorAll('a[href]')];"
-                    "const e=as.find(a=>(a.textContent||'').trim().toLowerCase().includes(t));"
-                    "if(!e)return {found:false,sample:as.slice(0,40).map(a=>a.textContent.trim().slice(0,40))};"
-                    "const h=e.getAttribute('href');e.scrollIntoView();e.click();"
-                    "return {found:true,href:h};})()"
-                    % json.dumps(hop["click_text"]))
-            elif "click_href" in hop:
-                how = f"click href~: {hop['click_href']}"
-                ok = c.ev(
-                    "(()=>{const t=%s;"
-                    "const as=[...document.querySelectorAll('a[href]')];"
-                    "const e=as.find(a=>(a.getAttribute('href')||'').includes(t));"
-                    "if(!e)return {found:false,sample:as.slice(0,60).map(a=>a.getAttribute('href'))};"
-                    "const h=e.getAttribute('href');e.scrollIntoView();e.click();"
-                    "return {found:true,href:h};})()"
-                    % json.dumps(hop["click_href"]))
+            kind = next((k for k in FIND if k in hop), None)
+            if kind:
+                how = f"{kind}: {hop[kind]}"
+                ok = click(c, kind, hop[kind])
             elif hop.get("back"):
                 how = "history.back()"
                 c.ev("history.back()")
@@ -215,7 +255,10 @@ def main():
         except Exception:
             proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
+        _tx.mark(plan["start"])
 
+    if c.refused:
+        meta["robots_refused"] = sorted(set(c.refused))
     json.dump({"meta": meta, "rows": rows}, open(outpath, "w"), indent=2)
     print(f"WROTE {outpath} ({len(rows)} hops)")
 

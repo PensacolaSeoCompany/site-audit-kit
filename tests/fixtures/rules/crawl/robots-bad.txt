@@ -1,0 +1,7 @@
+# bad.example: every crawlability rule that reads robots.txt fires on this file
+User-agent: *
+Disallow: /$
+Disallow: /private/
+Disallow: /assets/js/
+Disallow: /images/blocked/
+Crawl-delay: 30

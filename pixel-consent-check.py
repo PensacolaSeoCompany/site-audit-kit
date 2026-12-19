@@ -26,6 +26,7 @@ import json, os, re, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit_env
 import crawl_transport as _tx   # polite layer: bot UA, pacing, robots.txt
+import browser_guard            # what a page may open and send in the browser
 
 CHROME = kit_env.chrome_bin(required=True)
 SETTLE_MS = 5000          # after cold networkidle — GTM-loaded tags fire late
@@ -50,6 +51,7 @@ TRACKING_HOSTS = [
 
 JS = r"""
 const puppeteer = %(pp)s;
+const { guardPage } = require(%(guard)s);   // robots.txt on every navigation, nothing sent (browser_guard.py)
 (async () => {
   const url = process.argv[2];
   const browser = await puppeteer.launch({
@@ -57,9 +59,11 @@ const puppeteer = %(pp)s;
     headless: 'new',
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'],
   });
+  let guard = null;
   try {
     const page = await browser.newPage();
-    await page.setUserAgent(%(ua)s);   // the kit's bot UA (owner safety rule 2026-10-14)
+    guard = await guardPage(page, url);
+    await page.setUserAgent(%(ua)s);   // the kit's bot UA (2026-10-14)
     const reqs = [];
     let phase = 'cold';
     page.on('request', r => reqs.push({url: r.url(), type: r.resourceType(), phase}));
@@ -67,9 +71,10 @@ const puppeteer = %(pp)s;
     // networkidle2 never settles on long-polling chat widgets (a client site 2026-08-02: timed out
     // twice on a healthy 879ms page) — fall back to domcontentloaded + fixed settle
     try {
-      await page.goto(url, {waitUntil: 'networkidle2', timeout: 45000});
+      await guard.load(() => page.goto(url, {waitUntil: 'networkidle2', timeout: 45000}));
     } catch (e) {
-      await page.goto(url, {waitUntil: 'domcontentloaded', timeout: 45000});
+      guard.check();               // a forbidden page is not tried again
+      await guard.load(() => page.goto(url, {waitUntil: 'domcontentloaded', timeout: 45000}));
       await new Promise(r => setTimeout(r, 12000));
     }
     await new Promise(r => setTimeout(r, %(settle)d));
@@ -92,18 +97,18 @@ const puppeteer = %(pp)s;
       challenge: /captcha|challenge|checking your browser|just a moment|security checkpoint/i
                  .test((document.body && document.body.innerText || '').slice(0, 3000))
     }));
+    guard.check();
     console.log(JSON.stringify({reqs, docState}));
   } finally {
     await browser.close();
+    if (guard) await guard.done();
   }
 })().catch(e => { console.error('PUPPETEER-ERROR: ' + e.message); process.exit(3); });
-""" % {"ua": json.dumps(_tx.UA), "pp": kit_env.puppeteer_require_js(), "chrome": json.dumps(CHROME), "settle": SETTLE_MS, "settle2": SETTLE2_MS}
+""" % {"ua": json.dumps(_tx.UA), "pp": kit_env.puppeteer_require_js(), "chrome": json.dumps(CHROME), "guard": json.dumps(str(kit_env.KIT_HOME / "browser-guard.js")), "settle": SETTLE_MS, "settle2": SETTLE2_MS}
 
 
 def check(url):
-    try:
-        _tx.before_request(url)      # robots.txt + pacing for the page itself
-    except _tx.RobotsDisallowed:
+    if not _tx.allowed(url):
         print("   SKIPPED — robots.txt disallows this URL; not loaded (not measured)")
         return None
     tmpdir = kit_env.KIT_WORK / "tmp"
@@ -112,9 +117,15 @@ def check(url):
         f.write(JS)
         js_path = f.name
     try:
-        out = subprocess.run(["node", js_path, url], capture_output=True, text=True, timeout=120)
+        out, guard = browser_guard.run_node(["node", js_path, url], url, timeout=120)
+    except subprocess.TimeoutExpired:
+        print("   ⚠️ load failed: no answer in 120 s")
+        return None
     finally:
         os.unlink(js_path)
+    if guard.refused:
+        print(f"   SKIPPED — {guard.why()}, where this page leads; not measured")
+        return None
     if out.returncode != 0 or not out.stdout.strip():
         print(f"   ⚠️ load failed: {(out.stderr or 'no output').strip()[:300]}")
         return None

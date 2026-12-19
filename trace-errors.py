@@ -18,7 +18,9 @@ Usage: python3 trace-errors.py $KIT_WORK/crawl/<slug>-full.json [--all]   (--all
 """
 import json, os, sys, urllib.parse, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from crawl_transport import is_real_page   # sources must be real pages, not admin-ajax etc. (2026-10-14)
+from crawl_transport import is_page_source   # 2026-10-14: admin-ajax rows are not pages
+from crawl_transport import is_cf_email_protection   # 2026-10-15: never a broken link
+from crawl_io import load_crawl   # plain or .gz crawl (2026-10-15)
 
 def norm(u):
     p = urllib.parse.urlparse(u)
@@ -29,12 +31,12 @@ def main():
     ap.add_argument('crawl')
     ap.add_argument('--all', action='store_true', help='include 3xx redirects too')
     a = ap.parse_args()
-    P = json.load(open(a.crawl)).get('pages', [])
+    P = load_crawl(a.crawl).get('pages', [])
 
     # index every internal link -> list of source pages
     src_of = {}
     for p in P:
-        if not is_real_page(p.get('url'), p.get('content_type')):
+        if not is_page_source(p.get('url'), p.get('content_type')):
             continue
         for l in (p.get('internal_links') or []):
             href = l if isinstance(l, str) else l.get('href', '')
@@ -48,7 +50,9 @@ def main():
         if a.all and 300 <= st < 400: return True
         return st in (401, 403, 404, 410) or (500 <= st < 600)
 
-    errs = [p for p in P if bad(p.get('status'))]
+    # Cloudflare /cdn-cgi/l/email-protection: a working mailto: once JS runs; a crawler reads 404.
+    # Never a broken link (2026-10-15).
+    errs = [p for p in P if bad(p.get('status')) and not is_cf_email_protection(p.get('url'))]
     if not errs:
         print("No non-200 errors in this crawl.")
         return

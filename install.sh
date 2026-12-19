@@ -232,6 +232,7 @@ lockver(){ "$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['packag
 row puppeteer-core "$(lockver puppeteer-core) (lock)" bash -c "cd '$KIT_HOME' && node -e \"require('puppeteer-core'); const p=require('path'), f=require('fs'); let d=p.dirname(require.resolve('puppeteer-core')); while(!f.existsSync(p.join(d,'package.json'))||JSON.parse(f.readFileSync(p.join(d,'package.json'))).name!=='puppeteer-core') d=p.dirname(d); console.log(JSON.parse(f.readFileSync(p.join(d,'package.json'))).version+' at '+d)\""
 LH="$KIT_HOME/node_modules/.bin/lighthouse"; [ -x "$LH" ] || LH=$(command -v lighthouse 2>"$SINK" || echo lighthouse)
 row lighthouse "$(lockver lighthouse) (lock)" "$LH" --version
+row axe-core "$(lockver axe-core) (lock)" "$PY" -c "import json,os,sys; d=sys.argv[1]; assert os.path.isfile(d+'/axe.min.js'), d+'/axe.min.js missing: accessibility checks would be NOT MEASURED'; print(json.load(open(d+'/package.json'))['version'])" "$KIT_HOME/node_modules/axe-core"
 if [ -z "${CHROME_BIN:-}" ] && [ -s "$KIT_WORK/chrome-bin" ]; then CHROME_BIN=$(head -1 "$KIT_WORK/chrome-bin"); fi
 CB="${CHROME_BIN:-$(find_chrome || echo none)}"
 chrome_row(){ [ -x "$CB" ] || { echo "none found; run ./install.sh"; return 1; }

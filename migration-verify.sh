@@ -21,7 +21,7 @@ TMPD=$(mktemp -d "$KIT_WORK/tmp.XXXXXX"); SINK="$TMPD/sink"   # scratch under wo
 trap 'rm -rf "$TMPD"' EXIT
 D="${1:?usage: migration-verify.sh <domain> [--host www|apex] [--sitemap path] [--retired path] [--url-map file]}"
 shift
-UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36'
+UA="$CRAWL_UA"   # the kit says who it is (kit-paths.sh); CRAWL_UA is your own override
 HOST=""; SITEMAP=""; RETIRED=""; MAP=""
 while [ $# -gt 0 ]; do
   case "$1" in

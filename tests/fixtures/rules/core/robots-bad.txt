@@ -1,0 +1,8 @@
+Disallow: /before-any-group
+User-agent: *
+Dissallow: /typo-google-reads
+Disalllow: /typo-google-skips
+noindex: /private/
+Foo: bar
+this line has no colon
+Sitemap: /sitemap.xml

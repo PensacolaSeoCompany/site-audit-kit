@@ -46,7 +46,7 @@ Pass SVC and DEEP when you call `run-full-audit.sh` directly. Without them the r
 ## 1. Look at the site before the crawl (2 minutes)
 
     mkdir -p "$KIT_WORK/cases/$SLUG" && cd "$KIT_WORK/cases/$SLUG"
-    UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36"
+    UA="GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)"   # say who you are, as the crawl does
     for u in https://www.example.com/ https://example.com/ http://www.example.com/; do curl -4 -s -o probe-body.txt -A "$UA" -w "$u %{http_code} %{redirect_url} %{size_download}\n" "$u"; done
     curl -4 -sI -A "$UA" "$URL" | grep -iE '^server|x-powered|cf-ray|x-vercel|x-shopify|link:'
     curl -4 -sL --compressed -A "$UA" "$URL" -o evidence-home-raw-$(date +%F).html; wc -c evidence-home-raw-*.html
@@ -57,7 +57,7 @@ Read the result:
 - **Canonical host.** The three probes show which host answers 200 and where the others redirect. Use the host that answers 200 as URL.
 - **CSR or not.** `div id="root"` (or an empty app mount point) with a home page under about 5 KB = a client-rendered (CSR) site. Plan step 3. One case: a 2,270-byte home page from an app builder.
 - **Bot wall.** A 403, 429 or a 202 captcha page on the plain probe means the crawl will be blocked from this machine. Plan `CRAWL_PROXY` (step 2) or accept a "could not check" report.
-- **Crawl-delay** in robots.txt: the crawl honours a delay only when `CRAWL_PROXY` is set (`CRAWL_DELAY`, default 3 s with a proxy). Note it; see Known gaps.
+- **Crawl-delay** in robots.txt: the crawl waits the longer of that and `CRAWL_DELAY` (default 1 s) between requests.
 - A hosted site builder often returns 429 to part of a fast crawl; the paced curl fallback usually recovers it (one case: 21 of 63 rows blocked, 62 real pages after the fallback).
 - Two different street addresses or phone numbers (schema vs footer) are a finding already; note them.
 
@@ -70,7 +70,7 @@ Read the result:
 - `--name`: display name in the report (default: the domain).
 - `--csr`: the site is client-rendered; continue on a thin raw crawl (sets `CSR=1`).
 - `--proxy`: route the site crawl through this proxy (sets `CRAWL_PROXY`).
-- Env: `AUDIT_TIMEOUT` (seconds, default 1800) caps the whole run.
+- Env: `AUDIT_TIMEOUT` (seconds, default 2700) caps the whole run.
 - Writes `$KIT_HOME/reports/<domain>/`: `site-audit.html`, `report.md`, `report.pdf`, `findings.json`, `linkmap.html` (if built) and `run.log`. It replaces its own outputs from an earlier run of the same domain.
 - Exit: 0 ok, 2 bad args, 3 preflight (install missing: run `./install.sh`), 4 crawl failed, 5 report failed.
 - It ends with an `AUDIT SUMMARY`: pages, findings by severity, outputs, a `NOT MEASURED` list and rules-file warnings.
@@ -95,7 +95,7 @@ Running it unattended from an agent shell: run it as a supervised background tas
 
 Run time: about 10 to 25 minutes for a site of a few hundred pages, most of it Lighthouse and the crawl.
 
-Bot-walled site (403/429/202 on every request from this machine): set `CRAWL_PROXY` (and `CRAWL_UA`; `CRAWL_DELAY=3` and `CRAWL_CONCURRENCY=2` are the defaults with a proxy), and consider `SKIP_PERF=1` if Lighthouse cannot load the page from this machine. Export the same `CRAWL_PROXY` and `CRAWL_UA` for every later rebuild and for `verify-audit.py`, or their live re-checks test a captcha page. Never point a general proxy variable at the search lookups (kit rule 5).
+Bot-walled site (403/429/202 on every request from this machine): set `CRAWL_PROXY` (`CRAWL_DELAY=3` and `CRAWL_CONCURRENCY=2` are the defaults with a proxy), and consider `SKIP_PERF=1` if Lighthouse cannot load the page from this machine. The user agent stays the kit's own; `CRAWL_UA` is your explicit override. Export the same `CRAWL_PROXY` and `CRAWL_UA` for every later rebuild and for `verify-audit.py`, or their live re-checks test a captcha page. Never point a general proxy variable at the search lookups (kit rule 5).
 
 ### What to read when it finishes
 
@@ -237,7 +237,7 @@ Usage lines:
 
        cd "$KIT_HOME" && bash run-queue.sh add "example-com|https://example.com/|Example Co|" "example-org|https://www.example.org/|Example Org|CSR"
 
-   Flags: `CSR` (client-rendered; sets `CSR=1`), `PROXY` (bot-walled; needs `CRAWL_PROXY` in the env or `config.env`; the lane sets a Safari UA, `CRAWL_DELAY=3`, `CRAWL_CONCURRENCY=2` unless already set). A slug must be letters, digits, `.`, `_`, `-`; the URL must start with `http://` or `https://`. A new site during a batch is one more `add`.
+   Flags: `CSR` (client-rendered; sets `CSR=1`), `PROXY` (bot-walled; needs `CRAWL_PROXY` in the env or `config.env`; the lane sets `CRAWL_DELAY=3`, `CRAWL_CONCURRENCY=2` unless already set). A slug must be letters, digits, `.`, `_`, `-`; the URL must start with `http://` or `https://`. A new site during a batch is one more `add`.
 2. Start the workers as a supervised background task (they run in the foreground of that task):
 
        bash run-queue.sh work            # 1 worker by default; "work 2" or QUEUE_WORKERS=2 for two (max 2)
@@ -283,7 +283,6 @@ Tests: `$PY tests/test_queue.py` (a fake audit command, no network, output under
 
 ## Known gaps (not fixed in code)
 
-- **Crawl-delay without a proxy.** robots.txt `Crawl-delay` is not read; `CRAWL_DELAY` reaches the crawler only when `CRAWL_PROXY` is set (and in the curl fallback, which uses a fixed 2 s). A site that asks for a delay does not get it on a direct crawl.
 - **CSR rendering is manual.** With `CSR=1` the run skips checks 3, 4, 23 and 25 and says so, but nothing renders every route and recounts; step 3 is by hand.
 - **No Google profile, reviews or rank data.** The kit audits the website only.
 - **Title-word matching in the builder.** Findings are matched by title words, not an id (docs/03, Card 17).

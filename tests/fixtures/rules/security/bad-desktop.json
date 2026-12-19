@@ -1,0 +1,168 @@
+{
+ "summary_of": "lighthouse",
+ "lighthouseVersion": "12.8.2",
+ "requestedUrl": "https://securitybad.example/",
+ "finalDisplayedUrl": "https://securitybad.example/",
+ "fetchTime": "2026-12-06T12:40:00.000Z",
+ "categories": {
+  "performance": {
+   "score": 0.99
+  }
+ },
+ "audits": {
+  "largest-contentful-paint": {
+   "numericValue": 1200,
+   "displayValue": "1.2 s"
+  },
+  "first-contentful-paint": {
+   "numericValue": 800,
+   "displayValue": "0.8 s"
+  },
+  "cumulative-layout-shift": {
+   "numericValue": 0.01,
+   "displayValue": "0.01"
+  },
+  "total-blocking-time": {
+   "numericValue": 100,
+   "displayValue": "100 ms"
+  }
+ },
+ "rule_audits": {
+  "server-response-time": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 200,
+   "disp": "Root document took 200 ms",
+   "n": 1,
+   "top": []
+  },
+  "lcp-lazy-loaded": {
+   "score": null,
+   "mode": "notApplicable",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "prioritize-lcp-image": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "font-display": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "render-blocking-resources": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "unused-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "unused-css-rules": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "uses-long-cache-ttl": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "uses-text-compression": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "unminified-css": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "unminified-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "legacy-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "duplicated-javascript": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "efficient-animated-content": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "uses-optimized-images": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "modern-image-formats": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  },
+  "uses-rel-preconnect": {
+   "score": 1,
+   "mode": "metricSavings",
+   "num": 0,
+   "disp": "",
+   "n": 0,
+   "top": []
+  }
+ }
+}

@@ -8,14 +8,16 @@
 #   --proxy  route the site crawl through this proxy (sets CRAWL_PROXY)
 # Polite, read-only defaults (raise them only by setting the env yourself):
 #   CRAWL_MAXP=500 pages, CRAWL_CONCURRENCY=2, CRAWL_DELAY=1 (s), CRAWL_UA=GrokBot-SiteAudit, robots.txt obeyed.
-# Env: AUDIT_TIMEOUT (seconds, default 1800) caps the whole run; KIT_HOME, KIT_WORK, PY, NODE,
+# Env: AUDIT_TIMEOUT (seconds, default 2700) caps the whole run; KIT_HOME, KIT_WORK, PY, NODE,
 #      CHROME_BIN (see kit-paths.sh). Run ./install.sh first.
 #
 # Writes $REPORTS_DIR/<domain>/ (default ./reports/<domain>/, domain = host without www.):
 #   site-audit.html  report.md  report.pdf  findings.json  linkmap.html (if built)  run.log
+#   <slug>-site-audit-raw.json.gz (big crawls only: the crawl data the report links)
 # When anything failed or was skipped, report.md starts with "# PARTIAL REPORT: <reason>" and says
 # PARTIAL in its summary block; a failed run still writes that report.md (never a fake complete one).
-# Exit: 0 complete, 2 bad args, 3 preflight (install missing), 4 crawl failed, 5 report failed,
+# Exit: 0 complete, 2 bad args, 3 preflight (install missing), 4 crawl failed: no page was read (site down, blocked,
+#       or its robots.txt failed on every try or keeps this audit out; the reason says which), 5 report failed,
 #       6 partial report written (something was blocked, skipped or timed out; see the reasons).
 # No publish gate on this path: nothing here is verified by a person.
 set -u
@@ -50,11 +52,11 @@ HOST=${URL#*://}; HOST=${HOST%%/*}; HOST=${HOST%%:*}; HOST=$(echo "$HOST" | tr '
 DOMAIN=${HOST#www.}
 SLUG=$(echo "$DOMAIN" | tr -c 'a-z0-9\n' '-')
 [ -n "$NAME" ] || NAME="$DOMAIN"
-AUDIT_TIMEOUT="${AUDIT_TIMEOUT:-1800}"
+AUDIT_TIMEOUT="${AUDIT_TIMEOUT:-2700}"
 [[ "$AUDIT_TIMEOUT" =~ ^[0-9]+$ ]] || { echo "AUDIT_TIMEOUT must be whole seconds"; exit 2; }
 # polite defaults; a user who wants more sets the env explicitly
 export CRAWL_MAXP="${CRAWL_MAXP:-500}" CRAWL_CONCURRENCY="${CRAWL_CONCURRENCY:-2}" CRAWL_DELAY="${CRAWL_DELAY:-1}"
-export CRAWL_UA="${CRAWL_UA:-GrokBot-SiteAudit}" CRAWL_ROBOTS="${CRAWL_ROBOTS:-obey}"
+export CRAWL_UA="${CRAWL_UA:-GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)}" CRAWL_ROBOTS="${CRAWL_ROBOTS:-obey}"
 for _n in CRAWL_MAXP CRAWL_CONCURRENCY; do [[ "${!_n}" =~ ^[0-9]+$ ]] || { echo "$_n must be a whole number"; exit 2; }; done
 
 # ── paths + tools ──────────────────────────────────────────────────────────────────────────
@@ -78,8 +80,10 @@ for d in "$OUT" "$KIT_WORK" "$CRAWL_DIR" "$CASES_DIR"; do
 done
 LOG="$OUT/run.log"; SINK="$KIT_WORK/.audit-sink"
 # This tool's own outputs from an earlier run are replaced, never mixed with this run's.
-rm -f "$OUT"/{site-audit.html,report.md,report.pdf,findings.json,linkmap.html}
+rm -f "$OUT"/{site-audit.html,report.md,report.pdf,findings.json,linkmap.html,"$SLUG"-site-audit-raw.json.gz}
 
+# the findings file of THIS run (a crawl that got no page can still have one: a robots.txt that blocks Google)
+side_fresh(){ [ -n "${START:-}" ] && [ -s "$CRAWL_DIR/$SLUG-findings.json" ] && [ "$CRAWL_DIR/$SLUG-findings.json" -nt "$START" ]; }
 # A failed run still leaves a report.md that says, on its first line, that it is partial and why.
 stub(){ # stub <exit code> <reason>
   { echo "# PARTIAL REPORT: $2"; echo
@@ -87,9 +91,17 @@ stub(){ # stub <exit code> <reason>
     echo "> - Site: $URL"
     echo "> - Reason: $2"
     echo "> - Exit code: $1"
+    [ -n "${RULES_WHY:-}" ] && echo "> - Rule catalog: $RULES_WHY"
     echo "> - Run log: run.log (same folder)"
+    if side_fresh; then "$PY" -c '
+import json, sys
+fs = [f for f in json.load(open(sys.argv[1], encoding="utf-8")).get("findings") or [] if f.get("source") == "rules.json"]
+if fs: print("\n## What we could still see")
+for f in fs: print("\n### [%s] %s\n\n%s" % (f["severity"].upper(), f["title"], f.get("detail") or ""))
+' "$CRAWL_DIR/$SLUG-findings.json" 2>"$SINK"; fi
     echo; echo "## About this report"; echo; echo "$DISCLAIMER" | sed 's/^/- /'
   } > "$OUT/report.md"
+  side_fresh && cp "$CRAWL_DIR/$SLUG-findings.json" "$OUT/findings.json"
   [ -s "$OUT/findings.json" ] || printf '{"partial": true, "reason": %s, "findings": []}\n' \
     "$("$PY" -c 'import json,sys; print(json.dumps(sys.argv[1]))' "$2" 2>"$SINK" || echo '"see report.md"')" > "$OUT/findings.json"
   echo
@@ -128,14 +140,17 @@ RC=$?
 echo "# run-full-audit.sh exit $RC" >> "$LOG"
 TIMED_OUT=0; { [ "$RC" -eq 124 ] || [ "$RC" -eq 137 ]; } && TIMED_OUT=1
 fresh(){ [ -s "$1" ] && [ "$1" -nt "$START" ]; }
+# the crawl may be one JSON file or linked page rows; crawl_io.py says which file holds it
+JF="$(cd "$KIT_HOME" && "$PY" -c 'import crawl_io,sys; print(crawl_io.resolve(sys.argv[1]))' "$J" 2>"$SINK")"; [ -n "$JF" ] || JF="$J"
 left(){ local l=$(( AUDIT_TIMEOUT - ($(date +%s) - T0) )); [ "$l" -lt 120 ] && l=120; echo "$l"; }
 
 # ── crawl (exit 4) ─────────────────────────────────────────────────────────────────────────
 # A crawl with no page that answered 200 measured nothing (down host, refused port, blocked).
-read PAGES OK200 FIRST <<< "$("$PY" -c "
-import json,sys; p=json.load(open(sys.argv[1])).get('pages') or []
+read PAGES OK200 FIRST <<< "$(cd "$KIT_HOME" && "$PY" -c "
+import crawl_io,sys; p=crawl_io.load_crawl(sys.argv[1]).get('pages') or []
 print(len(p), sum(1 for x in p if x.get('status')==200), (p[0].get('status') if p else None))" "$J" 2>"$SINK" || echo 0 0 none)"
-if ! fresh "$J" || [ "${PAGES:-0}" -eq 0 ] || [ "${OK200:-0}" -eq 0 ]; then
+NA=""; fresh "$JF" && NA="$("$PY" "$KIT_HOME/audit-lib/not_audited.py" "$J" 2>"$SINK")"
+if ! fresh "$JF" || [ "${PAGES:-0}" -eq 0 ] || [ "${OK200:-0}" -eq 0 ] || [ -n "$NA" ]; then
   # A preflight refusal (disk floor, missing tool) is not a site problem: say the real reason first.
   PRE_WHY="$(grep -m1 -oE 'FATAL preflight: .*' "$LOG" 2>"$SINK" || true)"
   if [ -n "$PRE_WHY" ]; then
@@ -145,8 +160,15 @@ if ! fresh "$J" || [ "${PAGES:-0}" -eq 0 ] || [ "${OK200:-0}" -eq 0 ]; then
   fi
   WHY="the crawl got no working page: ${PAGES:-0} address(es) tried, ${OK200:-0} answered 200, first answer ${FIRST:-none}"
   case "${FIRST:-}" in 401|403|406|429) WHY="$WHY (the site refused our crawler: bot block, captcha or login)";; 0|None|none) WHY="$WHY (no answer: site down or unreachable)";; esac
+  # no page could be read: the audit's own outcome, said as such (never as a finding)
+  HEAD="CRAWL FAILED"
+  if [ -n "$NA" ]; then
+    WHY="$NA"; HEAD="CRAWL FAILED, SITE NOT AUDITED"
+    fresh "$CASE/rules.json" && RULES_WHY="$("$PY" -c 'import json,sys; print(json.load(open(sys.argv[1])).get("why") or "")' "$CASE/rules.json" 2>"$SINK")"
+  fi
   [ "$TIMED_OUT" = 1 ] && WHY="$WHY; the run hit the time limit (AUDIT_TIMEOUT=${AUDIT_TIMEOUT}s)"
-  echo "CRAWL FAILED: $WHY. Log lines:"
+  echo "$HEAD: $WHY. Log lines:"
+  [ -n "${RULES_WHY:-}" ] && echo "  | rule catalog: $RULES_WHY"
   { grep -E "FATAL|crawled|quality|BLOCKED|fallback|TINY" "$LOG" || tail -15 "$LOG"; } | head -15 | sed 's/^/  | /'
   stub 4 "$WHY"
 fi
@@ -160,6 +182,9 @@ if ! fresh "$CASE/site-audit.html"; then
 fi
 fresh "$CASE/site-audit.html" || { echo "REPORT FAILED: site-audit.html was not built (see $LOG)"; stub 5 "the HTML report could not be built"; }
 cp "$CASE/site-audit.html" "$OUT/site-audit.html"
+# a big crawl: the report links its raw data as <slug>-site-audit-raw.json.gz; put that file beside the page
+"$PY" "$KIT_HOME/audit-lib/crawl_export.py" "$CASE/site-audit.html" "$J" "$SLUG" "$OUT" >> "$LOG" 2>&1 \
+  || echo "WARN: the crawl data download could not be written (see $LOG)"
 
 # report.md comes from the builder's Markdown output; summary.py adds the verdict and the disclaimer.
 MDSRC="$CASE/report.md"

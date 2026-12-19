@@ -1,0 +1,14 @@
+=== standing audit checks — site host: big-sitemap.example ===
+
+1. CANONICAL TARGET DOMAIN
+   ok — all canonicals stay on-domain
+
+13. SITEMAP INTEGRITY
+   sitemap URLs: 428  ·  hosts in sitemap: {'big-sitemap.example': 428}
+   🚩 2 sitemap URL(s) do NOT load for a visitor (verified live just now) — the sitemap submits broken addresses to Google:
+     https://big-sitemap.example/p1  -> HTTP 404
+     https://big-sitemap.example/p2  -> HTTP 404
+      Remove them from the sitemap, or restore the pages.
+
+14. THIN / MASS-DUPLICATE URL PREFIXES (index bloat)
+   ok

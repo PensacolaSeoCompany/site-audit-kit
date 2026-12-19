@@ -1,0 +1,9 @@
+<!doctype html><html><head><title>Slow page</title></head>
+<body><h1>Slow page</h1><p>Words written in the HTML of this page for the slow image test.</p>
+<img src="/slow.png" alt="slow image">
+<div id="o"></div>
+<script>
+function add(ms) { setTimeout(function () { var d = document.createElement('p');
+  d.innerHTML = 'word' + ms + ' <a href="/t' + ms + '">t' + ms + '</a>'; document.getElementById('o').appendChild(d); }, ms); }
+[3000, 6000].forEach(add);
+</script></body></html>

@@ -6,7 +6,7 @@ the summary printed at the end of a run.
 
 A run is PARTIAL when anything was skipped, refused, cut short or failed: the pipeline exit code
 (noted by audit.sh), a "SKIPPED" step in the completion gate, the sidecar keys "partial" and
-"not_measured", addresses the site refused (401/403/406/429, no answer) or that robots.txt keeps us
+"not_measured" (entries marked "minor" are listed only), addresses the site refused (401/403/406/429, no answer) or that robots.txt keeps us
 from, a partial crawl, performance results missing from the report. A PARTIAL report.md starts with
 "# PARTIAL REPORT: <reason>" and its summary block says PARTIAL. Env DISCLAIMER is appended to report.md.
 Writes <out-dir>/report.md, may add a PARTIAL banner to <out-dir>/site-audit.html, writes the verdict file.
@@ -16,6 +16,9 @@ import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import crawl_io  # the crawl is one JSON file, .gz or linked page rows
 
 J, OUT, LOG, OPF, NOTES, RULES, MDSRC, VERDICT = sys.argv[1:9]
 DISCLAIMER = os.environ.get("DISCLAIMER", "").strip()
@@ -29,7 +32,10 @@ def load(path, default):
         return default
 
 
-d = load(J, {})
+try:
+    d = crawl_io.load_crawl(J)
+except Exception:
+    d = {}
 pages = d.get("pages") or []
 ok200 = sum(1 for p in pages if p.get("status") == 200)
 side = load(os.path.join(OUT, "findings.json"), {})
@@ -54,11 +60,13 @@ p = side.get("partial")
 if p:
     reasons.append(p if isinstance(p, str) else (p.get("reason") if isinstance(p, dict) and p.get("reason")
                                                  else "the pipeline marked this run partial"))
+minor = 0   # entries marked "minor": listed, but they do not make the run PARTIAL
 for x in side.get("not_measured") or []:
+    minor += bool(isinstance(x, dict) and x.get("minor"))
     t = (f"{x.get('what') or x.get('step')}: {x.get('why', '')}".rstrip(": ") if isinstance(x, dict) else str(x))
     not_measured.append(t)
-if not_measured:
-    reasons.append(f"{len(not_measured)} part(s) not measured")
+if len(not_measured) > minor:
+    reasons.append(f"{len(not_measured) - minor} part(s) not measured")
 if d.get("partial"):
     reasons.append("the crawl is a partial sample (it hit its time limit)")
 refused = [x for x in pages if x.get("status") in (None, 0, 401, 403, 406, 429)]

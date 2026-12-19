@@ -111,8 +111,9 @@ findings and again at the bottom), `CTA_TEL` (adds a phone button), `CTA_TEL_TXT
 | `findings` (array) | the sidecar findings. A bare top-level array is also accepted. |
 | `perf_note` (string) | printed under the perf table. Shows only if at least one perf JSON was found. |
 | `suppress_builder` (array of strings) | each entry is a case-insensitive substring of an AUTO finding title (section 4). Matching auto findings are dropped, and BCR prints `suppressed N builder finding(s) by sidecar suppress_builder: ...` to stderr. Use it when a verifier proves an auto finding false for this site. |
-| `not_measured` (array of `{step, what, why}`) | steps the run skipped. BCR shows them first under "What we could not check" (`what` in bold, then `why`). `publish-run.sh` refuses an INCOMPLETE run unless every SKIPPED gate key is listed here by `step`. |
-| `could_not_check` | written by C2F; not read by BCR. |
+| `not_measured` (array of `{step, what, why}`) | steps the run skipped. BCR shows them first under "What we could not check" (`what` in bold, then `why`). An entry with `"minor": true` is listed but does not make the report PARTIAL. `publish-run.sh` refuses an INCOMPLETE run unless every SKIPPED gate key is listed here by `step`. |
+| `could_not_check` | addresses the site refused to show us; listed under "What we could not check". |
+| `site` | `site_type` and `canonical_host` with their basis (`site_identity.py`). Not printed in the report. |
 
 ### 2.2 Per finding
 
@@ -272,7 +273,7 @@ Not auto findings:
 
 Every rebuild contacts the live site. Both probes run `curl -4 -s -L --compressed -m 25` with the
 crawl's UA, discard the body and keep only the status code. `CRAWL_PROXY` and `CRAWL_UA` are honoured
-(default UA: Chrome 131). Calls are synchronous (`execFileSync`, 40 s timeout).
+(default: the kit's user agent). Calls are synchronous (`execFileSync`, 40 s timeout).
 
 ### 5.1 Probe 1: transient statuses at the source (`_TRANSIENT_ST`)
 
@@ -322,10 +323,15 @@ crawl's UA, discard the body and keep only the status code. `CRAWL_PROXY` and `C
 
 ### 5.5 Other build side effects
 
-- HTML mode: if the crawl has more than 60 pages or more than 2,000,000 bytes, BCR writes
-  `<output basename>-raw.json` next to the output HTML and links it from the Raw tab instead of
-  inlining it (inlining a big crawl froze the browser). Rebuilding to a new output name leaves a new
-  raw JSON beside it.
+- HTML mode: if the crawl has more than 60 pages or more than 2,000,000 bytes, the Raw tab links
+  `<slug>-site-audit-raw.json.gz` instead of inlining the data (inlining a big crawl froze the browser). BCR writes no
+  such file: it stamps the crawl file's name and sha256 in the page, and `audit-lib/crawl_export.py` (called by
+  `audit.sh` and `publish-run.sh`) writes it beside the page from exactly that crawl, or refuses.
+- The crawl is read the way `crawl_io.py` reads it: `<slug>-full.json`, a `.gz` of it, or the page rows named by
+  `<slug>/crawls.jsonl`.
+- `rules.json` beside the output page becomes the "Technical checklist" (client rules only; Accessibility in its own
+  table). In Markdown only the rules that found something are listed, under the counts. A `rules.json` made from another
+  crawl is not shown, and BCR says so on stderr.
 - BCR overwrites any existing file at the output path.
 - Markdown mode (`.md` output): same findings, walk-through text, "What we could not check", errors
   and the perf table, no Raw tab. Crawled text is escaped or put in backticks so it cannot become

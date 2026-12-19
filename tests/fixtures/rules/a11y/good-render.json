@@ -1,0 +1,1141 @@
+{
+ "schema": "render.v1",
+ "tool": "render-check.py",
+ "seed": "https://a11ygood.example/",
+ "generated": "2026-12-06T12:20:00Z",
+ "complete": true,
+ "transport": {
+  "crawl_proxy": false,
+  "chrome_direct": false
+ },
+ "phone": {
+  "max": 10,
+  "budget_s": 240.0,
+  "used_s": 12.0,
+  "done": 4,
+  "stopped": null
+ },
+ "pages": [
+  {
+   "url": "https://a11ygood.example/",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 2.0,
+   "raw": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": []
+   },
+   "desktop": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    }
+   },
+   "phone": {
+    "title": "Page /",
+    "description": "About /",
+    "has_description": true,
+    "h1": [
+     "Heading /"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 2000,
+    "small_chars": 0,
+    "overlays": [],
+    "axe": {
+     "engine": "axe-core 4.12.1",
+     "s": 0.4,
+     "violations": [
+      {
+       "id": "image-alt",
+       "impact": "critical",
+       "wcag": [
+        "wcag2a"
+       ],
+       "bp": false,
+       "exp": false,
+       "n": 2,
+       "sel": [
+        "div.image-alt-a",
+        "div.image-alt-b"
+       ]
+      },
+      {
+       "id": "document-title",
+       "impact": "serious",
+       "wcag": [
+        "wcag2a"
+       ],
+       "bp": false,
+       "exp": false,
+       "n": 2,
+       "sel": [
+        "div.document-title-a",
+        "div.document-title-b"
+       ]
+      },
+      {
+       "id": "heading-order",
+       "impact": "moderate",
+       "wcag": [],
+       "bp": true,
+       "exp": false,
+       "n": 2,
+       "sel": [
+        "div.heading-order-a",
+        "div.heading-order-b"
+       ]
+      },
+      {
+       "id": "page-has-heading-one",
+       "impact": "moderate",
+       "wcag": [],
+       "bp": true,
+       "exp": false,
+       "n": 2,
+       "sel": [
+        "div.page-has-heading-one-a",
+        "div.page-has-heading-one-b"
+       ]
+      },
+      {
+       "id": "meta-viewport",
+       "impact": "moderate",
+       "wcag": [
+        "wcag2aa"
+       ],
+       "bp": false,
+       "exp": false,
+       "n": 2,
+       "sel": [
+        "div.meta-viewport-a",
+        "div.meta-viewport-b"
+       ]
+      },
+      {
+       "id": "html-has-lang",
+       "impact": "serious",
+       "wcag": [
+        "wcag2a"
+       ],
+       "bp": false,
+       "exp": false,
+       "n": 2,
+       "sel": [
+        "div.html-has-lang-a",
+        "div.html-has-lang-b"
+       ]
+      }
+     ],
+     "incomplete": [
+      {
+       "id": "color-contrast",
+       "impact": "serious",
+       "sel": [
+        "x.color-contrast"
+       ]
+      }
+     ],
+     "passed": [
+      "accesskeys",
+      "area-alt",
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-braille-equivalent",
+      "aria-command-name",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-hidden-focus",
+      "aria-input-field-name",
+      "aria-meter-name",
+      "aria-progressbar-name",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-required-children",
+      "aria-required-parent",
+      "aria-roledescription",
+      "aria-roles",
+      "aria-tab-name",
+      "aria-text",
+      "aria-toggle-field-name",
+      "aria-tooltip-name",
+      "aria-treeitem-name",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
+      "audio-caption",
+      "autocomplete-valid",
+      "avoid-inline-spacing",
+      "blink",
+      "button-name",
+      "bypass",
+      "color-contrast-enhanced",
+      "css-orientation-lock",
+      "definition-list",
+      "dlitem",
+      "duplicate-id",
+      "duplicate-id-active",
+      "duplicate-id-aria",
+      "empty-heading",
+      "empty-table-header",
+      "focus-order-semantics",
+      "form-field-multiple-labels",
+      "frame-focusable-content",
+      "frame-title",
+      "frame-title-unique",
+      "hidden-content",
+      "html-lang-valid",
+      "html-xml-lang-mismatch",
+      "identical-links-same-purpose",
+      "image-redundant-alt",
+      "input-button-name",
+      "input-image-alt",
+      "label",
+      "label-content-name-mismatch",
+      "label-title-only",
+      "landmark-banner-is-top-level",
+      "landmark-complementary-is-top-level",
+      "landmark-contentinfo-is-top-level",
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-banner",
+      "landmark-no-duplicate-contentinfo",
+      "landmark-no-duplicate-main",
+      "landmark-one-main",
+      "landmark-unique",
+      "link-in-text-block",
+      "link-name",
+      "list",
+      "listitem",
+      "marquee",
+      "meta-refresh",
+      "meta-refresh-no-exceptions",
+      "meta-viewport-large",
+      "nested-interactive",
+      "no-autoplay-audio",
+      "object-alt",
+      "p-as-heading",
+      "presentation-role-conflict",
+      "region",
+      "role-img-alt",
+      "scope-attr-valid",
+      "scrollable-region-focusable",
+      "select-name",
+      "server-side-image-map",
+      "skip-link",
+      "summary-name",
+      "svg-img-alt",
+      "tabindex",
+      "table-duplicate-name",
+      "table-fake-caption",
+      "target-size",
+      "td-has-header",
+      "td-headers-attr",
+      "th-has-data-cells",
+      "valid-lang",
+      "video-caption"
+     ],
+     "inapplicable": []
+    },
+    "a11y": {
+     "landmarks": {
+      "main": 1,
+      "banner": 1,
+      "nav": 1,
+      "nav_unlabelled": 0,
+      "contentinfo": 1
+     },
+     "skip": {
+      "found": true,
+      "href": "#main",
+      "first": [
+       "#main",
+       "/",
+       "/about"
+      ]
+     },
+     "focus": {
+      "sheets": 2,
+      "unreadable": 0,
+      "removed": 0,
+      "replaced": 0,
+      "sel": []
+     },
+     "autocomplete": {
+      "n": 0,
+      "missing": 0,
+      "sel": []
+     }
+    }
+   }
+  },
+  {
+   "url": "https://a11ygood.example/about",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 2.0,
+   "raw": {
+    "title": "Page /about",
+    "description": "About /about",
+    "has_description": true,
+    "h1": [
+     "Heading /about"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/about",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": []
+   },
+   "desktop": {
+    "title": "Page /about",
+    "description": "About /about",
+    "has_description": true,
+    "h1": [
+     "Heading /about"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/about",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/about",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    }
+   },
+   "phone": {
+    "title": "Page /about",
+    "description": "About /about",
+    "has_description": true,
+    "h1": [
+     "Heading /about"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/about",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/about",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 2000,
+    "small_chars": 0,
+    "overlays": [],
+    "axe": {
+     "engine": "axe-core 4.12.1",
+     "s": 0.4,
+     "violations": [],
+     "incomplete": [],
+     "passed": [
+      "accesskeys",
+      "area-alt",
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-braille-equivalent",
+      "aria-command-name",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-hidden-focus",
+      "aria-input-field-name",
+      "aria-meter-name",
+      "aria-progressbar-name",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-required-children",
+      "aria-required-parent",
+      "aria-roledescription",
+      "aria-roles",
+      "aria-tab-name",
+      "aria-text",
+      "aria-toggle-field-name",
+      "aria-tooltip-name",
+      "aria-treeitem-name",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
+      "audio-caption",
+      "autocomplete-valid",
+      "avoid-inline-spacing",
+      "blink",
+      "button-name",
+      "bypass",
+      "color-contrast",
+      "color-contrast-enhanced",
+      "css-orientation-lock",
+      "definition-list",
+      "dlitem",
+      "document-title",
+      "duplicate-id",
+      "duplicate-id-active",
+      "duplicate-id-aria",
+      "empty-heading",
+      "empty-table-header",
+      "focus-order-semantics",
+      "form-field-multiple-labels",
+      "frame-focusable-content",
+      "frame-title",
+      "frame-title-unique",
+      "heading-order",
+      "hidden-content",
+      "html-has-lang",
+      "html-lang-valid",
+      "html-xml-lang-mismatch",
+      "identical-links-same-purpose",
+      "image-alt",
+      "image-redundant-alt",
+      "input-button-name",
+      "input-image-alt",
+      "label",
+      "label-content-name-mismatch",
+      "label-title-only",
+      "landmark-banner-is-top-level",
+      "landmark-complementary-is-top-level",
+      "landmark-contentinfo-is-top-level",
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-banner",
+      "landmark-no-duplicate-contentinfo",
+      "landmark-no-duplicate-main",
+      "landmark-one-main",
+      "landmark-unique",
+      "link-in-text-block",
+      "link-name",
+      "list",
+      "listitem",
+      "marquee",
+      "meta-refresh",
+      "meta-refresh-no-exceptions",
+      "meta-viewport",
+      "meta-viewport-large",
+      "nested-interactive",
+      "no-autoplay-audio",
+      "object-alt",
+      "p-as-heading",
+      "page-has-heading-one",
+      "presentation-role-conflict",
+      "region",
+      "role-img-alt",
+      "scope-attr-valid",
+      "scrollable-region-focusable",
+      "select-name",
+      "server-side-image-map",
+      "skip-link",
+      "summary-name",
+      "svg-img-alt",
+      "tabindex",
+      "table-duplicate-name",
+      "target-size",
+      "valid-lang",
+      "video-caption"
+     ],
+     "inapplicable": [
+      "table-fake-caption",
+      "th-has-data-cells",
+      "td-headers-attr",
+      "td-has-header"
+     ]
+    },
+    "a11y": {
+     "landmarks": {
+      "main": 1,
+      "banner": 1,
+      "nav": 1,
+      "nav_unlabelled": 0,
+      "contentinfo": 1
+     },
+     "skip": {
+      "found": true,
+      "href": "#main",
+      "first": [
+       "#main",
+       "/",
+       "/about"
+      ]
+     },
+     "focus": {
+      "sheets": 2,
+      "unreadable": 0,
+      "removed": 2,
+      "replaced": 1,
+      "sel": [
+       "a:focus"
+      ]
+     },
+     "autocomplete": {
+      "n": 0,
+      "missing": 0,
+      "sel": []
+     }
+    }
+   }
+  },
+  {
+   "url": "https://a11ygood.example/services",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 2.0,
+   "raw": {
+    "title": "Page /services",
+    "description": "About /services",
+    "has_description": true,
+    "h1": [
+     "Heading /services"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/services",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": []
+   },
+   "desktop": {
+    "title": "Page /services",
+    "description": "About /services",
+    "has_description": true,
+    "h1": [
+     "Heading /services"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/services",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/services",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    }
+   },
+   "phone": {
+    "title": "Page /services",
+    "description": "About /services",
+    "has_description": true,
+    "h1": [
+     "Heading /services"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/services",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/services",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 2000,
+    "small_chars": 0,
+    "overlays": [],
+    "axe": {
+     "engine": "axe-core 4.12.1",
+     "s": 0.4,
+     "violations": [],
+     "incomplete": [],
+     "passed": [
+      "accesskeys",
+      "area-alt",
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-braille-equivalent",
+      "aria-command-name",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-hidden-focus",
+      "aria-input-field-name",
+      "aria-meter-name",
+      "aria-progressbar-name",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-required-children",
+      "aria-required-parent",
+      "aria-roledescription",
+      "aria-roles",
+      "aria-tab-name",
+      "aria-text",
+      "aria-toggle-field-name",
+      "aria-tooltip-name",
+      "aria-treeitem-name",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
+      "audio-caption",
+      "autocomplete-valid",
+      "avoid-inline-spacing",
+      "blink",
+      "button-name",
+      "bypass",
+      "color-contrast",
+      "color-contrast-enhanced",
+      "css-orientation-lock",
+      "definition-list",
+      "dlitem",
+      "document-title",
+      "duplicate-id",
+      "duplicate-id-active",
+      "duplicate-id-aria",
+      "empty-heading",
+      "empty-table-header",
+      "focus-order-semantics",
+      "form-field-multiple-labels",
+      "frame-focusable-content",
+      "frame-title",
+      "frame-title-unique",
+      "heading-order",
+      "hidden-content",
+      "html-has-lang",
+      "html-lang-valid",
+      "html-xml-lang-mismatch",
+      "identical-links-same-purpose",
+      "image-alt",
+      "image-redundant-alt",
+      "input-button-name",
+      "input-image-alt",
+      "label",
+      "label-content-name-mismatch",
+      "label-title-only",
+      "landmark-banner-is-top-level",
+      "landmark-complementary-is-top-level",
+      "landmark-contentinfo-is-top-level",
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-banner",
+      "landmark-no-duplicate-contentinfo",
+      "landmark-no-duplicate-main",
+      "landmark-one-main",
+      "landmark-unique",
+      "link-in-text-block",
+      "link-name",
+      "list",
+      "listitem",
+      "marquee",
+      "meta-refresh",
+      "meta-refresh-no-exceptions",
+      "meta-viewport",
+      "meta-viewport-large",
+      "nested-interactive",
+      "no-autoplay-audio",
+      "object-alt",
+      "p-as-heading",
+      "page-has-heading-one",
+      "presentation-role-conflict",
+      "region",
+      "role-img-alt",
+      "scope-attr-valid",
+      "scrollable-region-focusable",
+      "select-name",
+      "server-side-image-map",
+      "skip-link",
+      "summary-name",
+      "svg-img-alt",
+      "tabindex",
+      "table-duplicate-name",
+      "table-fake-caption",
+      "target-size",
+      "td-has-header",
+      "td-headers-attr",
+      "th-has-data-cells",
+      "valid-lang",
+      "video-caption"
+     ],
+     "inapplicable": []
+    },
+    "a11y": {
+     "landmarks": {
+      "main": 1,
+      "banner": 1,
+      "nav": 1,
+      "nav_unlabelled": 0,
+      "contentinfo": 1
+     },
+     "skip": {
+      "found": true,
+      "href": "#main",
+      "first": [
+       "#main",
+       "/",
+       "/about"
+      ]
+     },
+     "focus": {
+      "sheets": 3,
+      "unreadable": 2,
+      "removed": 0,
+      "replaced": 0,
+      "sel": []
+     },
+     "autocomplete": {
+      "n": 2,
+      "missing": 0,
+      "sel": []
+     }
+    }
+   }
+  },
+  {
+   "url": "https://a11ygood.example/contact",
+   "status": "ok",
+   "why": null,
+   "challenge": false,
+   "content": "SSR",
+   "words_ratio": 1.0,
+   "links_ratio": 1.0,
+   "vocab": 1.0,
+   "visual": "OK",
+   "paint_coverage": 0.99,
+   "words_raw": 500,
+   "words_rendered": 500,
+   "phone_status": "rendered",
+   "phone_s": 2.0,
+   "raw": {
+    "title": "Page /contact",
+    "description": "About /contact",
+    "has_description": true,
+    "h1": [
+     "Heading /contact"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/contact",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1, maximum-scale=5"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": []
+   },
+   "desktop": {
+    "title": "Page /contact",
+    "description": "About /contact",
+    "has_description": true,
+    "h1": [
+     "Heading /contact"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/contact",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1, maximum-scale=5"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/contact",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "failed": [],
+     "redirected_n": 0,
+     "redirected": []
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    }
+   },
+   "phone": {
+    "title": "Page /contact",
+    "description": "About /contact",
+    "has_description": true,
+    "h1": [
+     "Heading /contact"
+    ],
+    "h1_n": 1,
+    "canonical": "https://a11ygood.example/contact",
+    "has_canonical": true,
+    "robots": [],
+    "viewport": [
+     "width=device-width, initial-scale=1, maximum-scale=5"
+    ],
+    "links": 1,
+    "links_internal": 1,
+    "words": 500,
+    "jsonld_blocks": 0,
+    "jsonld_types": [],
+    "final_url": "https://a11ygood.example/contact",
+    "doc_status": 200,
+    "doc_error": null,
+    "doc_hops": 0,
+    "requests": {
+     "n": 5,
+     "blocked_n": 0,
+     "failed_n": 0,
+     "redirected_n": 0
+    },
+    "console": {
+     "exceptions": 0,
+     "errors": 0,
+     "samples": []
+    },
+    "viewport_width": 412,
+    "scroll_width": 412,
+    "inner_width": 412,
+    "scroll_x": 0,
+    "wide": [],
+    "text_chars": 2000,
+    "small_chars": 0,
+    "overlays": [],
+    "axe": {
+     "engine": "axe-core 4.12.1",
+     "s": 0.4,
+     "violations": [],
+     "incomplete": [],
+     "passed": [
+      "accesskeys",
+      "area-alt",
+      "aria-allowed-attr",
+      "aria-allowed-role",
+      "aria-braille-equivalent",
+      "aria-command-name",
+      "aria-conditional-attr",
+      "aria-deprecated-role",
+      "aria-dialog-name",
+      "aria-hidden-body",
+      "aria-hidden-focus",
+      "aria-input-field-name",
+      "aria-meter-name",
+      "aria-progressbar-name",
+      "aria-prohibited-attr",
+      "aria-required-attr",
+      "aria-required-children",
+      "aria-required-parent",
+      "aria-roledescription",
+      "aria-roles",
+      "aria-tab-name",
+      "aria-text",
+      "aria-toggle-field-name",
+      "aria-tooltip-name",
+      "aria-treeitem-name",
+      "aria-valid-attr",
+      "aria-valid-attr-value",
+      "audio-caption",
+      "autocomplete-valid",
+      "avoid-inline-spacing",
+      "blink",
+      "button-name",
+      "bypass",
+      "color-contrast",
+      "color-contrast-enhanced",
+      "css-orientation-lock",
+      "definition-list",
+      "dlitem",
+      "document-title",
+      "duplicate-id",
+      "duplicate-id-active",
+      "duplicate-id-aria",
+      "empty-heading",
+      "empty-table-header",
+      "focus-order-semantics",
+      "form-field-multiple-labels",
+      "frame-focusable-content",
+      "frame-title",
+      "frame-title-unique",
+      "heading-order",
+      "hidden-content",
+      "html-has-lang",
+      "html-lang-valid",
+      "html-xml-lang-mismatch",
+      "identical-links-same-purpose",
+      "image-alt",
+      "image-redundant-alt",
+      "input-button-name",
+      "input-image-alt",
+      "label",
+      "label-content-name-mismatch",
+      "label-title-only",
+      "landmark-banner-is-top-level",
+      "landmark-complementary-is-top-level",
+      "landmark-contentinfo-is-top-level",
+      "landmark-main-is-top-level",
+      "landmark-no-duplicate-banner",
+      "landmark-no-duplicate-contentinfo",
+      "landmark-no-duplicate-main",
+      "landmark-one-main",
+      "landmark-unique",
+      "link-in-text-block",
+      "link-name",
+      "list",
+      "listitem",
+      "marquee",
+      "meta-refresh",
+      "meta-refresh-no-exceptions",
+      "meta-viewport",
+      "meta-viewport-large",
+      "nested-interactive",
+      "no-autoplay-audio",
+      "object-alt",
+      "p-as-heading",
+      "page-has-heading-one",
+      "presentation-role-conflict",
+      "region",
+      "role-img-alt",
+      "scope-attr-valid",
+      "scrollable-region-focusable",
+      "select-name",
+      "server-side-image-map",
+      "skip-link",
+      "summary-name",
+      "svg-img-alt",
+      "tabindex",
+      "table-duplicate-name",
+      "table-fake-caption",
+      "target-size",
+      "td-has-header",
+      "td-headers-attr",
+      "th-has-data-cells",
+      "valid-lang",
+      "video-caption"
+     ],
+     "inapplicable": []
+    },
+    "a11y": {
+     "landmarks": {
+      "main": 1,
+      "banner": 1,
+      "nav": 2,
+      "nav_unlabelled": 0,
+      "contentinfo": 1
+     },
+     "skip": {
+      "found": true,
+      "href": "#main",
+      "first": [
+       "#main",
+       "/",
+       "/about"
+      ]
+     },
+     "focus": {
+      "sheets": 2,
+      "unreadable": 2,
+      "removed": 0,
+      "replaced": 0,
+      "sel": []
+     },
+     "autocomplete": {
+      "n": 0,
+      "missing": 0,
+      "sel": []
+     }
+    }
+   }
+  }
+ ]
+}

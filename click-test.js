@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* click-test.js <url> <out.json>
  *
- * Rendered click test for "links go nowhere / buttons do nothing" candidates (JP-02, 2026-10-14:
+ * Rendered click test for "links go nowhere / buttons do nothing" candidates (2026-10-14:
  * a makeup-artist site shipped "7 service buttons go nowhere" for 3 h 39 min; they were a working Thrive
  * button group. A source regex cannot see JavaScript wiring; a click can).
  *
@@ -11,6 +11,9 @@
  * one whose text, label or title matches submit|send|buy|pay|order|checkout|delete|remove|subscribe|
  * sign up|sign in|log in|register|apply|book|unsubscribe|confirm. Those are listed in not_tested with
  * why "read-only: ...". It only loads the page and clicks in-page controls; it sends no form.
+ * A click that would open another page (a script navigation, window.open) counts as "works" and is cancelled: the
+ * test never leaves the page. So does one that sends something (a POST): nothing but GET and HEAD goes out after the
+ * first click. Page loads wait their turn and obey robots.txt (browser_guard.py).
  * For each: scroll it into view, snapshot, click, wait 1.5 s, and record which of these changed:
  *   url        location changed (a bare trailing "#" does not count)
  *   scroll     scroll position changed (except the browser's own jump-to-top for href="#")
@@ -38,6 +41,7 @@ function requireKit(name) {   // $KIT_HOME/node_modules first, then the normal s
   try { return require(path.join(KIT_HOME, 'node_modules', name)); } catch (e) { return require(name); }
 }
 const puppeteer = requireKit('puppeteer-core');
+const { guardPage } = require(path.join(KIT_HOME, 'browser-guard.js'));
 function findChrome() {
   if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
   // the kit's own Chrome: work/chrome-bin (written by install.sh), then a local Chrome for Testing in .chrome/
@@ -102,7 +106,7 @@ window.__ct = {
     }
     return parts.join(' > ');
   },
-  // READ-ONLY GUARD (owner safety rule 2026-10-14): never click anything that could send a form,
+  // READ-ONLY GUARD: never click anything that could send a form,
   // sign in, buy, delete or subscribe. Returns the reason to skip, or null.
   unsafe(el, text) {
     if (el.closest('form')) return 'read-only: inside a form';
@@ -127,7 +131,7 @@ window.__ct = {
     const visible = new WeakSet();
     let nVis = 0;
     for (const e of document.body.querySelectorAll('*')) if (this.vis(e)) { visible.add(e); nVis++; }
-    this.before = { url: location.href, x: scrollX, y: scrollY, nodes: document.getElementsByTagName('*').length, visible, nVis };
+    this.before = { url: location.href, x: scrollX, y: scrollY, nodes: document.getElementsByTagName('*').length, visible, nVis, opens: window.__ctOpen || 0 };
     this.attrHits = [];
     const watch = new Set([el, el.parentElement, ...(el.parentElement ? el.parentElement.children : [])]);
     const ctl = el.getAttribute('aria-controls');
@@ -152,7 +156,7 @@ window.__ct = {
       }
     }
     if (fresh) sig.push('new_visible');
-    if (dialog) sig.push('dialog');
+    if (dialog || (window.__ctOpen || 0) > b.opens) sig.push('dialog');
     if (this.attrHits.length) sig.push('attr');
     const domDelta = document.getElementsByTagName('*').length - b.nodes;
     if (!noisy.dom && domDelta !== 0) sig.push('dom');
@@ -201,12 +205,20 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
   process.on(sig, async () => { result.reason = result.reason || `stopped by ${sig}`; write(); await closeBrowser(); process.exit(1); });
 }
 
+let guard = null;   // browser-guard.js: robots.txt on every navigation; nothing but GET and HEAD goes out after a click
 async function load(page) {
-  const resp = await page.goto(url, { waitUntil: 'networkidle2', timeout: Math.max(5000, Math.min(30000, left() - 5000)) })
-    .catch(async () => page.goto(url, { waitUntil: 'load', timeout: Math.max(5000, Math.min(30000, left() - 5000)) }));
-  await page.evaluate(PAGE_HELPERS);
-  return resp;
+  return guard.load(async () => {
+    const resp = await page.goto(url, { waitUntil: 'networkidle2', timeout: Math.max(5000, Math.min(30000, left() - 5000)) })
+      .catch(async (e) => {
+        if (guard.refused) throw e;
+        return page.goto(url, { waitUntil: 'load', timeout: Math.max(5000, Math.min(30000, left() - 5000)) });
+      });
+    await page.evaluate(PAGE_HELPERS);
+    return resp;
+  });
 }
+// what a click tried to open or send (cancelled, and counted as its effect)
+const attempts = () => guard.tried + guard.writes;
 
 async function idleNoise(page) {
   await page.evaluate(() => window.__ct.idleStart());
@@ -214,25 +226,9 @@ async function idleNoise(page) {
   return page.evaluate(() => window.__ct.idleEnd());
 }
 
-// POLITE LAYER (owner safety rule 2026-10-14): the page is loaded with the kit's bot UA, and only
-// when robots.txt allows it. The robots decision comes from crawl_transport.py (one RFC 9309 matcher
-// for the whole kit): `python3 crawl_transport.py allowed <url>` exits 0 allowed, 3 disallowed.
+// POLITE LAYER: the page is loaded with the kit's bot UA, and only when robots.txt allows it.
 const UA = process.env.CRAWL_UA || 'GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)';
-function robotsAllowed(u) {
-  const { spawnSync } = require('child_process');
-  const vpy = path.join(KIT_HOME, '.venv', 'bin', 'python');
-  const py = fs.existsSync(vpy) ? vpy : 'python3';
-  const r = spawnSync(py, [path.join(KIT_HOME, 'crawl_transport.py'), 'allowed', u], { encoding: 'utf8', timeout: 60000 });
-  return r.status === 0;
-}
-
 (async () => {
-  if (!robotsAllowed(url)) {
-    result.reason = 'robots.txt disallows this URL; not loaded (not measured)';
-    console.error(`SKIPPED: robots.txt disallows ${url}`);
-    write();
-    process.exit(5);
-  }
   const hardStop = setTimeout(async () => {
     result.reason = (result.reason || '') + ' hard stop at the 90 s cap + 20 s grace';
     write(); await closeBrowser(); process.exit(result.status === 'measured' ? 0 : 5);
@@ -249,7 +245,11 @@ function robotsAllowed(u) {
     page.on('dialog', async (d) => { dialogs++; try { await d.dismiss(); } catch (e) { /* closed */ } });
     page.on('popup', async (p) => { popups++; try { await p.close(); } catch (e) { /* closed */ } });
 
+    await page.evaluateOnNewDocument(() => { window.__ctOpen = 0; window.open = () => { window.__ctOpen++; return null; }; });
+    guard = await guardPage(page, url);
+    guard.freeze = true;          // outside load() the page goes nowhere: the attempt is the signal
     const resp = await load(page);
+    guard.clicked = true;
     result.http_status = resp ? resp.status() : null;
     const html = await page.content();
     if (!resp || resp.status() !== 200) { result.reason = resp ? `HTTP ${resp.status()}` : 'no response'; return; }
@@ -288,10 +288,12 @@ function robotsAllowed(u) {
       // (lazy loads, carousels, scroll anchoring), so it cannot prove the click did something.
       const nz = { dom: noisy.dom, ids: noisy.flips > 0 };
       await page.evaluate((el) => window.__ct.snapshot(el), h);
+      const c0 = attempts();
       await sleep(SETTLE_MS);
       const ctl = await page.evaluate((el, z) => window.__ct.diff(el, z), h, nz).catch(() => ({ sig: [] }));
+      if (attempts() > c0) ctl.sig.push('url');
       await page.evaluate((el) => { window.__ct.jumpTop = false; window.__ct.snapshot(el); }, h);
-      const d0 = dialogs, p0 = popups;
+      const d0 = dialogs, p0 = popups, n0 = attempts();
       let clickErr = null;
       try { await h.click({ delay: 20 }); } catch (e) {
         clickErr = String(e.message || e).slice(0, 120);
@@ -305,6 +307,7 @@ function robotsAllowed(u) {
         d = { sig: ['url'], fresh: 0, attrs: [], note: 'page navigated (context destroyed)' };   // a navigation is a change
       }
       if (dialogs > d0 || popups > p0) d.sig.push('dialog');
+      if (attempts() > n0) { d.sig.push('url'); d.note = 'the click opens another page or sends something (cancelled)'; }
       const jumpTop = await page.evaluate(() => !!(window.__ct && window.__ct.jumpTop)).catch(() => false);
       const fired = [...new Set(d.sig)];
       // a signal the control also showed still counts when the click made it much bigger
@@ -328,6 +331,7 @@ function robotsAllowed(u) {
       if (fired.length || clickErr) dirty = true;   // anything changed: reload before the next click
     }
   } catch (e) {
+    if (guard && guard.refused) result.reason = `${guard.why}; not loaded (not measured)`;
     result.reason = result.reason || String(e && e.message || e).slice(0, 300);
     if (result.status === 'measured') result.error_after_start = result.reason;
   } finally {
@@ -337,6 +341,7 @@ function robotsAllowed(u) {
     result.unclear = result.results.filter((r) => r.verdict === 'unclear').length;
     write();
     await closeBrowser();
+    if (guard) await guard.done();
     console.log(`click-test ${result.status}${result.reason ? ' (' + result.reason + ')' : ''}: ${result.results.length} clicked, `
       + `${result.works} works, ${result.does_nothing} does nothing, ${result.unclear} unclear, ${result.not_tested.length} not tested -> ${out}`);
     for (const r of result.results.filter((x) => x.verdict === 'does nothing')) console.log(`  does nothing: ${JSON.stringify(r.text)} ${r.selector}`);

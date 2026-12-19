@@ -1,0 +1,311 @@
+{
+ "site": "a11ygood.example",
+ "seed": "https://a11ygood.example/",
+ "pages_crawled": 6,
+ "extract_schema": 7,
+ "extract_oids": [
+  "20261206T120000Z-b6fixture"
+ ],
+ "max_pages": 1000,
+ "crawled_at": "2026-12-06T12:00:00Z",
+ "stage_counters": {
+  "stage4.rows": 6
+ },
+ "transport": {
+  "curl": false,
+  "proxy": false,
+  "ssh": false,
+  "delay": 0,
+  "concurrency": 6
+ },
+ "pages": [
+  {
+   "url": "https://a11ygood.example/",
+   "final_url": "https://a11ygood.example/",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ygood.example/",
+   "title": "Page /",
+   "meta_description": "About /",
+   "headings": {
+    "h1": [
+     "Heading /"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ygood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ygood.example/about",
+   "final_url": "https://a11ygood.example/about",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ygood.example/about",
+   "title": "Page /about",
+   "meta_description": "About /about",
+   "headings": {
+    "h1": [
+     "Heading /about"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ygood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "en-US",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ygood.example/services",
+   "final_url": "https://a11ygood.example/services",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ygood.example/services",
+   "title": "Page /services",
+   "meta_description": "About /services",
+   "headings": {
+    "h1": [
+     "Heading /services"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ygood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "pt-BR",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ygood.example/contact",
+   "final_url": "https://a11ygood.example/contact",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ygood.example/contact",
+   "title": "Page /contact",
+   "meta_description": "About /contact",
+   "headings": {
+    "h1": [
+     "Heading /contact"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ygood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1, maximum-scale=5",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1, maximum-scale=5"
+   ],
+   "lang": "zh-Hans-CN",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ygood.example/zoom-yes",
+   "final_url": "https://a11ygood.example/zoom-yes",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ygood.example/zoom-yes",
+   "title": "Page /zoom-yes",
+   "meta_description": "About /zoom-yes",
+   "headings": {
+    "h1": [
+     "Heading /zoom-yes"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ygood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, user-scalable=yes, maximum-scale=2",
+   "viewport_tags": [
+    "width=device-width, user-scalable=yes, maximum-scale=2"
+   ],
+   "lang": "en",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  },
+  {
+   "url": "https://a11ygood.example/?utm_source=news",
+   "final_url": "https://a11ygood.example/?utm_source=news",
+   "status": 200,
+   "redirected": false,
+   "redirect_hops": [],
+   "content_type": "text/html; charset=utf-8",
+   "noindex": false,
+   "indexable": true,
+   "meta_robots": "",
+   "meta_robots_tag": "",
+   "robots_meta_raw": [],
+   "canonical": "https://a11ygood.example/",
+   "title": "Page /?utm_source=news",
+   "meta_description": "About /?utm_source=news",
+   "headings": {
+    "h1": [
+     "Heading /?utm_source=news"
+    ]
+   },
+   "word_count": 500,
+   "internal_links": [
+    {
+     "href": "https://a11ygood.example/",
+     "anchor": "Home",
+     "rel": "",
+     "pos": "header"
+    }
+   ],
+   "external_links": [],
+   "viewport": "width=device-width, initial-scale=1",
+   "viewport_tags": [
+    "width=device-width, initial-scale=1"
+   ],
+   "lang": "",
+   "jsonld_types": [],
+   "image_maps": {
+    "n": 0,
+    "usemap": 0
+   },
+   "hashbang": {
+    "n": 0,
+    "samples": []
+   },
+   "meta_fragment": false,
+   "document_write": 0,
+   "media_alternates": []
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+/* browser-guard.js: puts browser_guard.py's policy on a Chrome page driven from Node. READ-ONLY: it only lets requests
+ * go out or cancels them. The policy (robots.txt, what may be sent) is in browser_guard.py and nowhere else: here every
+ * paused request is put to it, and a request that gets no answer is cancelled.
+ *
+ *   const { guardPage } = require('./browser-guard.js');
+ *   const g = await guardPage(page, url);          // before the first load
+ *   await g.load(() => page.goto(url, {...}));     // waits its turn; throws when robots.txt forbids where it leads
+ *   g.refused                                       // the forbidden address the page itself led to, or null
+ *   g.clicked = true;                               // from the first click on: nothing but GET and HEAD goes out
+ *   g.freeze = true;                                // the page may not go anywhere else (g.tried counts attempts)
+ *   await g.done();                                 // after the browser is closed
+ *
+ * As a program it runs Lighthouse in a guarded Chrome (perf-audit.sh):
+ *   node browser-guard.js lighthouse <url> <lighthouse> [lighthouse options]
+ * Lighthouse's report goes to stdout. Exit 4, with no report, when the page leads to an address robots.txt forbids;
+ * 5 when the guard did not see the page load (the result cannot be trusted); else Lighthouse's own exit code.
+ */
+'use strict';
+const fs = require('fs');
+const net = require('net');
+const path = require('path');
+const { spawn } = require('child_process');
+const KIT_HOME = path.resolve(__dirname);
+
+/** The line to browser_guard.py: the Python stage that started us (GUARD_FDS), else a process of our own. */
+function connect(url) {
+  let input, send, child = null;
+  if (process.env.GUARD_FDS) {
+    const [r, w] = process.env.GUARD_FDS.split(',').map(Number);
+    input = new net.Socket({ fd: r, readable: true, writable: false });   // not a file stream: its blocked read would keep Node alive
+    send = (s) => { fs.writeSync(w, s); };
+  } else {
+    const vpy = path.join(KIT_HOME, '.venv', 'bin', 'python');
+    child = spawn(process.env.PY || (fs.existsSync(vpy) ? vpy : 'python3'), [path.join(KIT_HOME, 'browser_guard.py'), 'serve', url],
+      { stdio: ['pipe', 'pipe', 'inherit'] });
+    child.stdin.on('error', () => {});
+    input = child.stdout;
+    send = (s) => { child.stdin.write(s); };
+  }
+  const waiting = new Map();
+  let n = 0, buf = '', ready, dead = null;
+  const hello = new Promise((r) => { ready = r; });
+  const fail = (e) => {
+    dead = dead || String(e && e.message || e || 'browser_guard.py ended');
+    ready({ error: dead });
+    for (const r of waiting.values()) r({ no: 'error', error: dead });
+    waiting.clear();
+  };
+  input.setEncoding('utf8');
+  input.on('data', (s) => {
+    buf += s;
+    for (let i; (i = buf.indexOf('\n')) >= 0; buf = buf.slice(i + 1)) {
+      const a = JSON.parse(buf.slice(0, i));
+      if (a.watch) { ready(a); continue; }
+      const r = waiting.get(a.id);
+      waiting.delete(a.id);
+      if (r) r(a);
+    }
+  });
+  input.on('error', fail); input.on('end', () => fail('')); if (child) child.on('error', fail);
+  return {
+    hello,
+    ask(q) {
+      if (dead) return Promise.resolve({ no: 'error', error: dead });
+      return new Promise((r) => {
+        const id = ++n;
+        waiting.set(id, r);
+        try { send(JSON.stringify({ id, ...q }) + '\n'); } catch (e) { fail(e); }
+      });
+    },
+    end() { if (child) child.stdin.end(); else input.destroy(); },
+  };
+}
+
+class Guard {
+  constructor(url, line, watch) {
+    Object.assign(this, { url, line, watch, refused: null, why: '', error: null, clicked: false, freeze: false, loads: 0, tried: 0,
+      went: [], writes: 0, pending: 0, onRefused: null });
+  }
+
+  async paused(session, ev, isMain) {
+    const main = isMain(ev), u = ev.request.url, web = /^https?:/i.test(u);
+    let no = '';
+    if (main && web) { this.tried++; this.went.push(u); }
+    if (main && web && this.freeze) no = 'frozen';
+    else {
+      this.pending++;
+      const a = await this.line.ask({ op: 'decide', url: u, method: ev.request.method, kind: ev.resourceType, main, clicked: this.clicked });
+      this.pending--;
+      no = a.no;
+      if (no === 'error') this.error = a.error;
+      if (no === 'write') this.writes++;
+      if (main && web && !no) this.loads++;
+      if (main && no === 'robots' && !this.refused) { this.refused = a.refused; this.why = a.why; if (this.onRefused) this.onRefused(); }
+    }
+    const { requestId } = ev;
+    await session.send(no ? 'Fetch.failRequest' : 'Fetch.continueRequest', no ? { requestId, errorReason: 'Aborted' } : { requestId })
+      .catch(() => { /* the page is closing */ });
+  }
+
+  /** Guard one CDP session, and the frames Chrome runs in processes of their own (other sites' frames). */
+  async attach(session, isMain) {
+    session.on('Fetch.requestPaused', (ev) => { this.paused(session, ev, isMain); });
+    session.on('sessionattached', (s) => {
+      this.attach(s, () => false).catch(() => {}).then(() => s.send('Runtime.runIfWaitingForDebugger')).catch(() => {});
+    });
+    for (const [method, params] of this.watch) await session.send(method, params);
+  }
+
+  /** One load of the page: robots.txt and its turn first, then fn() (page.goto). Throws when the page leads to a
+   * forbidden address. */
+  async load(fn) {
+    const a = await this.line.ask({ op: 'turn' });
+    if (a.no) throw new Error(`browser guard: ${a.error}`);
+    this.refused = a.refused || null; this.why = a.why || '';
+    this.check();
+    const frozen = this.freeze;
+    this.freeze = false;
+    try { return await fn(); } finally { this.freeze = frozen; this.check(); }
+  }
+
+  check() { if (this.refused) throw new Error(`ROBOTS ${this.why}`); }
+
+  /** After the browser is closed: the next stage's first request waits a full interval from here. */
+  async done() { await this.line.ask({ op: 'mark' }); this.line.end(); }
+}
+
+async function makeGuard(url) {
+  const line = connect(url);
+  const hello = await line.hello;
+  if (!hello.watch) throw new Error(`browser guard: ${hello.error}`);
+  return new Guard(url, line, hello.watch);
+}
+
+async function guardPage(page, url) {
+  const g = await makeGuard(url);
+  const cdp = await page.createCDPSession();
+  const main = (await cdp.send('Page.getFrameTree')).frameTree.frame.id;
+  await g.attach(cdp, (ev) => ev.resourceType === 'Document' && ev.frameId === main);
+  return g;
+}
+
+async function lighthouse(url, bin, args) {
+  const req = (n) => { try { return require(path.join(KIT_HOME, 'node_modules', n)); } catch (e) { return require(n); } };
+  const g = await makeGuard(url);
+  const browser = await req('puppeteer-core').launch({ executablePath: process.env.CHROME_BIN, headless: true,
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
+  let child = null, code = null;
+  const stop = () => { if (child && child.exitCode === null) child.kill('SIGTERM'); };
+  const closeAll = async () => { stop(); await browser.close().catch(() => {}); await g.done(); };
+  for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, async () => { await closeAll(); process.exit(1); });
+  try {
+    // every tab Lighthouse opens waits until it is guarded
+    const cdp = await browser.target().createCDPSession();
+    cdp.on('sessionattached', (s) => {
+      const id = s.id();
+      tabs.then((m) => g.attach(s, (ev) => ev.resourceType === 'Document' && ev.frameId === m.get(id))).catch((e) => { g.error = String(e); })
+        .then(() => s.send('Runtime.runIfWaitingForDebugger')).catch(() => {});
+    });
+    const ids = new Map(), tabs = Promise.resolve(ids);
+    cdp.on('Target.attachedToTarget', (ev) => { ids.set(ev.sessionId, ev.targetInfo.targetId); });
+    await cdp.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true, filter: [{ type: 'page' }] });
+    g.onRefused = stop;
+    const turn = await g.line.ask({ op: 'turn', pace: false });      // a wait inside the page's redirects would be timed as the site's
+    if (turn.refused) { g.refused = turn.refused; g.why = turn.why; } else {
+      const out = [];
+      child = spawn(bin, [url, ...args, `--port=${new URL(browser.wsEndpoint()).port}`], { stdio: ['ignore', 'pipe', 'inherit'] });
+      child.stdout.on('data', (b) => out.push(b));
+      code = await new Promise((r) => { child.on('error', () => r(1)); child.on('close', (c) => r(c === null ? 1 : c)); });
+      if (!g.refused && !g.error && g.loads) await new Promise((r) => process.stdout.write(Buffer.concat(out), r));
+    }
+  } finally { await closeAll(); }
+  if (g.refused) { console.error(g.why); return 4; }
+  if (g.error || !g.loads) { console.error(`browser guard: ${g.error || 'the page load was not seen'}; result thrown away`); return 5; }
+  return code;
+}
+
+module.exports = { guardPage };
+if (require.main === module) {
+  const [mode, url, bin, ...args] = process.argv.slice(2);
+  if (mode !== 'lighthouse' || !bin) { console.error('usage: browser-guard.js lighthouse <url> <lighthouse> [options]'); process.exit(2); }
+  lighthouse(url, bin, args).then((c) => process.exit(c), (e) => { console.error(String(e && e.stack || e)); process.exit(5); });
+}
