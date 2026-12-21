@@ -379,7 +379,7 @@ class Wording(unittest.TestCase):
         with open(os.path.join(ROOT, 'SKILL.md')) as fh:
             skill = fh.read()
         sec2 = skill[skill.index('## 2.'):skill.index('## 3.')]
-        self.assertIn('--branch v1.1.1', sec2, 'install pins the release tag')
+        self.assertIn('--branch v1.2.0', sec2, 'install pins the release tag')
         self.assertIn('`git`', sec2, 'git is a listed prerequisite')
         self.assertIn('python3-venv', sec2)
         sec9 = skill[skill.index('## 9.'):]
@@ -388,7 +388,7 @@ class Wording(unittest.TestCase):
         self.assertIn('directories', sec9, 'the competitor rules stay')
         self.assertIn('Measured without a browser', sec9)
         with open(os.path.join(ROOT, 'README.md')) as fh:
-            self.assertIn('--branch v1.1.1', fh.read())
+            self.assertIn('--branch v1.2.0', fh.read())
 
     def test_public_docs_name_no_review_round(self):
         with open(os.path.join(ROOT, 'docs', 'KNOWN-PITFALLS.md')) as fh:

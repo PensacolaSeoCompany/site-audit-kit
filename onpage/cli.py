@@ -40,7 +40,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KIT_HOME = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
-VERSION = "1.1.1"
+VERSION = "1.2.0"
 
 
 def _die(code, msg):
