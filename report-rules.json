@@ -22,6 +22,12 @@
       "re": "publishes its own star rating|gives itself (a )?(star|stars)|self-(authored|given|published) (star )?rating|aggregateRating block"
     },
     {
+      "id": "self-review-schema",
+      "since": "2026-12-22",
+      "why": "Policy: a site's own Review markup (a self-authored Review node) is never a finding, the same as its own aggregateRating.",
+      "re": "reviews? (it|they|you) wrote about (itself|themselves|yourself|yourselves)|self-(authored|serving|written|published) reviews?|reviews? (written|authored) by the (business|site|website|company) about itself"
+    },
+    {
       "id": "llms-txt-in-sitemap",
       "since": "2026-11-04",
       "why": "Policy: listing llms.txt in the sitemap is intentional on the sites that do it; the advice to remove it is wrong.",
@@ -32,6 +38,12 @@
       "since": "2026-11-12",
       "why": "Policy: several H1s on a page are not a finding. A page with NO H1 is still a fair finding.",
       "re": "\\b(several|multiple|more than one|too many|extra|a second|duplicate|\\d+) (main )?(H1s|H1 tags|main headlines)\\b|\\bonly one (main (text )?)?(headline|H1)\\b|\\bone (main (text )?)?(headline|H1)( tag)? per page|should have one (main (text )?)?(headline|H1)"
+    },
+    {
+      "id": "two-titles",
+      "since": "2026-12-22",
+      "why": "Policy: two titles or two meta descriptions on a page are allowed. A page with more than one <title> or meta description is never a finding (rules/htmlval.py hv-title-several and hv-description-several are operator notes). A page with NO title or description is still a fair finding.",
+      "re": "\\b(more than one|several|multiple|two|a second|extra) (<title>|title (tags?|elements?)\\b|meta descriptions?\\b|(meta )?description tags?\\b)|\\b(only|leave|keep) one (<title>|title (tag|element)\\b|meta description\\b|(meta )?description tag\\b)|\\bone (<title>|title (tag|element)|meta description|(meta )?description tag) per page\\b"
     }
   ]
 }

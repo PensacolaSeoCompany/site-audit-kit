@@ -12,8 +12,8 @@ which known tracking hosts were contacted. This is the AUTHORITATIVE layer:
     BLOCKS anything. A banner is not blocking — "compliance theater" (banner shows, pixels wired
     outside the consent tool fire anyway) is a common GTM misconfiguration.
   - THIS script measures the thing itself: the pre-consent network waterfall. A pre-consent
-    request to facebook.com/tr, px.ads.linkedin.com etc. is the exact fact pattern behind the
-    CIPA (Cal. Penal Code §§630-638) demand-letter wave — regardless of what banner is on screen.
+    request to facebook.com/tr, px.ads.linkedin.com etc. is a tracker firing before consent,
+    regardless of what banner is on screen.
 
 Verdicts:  🚩 tracking host(s) contacted pre-consent  ·  ✅ none contacted.
 A ✅ on a site WITH trackers in its HTML means the consent tool is genuinely blocking — the
@@ -171,9 +171,8 @@ def check(url):
         print(f"     - {label} — {len(urls)} request(s), {when}")
         for u in urls[:2]:
             print(f"         {u[:160]}")
-    print("      These fired before the visitor answered (or was even shown) any consent prompt —")
-    print("      the exact CIPA demand-letter fact pattern. A consent banner on this page is not")
-    print("      blocking them.")
+    print("      These fired before the visitor answered (or was even shown) any consent prompt.")
+    print("      A consent banner on this page is not blocking them.")
     return hits
 
 

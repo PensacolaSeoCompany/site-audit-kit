@@ -2,6 +2,22 @@
 
 Versions are git tags. Install a tag, never `main`.
 
+## Unreleased
+
+**Fewer false findings**
+- A site's own review markup (Review nodes in its own structured data) is no longer a finding. Check 16 does not flag it,
+  a `checks.log` from an older version builds no finding from it, and `report-rules.json` refuses the wording
+  (`self-review-schema`). Two business nodes that contradict each other are still flagged.
+- Two `<title>` elements or two meta descriptions on a page are allowed. The rules `hv-title-several` and
+  `hv-description-several` are now operator notes, and `report-rules.json` refuses the wording (`two-titles`). A page with
+  no title or no description is still a finding. The catalog has 230 client rules and 158 operator rules.
+
+**Changed**
+- The tracking check (check 18) no longer makes a run critical: it prints a warning, not a flag, and does not change the
+  exit code. Its findings are medium and stay in the operator file, as before.
+- The tracking check makes no legal claim, in its output or in its findings.
+- A code comment repeated a wrong claim about a site's own star-rating markup. It is gone.
+
 ## 1.2.0
 
 **New**

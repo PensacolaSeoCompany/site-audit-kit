@@ -3,7 +3,7 @@
 Generated from `rules/` by `python3 -I rules/doc.py RULES.md`. Do not edit by hand: change the catalog entry (the
 `@rule(...)` above each function) and regenerate.
 
-388 rules in 19 categories: 232 can reach a report's reader (audience `client`), 156 are notes for the person
+388 rules in 19 categories: 230 can reach a report's reader (audience `client`), 158 are notes for the person
 or bot that runs the audit (audience `operator`). They run beside the numbered checks of `audit-checks.py`. Each entry says
 what the rule looks at, why it matters, how to fix it, and when it can be wrong. Read that last line before you repeat a
 result to anyone.
@@ -1157,8 +1157,8 @@ Canonical tags that point in a circle: see `cr-canonical-loop`. It follows real 
 | `hv-head-several` | Pages with more than one <head> | client | medium | no |
 | `hv-html-size` | Pages larger than the 2,000,000 bytes Google reads | client | high | no |
 | `hv-lorem-ipsum` | Placeholder 'lorem ipsum' text on live pages | client | medium | yes |
-| `hv-title-several` | Pages with more than one <title> | client | medium | no |
-| `hv-description-several` | Pages with more than one meta description | client | medium | no |
+| `hv-title-several` | <title> elements per page (operator note) | operator | medium | no |
+| `hv-description-several` | Meta description tags per page (operator note) | operator | medium | no |
 | `hv-title-outside-head` | Page title placed outside the head | client | medium | no |
 | `hv-base-href` | A <base> tag that sends relative links to the wrong place | client | high | no |
 | `hv-document-structure` | Page content written before the <head> | client | high | no |
@@ -1224,23 +1224,21 @@ Canonical tags that point in a circle: see `cr-canonical-loop`. It follows real 
 - **Overlaps:** check 5 (placeholder and demo text in titles and headings) and check 11 (placeholder addresses and body text). This rule adds no finding of its own.
 - **Finding title:** "{n} pages show placeholder 'lorem ipsum' text"
 
-### hv-title-several: Pages with more than one <title>
+### hv-title-several: <title> elements per page (operator note)
 
-- **Checks:** Pages with two or more <title> elements (not counting titles inside inline SVG icons): different texts are a problem, the same text repeated is a warning.
-- **Why it matters:** Browsers and Google take one of them, and not always the one you meant.
-- **Fix:** Leave one <title> in the head. Two usually come from a theme and an SEO plugin both writing one.
+- **Checks:** Counts the <title> elements on each page (titles inside inline SVG icons not counted) and lists the pages that have two or more, with their texts.
+- **Why it matters:** Allowed: a page with 2 or more titles is not a problem on any site, so this is a note for the auditor and never a client finding (report-rules.json two-titles).
+- **Fix:** Nothing to change. Look only if the two titles disagree by mistake, for example a theme and an SEO plugin each writing a different one.
 - **Can be wrong when:** An inline SVG's own <title> (an icon label) is not counted.
-- **Needs:** crawl · **audience:** client · **scope:** page · **max severity:** medium
-- **Finding title:** "{n} pages have more than one title tag"
+- **Needs:** crawl · **audience:** operator · **scope:** page · **max severity:** medium
 
-### hv-description-several: Pages with more than one meta description
+### hv-description-several: Meta description tags per page (operator note)
 
-- **Checks:** Pages with two or more <meta name=description> tags: different texts are a problem, the same text repeated is a warning.
-- **Why it matters:** Google may pick either one, or none, for the text under the headline in search.
-- **Fix:** Leave one description tag. Two usually come from a theme and an SEO plugin both writing one.
+- **Checks:** Counts the <meta name=description> tags on each page and lists the pages that have two or more, with their texts.
+- **Why it matters:** Allowed: a page with 2 or more descriptions is not a problem on any site, so this is a note for the auditor and never a client finding (report-rules.json two-titles).
+- **Fix:** Nothing to change. Look only if the two descriptions disagree by mistake, for example a theme and an SEO plugin each writing a different one.
 - **Can be wrong when:** Empty description tags count as tags.
-- **Needs:** crawl · **audience:** client · **scope:** page · **max severity:** medium
-- **Finding title:** "{n} pages have more than one meta description"
+- **Needs:** crawl · **audience:** operator · **scope:** page · **max severity:** medium
 
 ### hv-title-outside-head: Page title placed outside the head
 

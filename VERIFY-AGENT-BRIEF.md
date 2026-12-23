@@ -29,6 +29,7 @@ Without a verify pass, every finding in the report is a TOOL finding: a pointer,
 - A "links go nowhere / buttons do nothing" finding ships only if click-test.js says the click does nothing.
 - Never add a finding about title or meta description LENGTH.
 - Tracker / pre-consent findings and operator rules stay in `{SLUG}-operator-findings.json`. They never go in the report.
+  The tracker check is never critical and makes no legal claim; do not add one.
 - A finding whose title states a number lists EVERY item it counts in `urls`, so the number in the title, the badge and the
   list agree. Never list "examples" under a total. Title a sample as what was measured ("108 of the 640 old pages we
   tested") and mark any projection as an estimate.
@@ -60,8 +61,9 @@ Without a verify pass, every finding in the report is a TOOL finding: a pointer,
    - Broken links: if evidence shows `missing_hash_anchor`, the cause is a table-of-contents link without "#".
    - Phone numbers: several numbers are usually offices or call tracking. Read the context.
      The phone check applies US rules; ignore "not a working number" for other countries.
-   - Never findings: a site's own star-rating markup (aggregateRating), several H1s on a page, llms.txt in a sitemap,
-     hidden copy or tabs. A page with no H1 is still a finding.
+   - Never findings: a site's own star-rating markup (aggregateRating), a site's own review markup (Review nodes it
+     wrote), two title tags or two meta descriptions on a page, several H1s on a page, llms.txt in a sitemap,
+     hidden copy or tabs. A page with no H1, no title or no description is still a finding.
    - Category, tag and paged list pages: a missing headline or description there is not the concern (the builder leaves them
      out). A list page with very little text can be: measure the words first. One fix is a longer preview of each post.
    - Findings with a `rule_id` come from the rule catalog: read the entry in `RULES.md`, then open two of the listed

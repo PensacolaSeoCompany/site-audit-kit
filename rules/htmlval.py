@@ -253,12 +253,14 @@ def _norm(t):
 
 
 @rule(id="hv-title-several", category=CAT,
-      name="Pages with more than one <title>",
-      checks="Pages with two or more <title> elements (not counting titles inside inline SVG icons): different "
-             "texts are a problem, the same text repeated is a warning.",
-      why="Browsers and Google take one of them, and not always the one you meant.",
-      fix="Leave one <title> in the head. Two usually come from a theme and an SEO plugin both writing one.",
-      needs="crawl", audience="client", max_severity="medium",
+      name="<title> elements per page (operator note)",
+      checks="Counts the <title> elements on each page (titles inside inline SVG icons not counted) and lists the "
+             "pages that have two or more, with their texts.",
+      why="Allowed: a page with 2 or more titles is not a problem on any site, so this is a note for the auditor "
+          "and never a client finding (report-rules.json two-titles).",
+      fix="Nothing to change. Look only if the two titles disagree by mistake, for example a theme and an SEO "
+          "plugin each writing a different one.",
+      needs="crawl", audience="operator", max_severity="medium",
       false_positives="An inline SVG's own <title> (an icon label) is not counted.")
 def r_titles(ctx):
     need4(ctx, "title_tags")
@@ -275,12 +277,14 @@ def r_titles(ctx):
 
 
 @rule(id="hv-description-several", category=CAT,
-      name="Pages with more than one meta description",
-      checks="Pages with two or more <meta name=description> tags: different texts are a problem, the same text "
-             "repeated is a warning.",
-      why="Google may pick either one, or none, for the text under the headline in search.",
-      fix="Leave one description tag. Two usually come from a theme and an SEO plugin both writing one.",
-      needs="crawl", audience="client", max_severity="medium",
+      name="Meta description tags per page (operator note)",
+      checks="Counts the <meta name=description> tags on each page and lists the pages that have two or more, with "
+             "their texts.",
+      why="Allowed: a page with 2 or more descriptions is not a problem on any site, so this is a note for the "
+          "auditor and never a client finding (report-rules.json two-titles).",
+      fix="Nothing to change. Look only if the two descriptions disagree by mistake, for example a theme and an SEO "
+          "plugin each writing a different one.",
+      needs="crawl", audience="operator", max_severity="medium",
       false_positives="Empty description tags count as tags.")
 def r_descs(ctx):
     need4(ctx, "meta_descriptions")
@@ -400,9 +404,6 @@ CLIENT_TITLES = {
     "hv-html-size": ("1 page is so large that Google stops reading it before links or content at its end",
                      "{n} pages are so large that Google stops reading them before links or content at their end"),
     "hv-lorem-ipsum": ("1 page shows placeholder 'lorem ipsum' text", "{n} pages show placeholder 'lorem ipsum' text"),
-    "hv-title-several": ("1 page has more than one title tag", "{n} pages have more than one title tag"),
-    "hv-description-several": ("1 page has more than one meta description",
-                               "{n} pages have more than one meta description"),
     "hv-title-outside-head": ("1 page has its title outside the head, where search engines may ignore it",
                               "{n} pages have their title outside the head, where search engines may ignore it"),
     "hv-base-href": ("1 page has a <base> tag that sends its links to the wrong place",

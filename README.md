@@ -30,9 +30,9 @@ ran; a completion gate at the end lists any stage that did not.
 - **Rule catalog** (`rules/`, 388 rules in 19 categories; every rule is described in [RULES.md](RULES.md)): crawling and
   robots.txt, links, redirects, sitemaps, images, HTML, structured data, performance, JavaScript rendering, mobile, security
   headers, accessibility (axe-core), languages, share tags and readiness for AI search. Each rule answers pass, worth a look,
-  problem or **not measured** with the reason; a missing input is never a pass. The 232 client rules make the
+  problem or **not measured** with the reason; a missing input is never a pass. The 230 client rules make the
   "Technical checklist" in the report, and a client rule that fails becomes a finding unless a standing check already
-  reports it. The 156 operator rules (matters of taste, or too weak to act on alone) go only to the operator file.
+  reports it. The 158 operator rules (matters of taste, or too weak to act on alone) go only to the operator file.
 - **CMS detection** and a platform deep-dive (WordPress today: users, REST API, plugins, pagination).
 - **Broken-link trace**: every broken target with the pages that link to it.
 - **Render check**: raw HTML vs JavaScript-rendered content on 1 to 5 pages, to catch client-rendered

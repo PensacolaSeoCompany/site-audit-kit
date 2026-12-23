@@ -374,6 +374,49 @@ if _no_title:
 NOT_MEASURED_CSR = []   # check numbers skipped because the raw crawl cannot see a client-rendered site
 
 # --- audit-checks: split into numbered sections, keep any that raised a flag -----------------
+# Issue lines of check 16 that are no longer findings. audit-checks.py stopped printing them (the site's own
+# aggregateRating on 2026-10-15, its own Review nodes on 2026-12-22), but a checks.log recorded earlier still
+# holds them. One list, one function: both lines get the same treatment.
+_RETIRED_16 = re.compile(r"self-authored (?:Review node|aggregateRating)", re.I)
+_RETIRED_16_ADVICE = re.compile(r"rich results|star-rating|aggregateRating", re.I)   # the old advice about them
+
+def _drop_retired_lines(body):
+    """Check 16 section of a past checks.log: drop every retired issue line (a site's own Review nodes, a site's
+    own aggregateRating). No other issue left: the conflict block goes too (header and advice), so the section
+    builds no finding. Other issues left: the count in the header is lowered to match, and no sentence about
+    'rich results' or the star rating is kept (the old advice under the list, and that clause of another issue
+    line). A section with no retired line is returned as it is."""
+    if not _RETIRED_16.search(body):
+        return body
+    lines = body.splitlines()
+    hi = next((i for i, l in enumerate(lines) if re.search(r"\d+ STRUCTURED-DATA CONFLICT", l)), None)
+    if hi is None:                                  # no conflict block: just the retired lines
+        return "\n".join(l for l in lines if not _RETIRED_16.search(l)).strip()
+    # the block: the header, its "- issue" lines, then the advice lines printed under them
+    end = hi + 1
+    while end < len(lines) and lines[end].strip() and re.match(r"\s{4,}\S", lines[end]):
+        end += 1
+    block = [l for l in lines[hi + 1:end] if not _RETIRED_16.search(l)]
+    issues = [l for l in block if re.match(r"\s*- ", l)]
+    advice = " ".join(l.strip() for l in block if not re.match(r"\s*- ", l))
+    rest = [l for l in lines[:hi] + lines[end:] if not _RETIRED_16.search(l)]
+    if not issues:
+        return "\n".join(rest).strip()
+    kept = []
+    for l in issues:
+        if _RETIRED_16_ADVICE.search(l):            # keep the issue, not its 'rich results' clause
+            l = re.sub(r"\s+—\s+(?:(?!\s—\s).)*(?:rich results|star-rating|aggregateRating).*$", "", l, flags=re.I)
+        if not _RETIRED_16_ADVICE.search(l):
+            kept.append(l)
+    if not kept:
+        return "\n".join(rest).strip()
+    advice = re.sub(r"[^.]*(?:rich results|star-rating|aggregateRating)[^.]*(\.|$)", " ", advice, flags=re.I)
+    advice = re.sub(r"\s{2,}", " ", advice).strip()
+    head = re.sub(r"\d+(?= STRUCTURED-DATA CONFLICT)", str(len(kept)), lines[hi], count=1)
+    before = [l for l in lines[:hi] if not _RETIRED_16.search(l)]
+    after = [l for l in lines[end:] if not _RETIRED_16.search(l)]
+    return "\n".join(before + [head] + kept + (["      " + advice] if advice else []) + after).strip()
+
 SEV = {  # section-number -> (severity, human title)
     "1": ("critical", "Canonical points off-domain"),
     "2": ("high",     "Self-canonical mismatch"),
@@ -391,7 +434,7 @@ SEV = {  # section-number -> (severity, human title)
     "4":  ("high",    "Thin site — almost no organic surface"),
     "16": ("critical","Structured data conflicts — two versions of the business"),
     "17": ("medium",  "Noindexed pages inventory"),
-    "18": ("critical","Pre-consent tracking exposure — pixels fire before consent"),
+    "18": ("medium",  "Pre-consent tracking exposure — pixels fire before consent"),   # operator only, not critical (2026-12-22)
     "19": ("critical","Language variants without hreflang / wrong lang attribute"),
     "20": ("critical","Brand transition — previous-domain equity stranded"),
     "21": ("critical","Identical-content page sets — same page under many addresses"),
@@ -411,6 +454,12 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     # "operator note:" lines (rule ids, crawl internals) stay in checks.log for the operator and
     # never reach client text, whatever wording a check falls through to.
     body = "\n".join(l for l in body.splitlines() if not re.match(r"\s*operator note:", l, re.I)).strip()
+    # A site's own Review markup (2026-12-22) and its own aggregateRating (2026-10-15) are never a finding. A
+    # checks.log recorded before those days still holds the "self-authored Review node(s)" and "self-authored
+    # aggregateRating" lines in check 16, so they are taken out here, before any title or client text is built
+    # from the section.
+    if num == "16":
+        body = _drop_retired_lines(body)
     if SITE_TYPE != "local" and num in _LOCAL_ONLY_LINES:
         _b_si = _strip_local_only(num, body)
         if _b_si != body:
@@ -561,10 +610,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
              "Advertising and analytics pixels (Facebook, LinkedIn, Google and similar) send data "
              "about each visitor to those companies the moment a page loads. We read the code of "
              "your pages to see which trackers are installed and whether a consent tool is in place "
-             "to hold them back. This matters right now because law firms are sending demand "
-             "letters — most visibly under California's privacy law, CIPA — to businesses whose "
-             "sites share visitor data before asking permission, and leftover pixels from old "
-             "campaigns are their most common target."),
+             "to hold them back."),
     }
     _ctx = CONTEXT.get(num)
     if _ctx:
@@ -573,7 +619,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
     # title per check NUMBER, but several checks emit multiple independent signals — so the section
     # gate ("any 🚩 in this block") attaches whichever title is first in the table, regardless of
     # what actually fired. check 16 shipped "two conflicting descriptions of your business" on a
-    # site whose ONLY flag was a self-authored star rating: two entities, no conflict, wrong title,
+    # site whose ONLY flag was self-authored review markup: two entities, no conflict, wrong title,
     # and destructive advice attached. Rather than another per-check guard (check 12 already has
     # two), map SIGNAL → title and let the fired signal choose. Add a row here when a check gains
     # a new independent signal.
@@ -582,8 +628,6 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
                 "Your website gives Google two conflicting descriptions of your business"),
                (r"coordinates ~\d+m apart",
                 "Your website lists two different locations for your business"),
-               (r"self-authored Review node",
-                "Your website publishes reviews it wrote about itself"),
                (r"double-encoded HTML entity",
                 "Your business name is corrupted in the code Google reads")],
         "12": [(r"BROKEN HTTPS CERTIFICATE",
@@ -1188,9 +1232,9 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
                   or "coordinates" in body)
         _ncf = re.search(r"(\d+) STRUCTURED-DATA CONFLICT", body)
         _n16 = int(_ncf.group(1)) if _ncf else 0
-        # 3-issue single-node case (a client site, 2026-08-01): routing by "not multi-node" sent a corrupted
-        # name + invalid rating + 5 self-reviews into the rating-ONLY branch, dropping two issues
-        # from the client copy. The single-issue branch applies ONLY when the rating is the sole flag.
+        # 3-issue single-node case (a client site, 2026-08-01): routing by "not multi-node" sent one node with
+        # three issues into the single-issue branch, dropping two issues from the client copy. When
+        # one node has more than one issue, the branch below ships all of them in one finding.
         if not _multi and _n16 > 1:
             title = "The hidden business details your website gives Google contain errors"
             detail = ("Websites carry a hidden 'business card' in their code (structured data) that "
@@ -1382,8 +1426,9 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             pass                                   # fall through to the generic wording
     # Check 18 (2026-08-01): the log body is operator copy — signature regexes, the follow-up
     # script's command line, "compliance theater". Rebuild the client detail from the parsed
-    # facts, CONDITIONAL on what fired: a no-banner site (🚩) is told to remove/gate the trackers;
-    # a banner site (⚠️) is told the banner alone is unverified — NEVER the other way round.
+    # facts, CONDITIONAL on what fired: a no-banner site ("NO CONSENT MANAGER" line; ⚠️ since 2026-12-22, 🚩 in
+    # older logs) is told to remove/gate the trackers; a banner site (⚠️ "VERIFY BLOCKING") is told the banner
+    # alone is unverified — NEVER the other way round. Both are operator-only and medium.
     if num == "18":
         # LIVE layer (pixel.log from orchestrator stage 6c) is authoritative over the static read
         # (an insurance site, 2026-08-01: static saw "1 tracker + GTM can load more"; live saw 2 GA4
@@ -1402,7 +1447,7 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
             # stage 6c logged 🚩, and the client report said nothing)
             if _plog and "🚩" in _plog and _plive:
                 findings.append({
-                    "severity": "critical",
+                    "severity": "medium",
                     "title": CONTEXT["18"][0],
                     "detail": (CONTEXT["18"][1] + " The page's own code shows no tracker — but "
                                "watching a real browser load the site told a different story: "
@@ -1416,7 +1461,8 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
         _tlist = ", ".join(_tl)
         _gtm = "Google Tag Manager container also present" in body
         _cm = re.search(r"consent manager \(([^)]+)\)", body)
-        if "🚩" in body:
+        # no-consent-manager case: check 18 prints it as ⚠️ since 2026-12-22 (operator only, not critical)
+        if "NO CONSENT MANAGER" in body:
             detail = (
                 CONTEXT["18"][1] + f" What we found: {_tn} tracker"
                 + ("s" if _tn != 1 else "") + f" installed in your pages ({_tlist})"
@@ -1424,20 +1470,20 @@ for m in re.finditer(r"^(\d+b?)\.\s+(.+?)$", checks, re.M):
                 + " — and no consent tool anywhere on the site to hold them back. They send data "
                 "about every visitor the moment a page loads, before anyone can agree or decline. "
                 "The fix is two steps: remove any tracker tied to a campaign you no longer run "
-                "(leftover pixels are the most common target of these letters), and put the ones "
+                "(leftover pixels are a common case), and put the ones "
                 "you still use behind a consent tool that actually blocks them until the visitor "
                 "agrees."
                 + ("\n\nOn top of that, the site has NO privacy policy at all — the standard "
                    "addresses return errors and no page links to one. Collecting visitor data "
-                   "with zero disclosure is its own legal exposure, separate from the consent "
-                   "question: publish a privacy policy first, it is the cheapest fix on this list."
+                   "with zero disclosure is a separate gap from the consent question: publish a "
+                   "privacy policy first, it is the cheapest fix on this list."
                    if "NO PRIVACY POLICY" in body else ""))
             if _plog and (_plive or _plive_n):
                 detail += (" We also verified this live in a real browser: "
                            + (f"{_plive_n.group(1)} tracking services were contacted " if _plive_n else "tracking requests left the page ")
                            + "before any consent was possible"
                            + (f" ({', '.join(dict.fromkeys(_plive))})" if _plive else "") + ".")
-            findings.append({"severity": sev, "title": CONTEXT["18"][0],
+            findings.append({"severity": "medium", "title": CONTEXT["18"][0],
                              "detail": detail, "urls": []})
         else:
             detail = (
@@ -2122,7 +2168,7 @@ if _plog_sa and "🚩" in _plog_sa and not any("before visitors can consent" in 
     _sa_live = re.findall(r"^\s*- (.+?) — \d+ request", _plog_sa, re.M)
     _sa_n = re.search(r"(\d+) TRACKING SERVICE", _plog_sa)
     findings.append({
-        "severity": "critical",
+        "severity": "medium",
         "title": "Advertising trackers on your site run before visitors can consent",
         "detail": (
             "Advertising and analytics pixels send data about each visitor to those companies the "
@@ -2132,7 +2178,6 @@ if _plog_sa and "🚩" in _plog_sa and not any("before visitors can consent" in 
             + (f"({', '.join(dict.fromkeys(_sa_live))}) " if _sa_live else "")
             + "sent visitor data before any consent was possible, loaded through a tag-manager "
             "container that static analysis cannot see into.\n\n"
-            "This is the pattern behind the current wave of privacy demand letters.\n\n"
             "The fix: gate the tag manager (or each tag inside it) behind a consent tool that "
             "blocks it until the visitor agrees."),
         "urls": []})

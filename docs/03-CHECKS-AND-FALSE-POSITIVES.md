@@ -15,7 +15,7 @@ What it covers: every automatic check that produced a false or misleading findin
 Two layers look at the same crawl:
 
 1. The **28 numbered checks** in `audit-checks.py`, with the scans beside them (render, filter addresses, crawl traps, hacks, discovery). The cards below are about these.
-2. The **rule catalog** in `rules/`: 388 rules, 232 for the client and 156 for the operator. Card 18 says how their results are used; `RULES.md` has one entry per rule, with a "when it can be wrong" line that plays the part of a card.
+2. The **rule catalog** in `rules/`: 388 rules, 230 for the client and 158 for the operator. Card 18 says how their results are used; `RULES.md` has one entry per rule, with a "when it can be wrong" line that plays the part of a card.
 
 ## Paths used on this page
 

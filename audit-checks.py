@@ -1847,9 +1847,8 @@ def main():
     # clean-context critique agent, missed by check 3 which only tests PRESENCE): the homepage
     # carried TWO RoofingContractor nodes — plugin-generated vs hand-coded — with different
     # business names (one corrupted by a double-encoded "&amp;amp;" INSIDE the JSON string),
-    # geo coordinates ~2.7km apart, and a hardcoded aggregateRating 4.8/500 (self-serving review
-    # markup, ineligible for rich results since 2019). Conflicting nodes make Google pick one at
-    # random or distrust both.
+    # geo coordinates ~2.7km apart. Conflicting nodes make Google pick one at random or distrust
+    # both.
     print("\n16. STRUCTURED-DATA CONSISTENCY (homepage)")
     try:
         _hp = _ur2.urlopen(_ur2.Request(f'https://{site_host}/', headers=_UA), timeout=25
@@ -1866,8 +1865,7 @@ def main():
                     _gr = _x.get('@graph')
                     _nodes += [_y for _y in _gr if isinstance(_y, dict)] if isinstance(_gr, list) else [_x]
         # SAME recognition set as check 3 (a law-firm site, 2026-08-01: 'LegalService' matched neither
-        # suffix, so check 16 said "no business-entity schema" while check 3 said present —
-        # and a self-authored 5/5 AggregateRating + 5 self-reviews sailed through unflagged)
+        # suffix, so check 16 said "no business-entity schema" while check 3 said present)
         # §13: single source of truth — see _LOCAL_SUBTYPES at module scope. check 16 compares
         # business-ENTITY nodes, so a bare Organization counts as an entity here.
         _BIZ16 = _LOCAL_SUBTYPES | {'organization'}
@@ -1890,13 +1888,7 @@ def main():
                 _issues.append(f"business name contains a double-encoded HTML entity: {_nm!r} — "
                                "Google reads this literally; the entity name is corrupted")
             # aggregateRating is NOT a finding (2026-10-15): the self-rating claim was wrong; never state it.
-            _rvk = next((k for k in n if k.lower() == 'review'), None)
-            if _rvk:
-                _rv = n[_rvk] if isinstance(n[_rvk], list) else [n[_rvk]]
-                _issues.append(f"{len(_rv)} self-authored Review node(s) embedded in the business's "
-                               "own markup — same self-serving-review rule: Google shows no rich "
-                               "results for a business reviewing itself, and hand-picked 5-star "
-                               "reviews in code read as astroturf if inspected")
+            # A site's own Review markup is NOT a finding either (2026-12-22, retired like aggregateRating).
             _g = n.get('geo')
             _g = _g if isinstance(_g, dict) else {}
             for _coord in (str(_g.get('latitude', '')), str(_g.get('longitude', ''))):
@@ -2081,11 +2073,11 @@ def main():
         print("      fine — if these are real content (projects, testimonials, products), it is")
         print("      traffic left on the table.")
 
-    # 18. PRE-CONSENT TRACKING EXPOSURE (added 2026-08-01, CIPA pixel-litigation research):
-    # demand letters under Cal. Penal Code §§630-638 (CIPA, 1967 — private right of action, up to
-    # $5,000/violation claimed, no revenue threshold) are being mailed to SMBs whose sites fire
-    # ad/analytics pixels before any consent. The canonical fact pattern is an ORPHANED pixel from
-    # a years-dead campaign, still firing on first paint. TWO LAYERS, same doctrine as the render
+    # 18. PRE-CONSENT TRACKING EXPOSURE (added 2026-08-01): ad/analytics pixels that fire before any
+    # consent, often an ORPHANED pixel from a years-dead campaign, still firing on first paint.
+    # OPERATOR ONLY and NOT counted critical (2026-12-22): this check never sets `critical`
+    # (no exit 2) and prints no 🚩; its findings go to the operator findings file only, and it
+    # prints no legal claim. TWO LAYERS, same doctrine as the render
     # check: LAYER 1 (this, static) reads raw HTML for tracker + consent-manager signatures;
     # LAYER 2 (pixel-consent-check.py, live headless Chrome) cold-loads the page and records which
     # tracking hosts are actually contacted before ANY interaction — the live layer is the
@@ -2102,7 +2094,7 @@ def main():
         ("Hotjar (session replay)", r'(static|script)\.hotjar\.com|hotjar-\d|\bhjSiteSettings\b'),
         ("FullStory (session replay)", r'fullstory\.com/s/fs\.js|\.fullstory\.com|\bwindow\[._fs'),
         # label by tag-ID prefix (a Shopify store, 2026-08-02: an AW- tag shipped labeled "GA4" — AW- is
-        # GOOGLE ADS remarketing/conversion, the STRONGER CIPA pattern; G- is GA4; GT- is a
+        # GOOGLE ADS remarketing/conversion, the stronger ad-tracking pattern; G- is GA4; GT- is a
         # container that can load either)
         ("Google Ads (AW- tag: remarketing/conversion)", r'gtag/js\?id=AW-|AW-\d{6,}'),
         ("Google Analytics 4 / gtag", r'gtag/js\?id=G-|google-analytics\.com|\bgtag\('),
@@ -2111,8 +2103,9 @@ def main():
     # CMP signatures must match LOADER CONTEXT, never a bare vendor name (a cleaning-company site, 2026-08-02:
     # bare 'cookiebot' matched PixelYourSite's DISABLED config keys — "cookiebot_integration_
     # enabled":false — and shipped "confirm the banner blocks" about a banner that does not
-    # exist, directly contradicting the no-CMP critical above it). A vendor name inside a config
-    # blob is evidence of an integration switched OFF.
+    # exist, where the no-consent-manager warning belonged: that ⚠️ line, operator only and not
+    # counted critical since 2026-12-22, is printed only when no CMP matches). A vendor name
+    # inside a config blob is evidence of an integration switched OFF.
     _CMP_SRC = _r2.compile(
         r'<script[^>]+src=["\'][^"\']*'
         r'(usercentrics|cookiebot|cookielaw\.org|termly\.io|complianz|cookieyes|iubenda|'
@@ -2164,12 +2157,10 @@ def main():
                 print("   - Google Tag Manager container also present (can load further trackers "
                       "invisible to this static layer)")
             if not _cmp18:
-                critical = True
-                print(f"   🚩 {len(_found18)} TRACKER(S) IN THE PAGE HTML WITH NO CONSENT MANAGER "
+                # operator only, not counted critical (2026-12-22): ⚠️, never 🚩, and no `critical`
+                print(f"   ⚠️ {len(_found18)} TRACKER(S) IN THE PAGE HTML WITH NO CONSENT MANAGER "
                       "DETECTED — they fire unconditionally, on first paint, before any consent.")
-                print("      This is the exact fact pattern behind the current CIPA (California)")
-                print("      demand-letter wave: plaintiffs claim up to $5,000/violation, and")
-                print("      orphaned pixels from long-dead campaigns are the canonical target.")
+                print("      Orphaned pixels from long-dead campaigns are a common case.")
                 print("      FIX: remove every tracker no active campaign still uses, then put the")
                 print("      rest behind a consent tool that actually BLOCKS them until the visitor")
                 print("      agrees — a banner alone does not do this.")
@@ -2190,9 +2181,8 @@ def main():
                 # genuinely NO policy link anywhere
                 _pp_link = _r2.search(r'<a[^>]+href="[^"]*(privacy|terms|cookie-policy)[^"]*"', _hp18, _r2.I)
                 if not _pp_found and not _pp_link:
-                    print("   🚩 AND the site has NO PRIVACY POLICY at all (common paths 404, no")
-                    print("      footer link) — visitor data is being collected with zero disclosure,")
-                    print("      which independently violates CalOPPA/GDPR-style disclosure duties.")
+                    print("   ⚠️ AND the site has NO PRIVACY POLICY at all (common paths 404, no")
+                    print("      footer link) — visitor data is being collected with zero disclosure.")
             else:
                 print(f"   ⚠️ tracker(s) AND a consent manager ({', '.join(_cmp18)}) both present — "
                       "VERIFY BLOCKING.")
