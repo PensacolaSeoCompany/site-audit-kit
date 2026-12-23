@@ -2,7 +2,7 @@
 
 Versions are git tags. Install a tag, never `main`.
 
-## Unreleased
+## 1.2.1 (2026-12-23)
 
 **Fewer false findings**
 - A site's own review markup (Review nodes in its own structured data) is no longer a finding. Check 16 does not flag it,

@@ -76,7 +76,7 @@ list more findings than the JSON.
 
 Needs Linux, `git`, `curl`, `xz-utils` and `python3` 3.10+ with venv (Debian/Ubuntu: `python3-venv`).
 
-    git clone --branch v1.2.0 --depth 1 <this repo> site-audit-kit && cd site-audit-kit
+    git clone --branch v1.2.1 --depth 1 <this repo> site-audit-kit && cd site-audit-kit
     ./install.sh             # default, no root: Python venv, npm packages; Node 22 into .node/ if system
                              # node is missing or older than 20; Chrome for Testing into .chrome/ if no Chrome
     ./install.sh --system    # optional: also apt packages + system Chrome (needs root or sudo)
@@ -229,7 +229,7 @@ The disclaimers, consent rule and responsibility terms are in [TERMS.md](TERMS.m
 - Some advice may not apply to your business, site, or situation. Use your own judgment and check with your web person.
 - You choose which changes to make. The template creator and this bot are not responsible for any loss of traffic, rankings, leads, or revenue from following or not following this report.
 
-**Releases.** Install a tagged release (`--branch v1.2.0`), never `main`. A release is tagged only when every test and the control-site checks pass. All dependencies are pinned (`requirements.txt`, `package-lock.json`).
+**Releases.** Install a tagged release (`--branch v1.2.1`), never `main`. A release is tagged only when every test and the control-site checks pass. All dependencies are pinned (`requirements.txt`, `package-lock.json`).
 
 ## Risks and how each is prevented
 

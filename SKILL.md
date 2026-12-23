@@ -21,7 +21,7 @@ Needs: Linux, `git`, `curl`, `xz-utils`, and `python3` 3.10 or newer with its ve
 
 Check `git --version` first: a stock Ubuntu or Docker image often has no git, and the clone below then fails. If git is not installed, ask before using sudo, the same way as for `--system`: "This step installs git with sudo (`sudo apt-get install -y git`). OK?" Wait for a yes, install git, then clone. No yes and no admin: stop and say git is needed.
 
-    git clone --branch v1.2.0 --depth 1 https://github.com/PensacolaSeoCompany/site-audit-kit
+    git clone --branch v1.2.1 --depth 1 https://github.com/PensacolaSeoCompany/site-audit-kit
     cd site-audit-kit && ./install.sh        # no root; ends "SELF-CHECK OK", exit 0; safe to re-run
     ./doctor.sh                               # version table + self-check, changes nothing
 
