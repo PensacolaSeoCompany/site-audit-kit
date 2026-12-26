@@ -16,6 +16,11 @@ Writing
     false findings. No kit stage makes such a request itself.
   - After a stage has CLICKED something (Guard.clicked), every request that is not GET, HEAD or OPTIONS is cancelled.
 Cancelled requests fail with net::ERR_ABORTED, which no check counts as a fault of the page.
+Closing
+  - Chrome lets go of a request it holds for the guard when the page's session ends (a tab that is closed, a frame
+    that is removed, Browser.close), and a beacon or a keepalive request outlives its page. So the same requests are
+    paused a second time for the whole browser (ROOT_WATCH, a session that stays until Chrome is gone), and Chrome is
+    ended by killing its process (end_chrome), never by asking it to close: a held request dies with it.
 
 How it is applied: Chrome is set up with WATCH, pauses the requests of PATTERNS, and the stage asks decide(). render-check.py
 and session-title-check.py call it directly; the Node stages use browser-guard.js, which asks over a pipe (run_node,
@@ -46,6 +51,21 @@ WATCH = (("Page.enable", {}), ("Page.addScriptToEvaluateOnNewDocument", {"source
          ("Fetch.enable", {"patterns": PATTERNS}),
          ("Target.setAutoAttach", {"autoAttach": True, "waitForDebuggerOnStart": True, "flatten": True,
                                    "filter": [{"type": "iframe"}]}))
+
+
+# what the browser's own session is set to, before the first page loads: it sees the requests of every tab, frame and
+# worker, and it still holds them when a page's session is gone
+ROOT_WATCH = (("Fetch.enable", {"patterns": PATTERNS}),)
+
+
+def end_chrome(proc, wait=15):
+    """End a Chrome this process started (a subprocess.Popen): SIGKILL, not Browser.close. Its own processes end with it."""
+    if proc.poll() is None:
+        proc.kill()
+    try:
+        proc.wait(timeout=wait)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 def bare_host(u):
@@ -104,7 +124,7 @@ def serve(url, rd, wr):
     def say(d):
         wr.write((json.dumps(d) + "\n").encode())
         wr.flush()
-    say({"watch": WATCH})
+    say({"watch": WATCH, "root": ROOT_WATCH})
     try:
         for line in iter(rd.readline, b""):
             q = json.loads(line)

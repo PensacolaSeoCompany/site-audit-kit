@@ -4,6 +4,16 @@ Versions are git tags. Install a tag, never `main`.
 
 ## 1.2.2 (2026-12-26)
 
+**Fixed**
+- The browser guard could let a write reach a site when a tab or Chrome was closed. Chrome lets go of a request it is
+  holding for the guard when the page's session ends (a closed tab, a removed frame, an ordinary browser close), and a
+  beacon or a keepalive request outlives its page, so one sent just before the close went out. It was seen as a test
+  that failed some of the time (a beacon from a frame of another site in `render-check.py`), and the same could happen
+  in every browser stage. Now the requests the guard watches are also paused for the whole browser, by a session that
+  stays until Chrome is gone, and every guarded Chrome is ended by killing its process, never by asking it to close.
+  `browser.close()` on a browser that `guardPage` guards does the same. New tests end a tab and a browser while a page
+  and its frame send without a pause; they failed on the old code every time.
+
 **Changed**
 - Rule and finding text no longer says that AI crawlers do not run scripts. When measured, some AI crawlers ran no scripts
   or almost none (ClaudeBot, GPTBot), others did run them (OAI-SearchBot, Meta-ExternalAgent), and none is sure to. The

@@ -375,6 +375,7 @@ class CDP:
         self._buf, self._id, self.events = b"", 0, []
         self._nav = {}                 # per session: (main frame id, browser_guard.Guard) (see _watch)
         self.guard = None              # the Guard of the page opened last
+        self._root = False             # the browser's own session pauses requests too (browser_guard.ROOT_WATCH)
 
     def _read(self, deadline):
         while b"\0" not in self._buf:
@@ -401,18 +402,25 @@ class CDP:
     def _post(self, method, params, sid):
         """Send without waiting for the answer (used while another answer is awaited)."""
         self._id += 1
-        os.write(self._w, json.dumps({"id": self._id, "sessionId": sid, "method": method, "params": params}).encode() + b"\0")
+        m = {"id": self._id, "method": method, "params": params}
+        if sid:                        # none: the browser's own session
+            m["sessionId"] = sid
+        os.write(self._w, json.dumps(m).encode() + b"\0")
 
     def _watch(self, sid, tid, url, timeout=60):
         """Guard the page about to be opened in session sid (browser_guard.py: robots.txt, read-only)."""
         self.guard = browser_guard.Guard(url)
         self._nav[sid] = (tid, self.guard)
+        if not self._root:             # a request Chrome lets go when a tab or a frame is closed is held here again
+            for method, params in browser_guard.ROOT_WATCH:
+                self.call(method, params, timeout=timeout)
+            self._root = True
         for method, params in browser_guard.WATCH:
             self.call(method, params, session=sid, timeout=timeout)
 
     def _decide(self, ev):
         sid, p = ev.get("sessionId"), ev.get("params") or {}
-        main, guard = self._nav[sid]
+        main, guard = self._nav.get(sid) or (None, self.guard)     # no page session: the browser's own (ROOT_WATCH)
         q = p.get("request") or {}
         no = guard.decide(q.get("url") or "", q.get("method"), p.get("resourceType"), p.get("frameId") == main)
         self._post("Fetch.failRequest" if no else "Fetch.continueRequest",
@@ -817,14 +825,8 @@ class CDP:
                 _tx.mark(self.guard.url)     # the files the page loaded: the next request waits a full turn from here
 
     def _close(self):
-        try:
-            self.call("Browser.close", timeout=10)
-        except Exception:
-            pass
-        try:
-            self.proc.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            self.proc.kill(); self.proc.wait()
+        # killed, not asked to close: a closing Chrome sends the writes it was holding for the guard (browser_guard.py)
+        browser_guard.end_chrome(self.proc)
         for fd in (self._w, self._r):
             try:
                 os.close(fd)

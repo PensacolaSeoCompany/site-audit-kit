@@ -248,12 +248,8 @@ def main():
             print(f"hop {n}: {how} -> {p_late.get('url') if isinstance(p_late,dict) else p_late} "
                   f"| title={p_late.get('title') if isinstance(p_late,dict) else '?'}", flush=True)
     finally:
+        browser_guard.end_chrome(proc, 10)   # killed first: a closing Chrome sends the writes it was holding for the guard
         c.close()
-        proc.terminate()
-        try:
-            proc.wait(timeout=10)
-        except Exception:
-            proc.kill()
         shutil.rmtree(profile, ignore_errors=True)
         _tx.mark(plan["start"])
 

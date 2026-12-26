@@ -10,6 +10,8 @@
  *   g.clicked = true;                               // from the first click on: nothing but GET and HEAD goes out
  *   g.freeze = true;                                // the page may not go anywhere else (g.tried counts attempts)
  *   await g.done();                                 // after the browser is closed
+ * guardPage also guards the whole browser (a request Chrome lets go when a tab or a frame is closed is held again), and
+ * makes browser.close() kill Chrome: a Chrome that is asked to close sends the writes it was holding.
  *
  * As a program it runs Lighthouse in a guarded Chrome (perf-audit.sh):
  *   node browser-guard.js lighthouse <url> <lighthouse> [lighthouse options]
@@ -74,8 +76,8 @@ function connect(url) {
 }
 
 class Guard {
-  constructor(url, line, watch) {
-    Object.assign(this, { url, line, watch, refused: null, why: '', error: null, clicked: false, freeze: false, loads: 0, tried: 0,
+  constructor(url, line, watch, root) {
+    Object.assign(this, { url, line, watch, root: root || [], refused: null, why: '', error: null, clicked: false, freeze: false, loads: 0, tried: 0,
       went: [], writes: 0, pending: 0, onRefused: null });
   }
 
@@ -108,6 +110,13 @@ class Guard {
     for (const [method, params] of this.watch) await session.send(method, params);
   }
 
+  /** Guard the browser's own session: it sees every tab, frame and worker and stays until Chrome is gone, so a request
+   * Chrome lets go when a page's session ends is held here again. */
+  async attachBrowser(session) {
+    session.on('Fetch.requestPaused', (ev) => { this.paused(session, ev, () => false); });
+    for (const [method, params] of this.root) await session.send(method, params);
+  }
+
   /** One load of the page: robots.txt and its turn first, then fn() (page.goto). Throws when the page leads to a
    * forbidden address. */
   async load(fn) {
@@ -130,11 +139,28 @@ async function makeGuard(url) {
   const line = connect(url);
   const hello = await line.hello;
   if (!hello.watch) throw new Error(`browser guard: ${hello.error}`);
-  return new Guard(url, line, hello.watch);
+  return new Guard(url, line, hello.watch, hello.root);
+}
+
+/** End a Chrome puppeteer started by killing it. Asked to close, Chrome first sends the writes it was holding. */
+async function killBrowser(browser) {
+  const proc = browser.process();
+  if (!proc) throw new Error('browser guard: this Chrome was not started here, so it cannot be ended safely');
+  if (proc.exitCode === null && proc.signalCode === null) {
+    const gone = new Promise((r) => proc.once('exit', r));
+    proc.kill('SIGKILL');
+    await gone;
+  }
 }
 
 async function guardPage(page, url) {
   const g = await makeGuard(url);
+  const browser = page.browser();
+  if (!browser.guarded) {
+    browser.guarded = true;
+    await g.attachBrowser(await browser.target().createCDPSession());
+    browser.close = () => killBrowser(browser);
+  }
   const cdp = await page.createCDPSession();
   const main = (await cdp.send('Page.getFrameTree')).frameTree.frame.id;
   await g.attach(cdp, (ev) => ev.resourceType === 'Document' && ev.frameId === main);
@@ -148,7 +174,7 @@ async function lighthouse(url, bin, args) {
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
   let child = null, code = null;
   const stop = () => { if (child && child.exitCode === null) child.kill('SIGTERM'); };
-  const closeAll = async () => { stop(); await browser.close().catch(() => {}); await g.done(); };
+  const closeAll = async () => { stop(); await killBrowser(browser).catch(() => {}); await g.done(); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, async () => { await closeAll(); process.exit(1); });
   try {
     // every tab Lighthouse opens waits until it is guarded
@@ -160,6 +186,7 @@ async function lighthouse(url, bin, args) {
     });
     const ids = new Map(), tabs = Promise.resolve(ids);
     cdp.on('Target.attachedToTarget', (ev) => { ids.set(ev.sessionId, ev.targetInfo.targetId); });
+    await g.attachBrowser(cdp);
     await cdp.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: true, flatten: true, filter: [{ type: 'page' }] });
     g.onRefused = stop;
     const turn = await g.line.ask({ op: 'turn', pace: false });      // a wait inside the page's redirects would be timed as the site's

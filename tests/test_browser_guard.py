@@ -9,6 +9,8 @@ Run: python3 -I tests/test_browser_guard.py
   writing     no beacon, form send, PUT or DELETE leaves Chrome, from the page or from a frame of another site; a POST the
               page's own script needs to show its text does, so the render is the visitor's; after a click nothing but
               GET and HEAD goes out
+  closing     a page and its frame of another site that send without a pause: nothing they sent reaches the server when
+              the tab or Chrome is closed while they send (a request Chrome holds for the guard must not be let go)
   pace        the first request of a stage waits a full interval after the last one of the stage before
 
 The pages are written here and served by a local server (127.0.0.1 and localhost only). Each browser test is skipped,
@@ -35,6 +37,9 @@ def page(title, body='', head=''):
     return f'<!DOCTYPE html><html><head><title>{title}</title>{head}</head><body><h1>{title}</h1><p>{WORDS}</p>{body}</body></html>'
 
 
+STORM = ('<script>function go(){ navigator.sendBeacon("/storm-beacon", "x");'
+         'fetch("/storm-keep", {method: "PUT", body: "x", keepalive: true}).catch(() => 0);'
+         'fetch("/storm-put", {method: "PUT", body: "x"}).catch(() => 0); } go(); setInterval(go, 3);</script>')
 PAGES = {
     '/meta': page('Meta', head='<meta http-equiv="refresh" content="0;url=/private/meta">'),
     '/js': page('Js', '<script>setTimeout(function(){ location.href = "/private/js"; }, 300)</script>'),
@@ -51,6 +56,9 @@ PAGES = {
                   '<span role="button" data-category="red" onclick="location.href=\'/shop?category=red\'">Red</span>'
                   '<span role="button" data-category="blue" onclick="history.pushState({}, \'\', \'/shop?size=s\')">Small</span>'
                   '<span role="button" data-tag="x" onclick="location.href=\'/private/list?tag=x\'">Secret tag</span>'),
+    # a page and a frame of another site that never stop sending (closing)
+    '/storm': page('Storm', '<iframe src="http://localhost:PORT/storm-inner"></iframe>' + STORM),
+    '/storm-inner': page('Storm inner', STORM),
 }
 API_TEXT = 'arrived ' * 40
 
@@ -213,6 +221,82 @@ class Writing(Stage):
         self.assertEqual((self.srv.writes(), self.srv.forbidden()), ([], []))
         for key in ('category', 'size', 'tag'):                 # opened as a page, set by the script, forbidden: all found
             self.assertIn(key, r.stdout, r.stdout + r.stderr)
+
+
+# One guarded page in render-check.py's Chrome, left sending for a moment, then ended. Prints how many writes were cancelled.
+CLOSE_PY = """import importlib.util, sys
+spec = importlib.util.spec_from_file_location('rc_close', 'render-check.py')
+rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+url, tab = sys.argv[1], sys.argv[2] == 'tab'
+c = rc.CDP()
+try:
+    tid = c.call('Target.createTarget', {'url': 'about:blank'})['targetId']
+    sid = c.call('Target.attachToTarget', {'targetId': tid, 'flatten': True})['sessionId']
+    c._watch(sid, tid, url)
+    c.call('Page.navigate', {'url': url}, session=sid)
+    c.wait_event('Never.sent', sid, 0.4)             # the guard answers Chrome meanwhile
+    if tab:
+        c.call('Target.closeTarget', {'targetId': tid})
+        c.wait_event('Never.sent', sid, 0.4)
+finally:
+    c.close()
+print('cancelled', c.guard.writes)
+"""
+# The same in a Node stage.
+CLOSE_JS = """const puppeteer = __PUPPETEER__;
+const { guardPage } = require(__GUARD__);
+(async () => {
+  const b = await puppeteer.launch({ headless: 'new', executablePath: process.env.CHROME_BIN,
+    args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
+  const p = await b.newPage();
+  const g = await guardPage(p, process.argv[2]);
+  try {
+    await g.load(() => p.goto(process.argv[2], { waitUntil: 'load', timeout: 60000 }));
+    await new Promise((r) => setTimeout(r, 400));
+    if (process.argv[3] === 'tab') { await p.close(); await new Promise((r) => setTimeout(r, 400)); }
+  } finally { await b.close(); await g.done(); }
+  console.log('cancelled', g.writes);
+})().catch((e) => { console.error(String(e && e.stack || e)); process.exit(1); });
+"""
+
+
+@unittest.skipUnless(NODE_OK, 'no Chrome or no puppeteer-core')
+class Closing(Stage):
+    """Chrome lets a request it holds for the guard go when the tab or the browser is closed in the ordinary way, and a
+    beacon or a keepalive request outlives its page. Nothing may arrive, however the page is ended."""
+
+    def ended(self, r):
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        time.sleep(1.0)                                    # what a closing Chrome still sends arrives within this
+        gets = [x[1] for x in self.srv.seen if x[0] == 'GET']
+        self.assertTrue({'/storm', '/storm-inner'} <= set(gets), gets)                 # both were open and sending
+        self.assertGreater(int(r.stdout.split('cancelled')[1].split()[0]), 20, r.stdout)
+        self.assertEqual(self.srv.writes(), [], 'writes that reached the server')
+
+    def py(self, how):
+        return self.run_stage(PY, '-c', CLOSE_PY, self.u('/storm'), how)
+
+    def node(self, how):
+        js = os.path.join(OUT, 'closing.cjs')
+        os.makedirs(OUT, exist_ok=True)
+        with open(js, 'w') as f:
+            f.write(CLOSE_JS.replace('__PUPPETEER__', kit_env.puppeteer_require_js())
+                    .replace('__GUARD__', json.dumps(os.path.join(ROOT, 'browser-guard.js'))))
+        os.makedirs(os.path.join(OUT, 'work'), exist_ok=True)
+        r, _ = browser_guard.run_node(['node', js, self.u('/storm'), how], self.u('/storm'), timeout=120, env=env('work'))
+        return r
+
+    def test_render_check_chrome_closed_while_the_page_sends(self):
+        self.ended(self.py('browser'))
+
+    def test_render_check_tab_closed_while_the_page_sends(self):
+        self.ended(self.py('tab'))
+
+    def test_node_stage_chrome_closed_while_the_page_sends(self):
+        self.ended(self.node('browser'))
+
+    def test_node_stage_tab_closed_while_the_page_sends(self):
+        self.ended(self.node('tab'))
 
 
 class Policy(unittest.TestCase):
