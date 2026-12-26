@@ -2,7 +2,7 @@
 
 Versions are git tags. Install a tag, never `main`.
 
-## Unreleased
+## 1.2.2 (2026-12-26)
 
 **Changed**
 - Rule and finding text no longer says that AI crawlers do not run scripts. When measured, some AI crawlers ran no scripts
