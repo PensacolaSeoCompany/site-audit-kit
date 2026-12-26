@@ -276,8 +276,8 @@ def r_robots_changed(ctx):
 @rule(id="js-title-changed", category=CAT,
       name="Pages whose title is changed by JavaScript",
       checks="The <title> in the raw HTML compared with the title after the scripts run (spaces ignored).",
-      why="Google may index either title, depending on whether its rendering pass runs; other search engines and AI "
-          "crawlers read only the raw one.",
+      why="Google may index either title, depending on whether its rendering pass runs; other search engines and "
+          "some AI crawlers read only the raw one.",
       fix="Write the final title in the HTML on the server; retire the script or tag-manager test that changes it.",
       needs="render", audience="client", max_severity="medium",
       overlaps="checks-to-findings.py 'JavaScript rewrites your page titles' (render-check.py TITLE DIFFERS, the same "
@@ -307,7 +307,8 @@ def r_description_changed(ctx):
 @rule(id="js-h1-changed", category=CAT,
       name="Pages whose H1 headings are changed by JavaScript",
       checks="The H1 headings in the raw HTML compared with those after the scripts run (text and order). A warning.",
-      why="Crawlers that do not run scripts read a different main heading than visitors and Google's renderer.",
+      why="Crawlers that do not run scripts, some AI crawlers among them, read a different main heading than "
+          "visitors and Google's renderer.",
       fix="Write the final H1 in the HTML on the server.",
       needs="render", audience="client", max_severity="low",
       false_positives=_SAMPLE_FP + " Sliders and typing effects that rewrite a heading read as changed; a warning.")
@@ -333,9 +334,11 @@ def _verdicts(ctx):
       checks="render-check.py's verdict per rendered page, with the rendered page read at 5 seconds of page time in a "
              "window as tall as the page (the way Google's renderer reads it): the raw HTML holds under 40% of the "
              "words the browser shows (client-rendered) is a problem; 40% to 85% (partly rendered) is a warning.",
-      why="AI crawlers do not run the page's scripts, so for them the raw HTML is the whole page; Google and Bing read "
-          "the raw HTML first and render later. Text that only scripts add is missing for AI search and can be late "
-          "or missing in Google and Bing.",
+      why="Some AI crawlers never or almost never run a page's scripts (ClaudeBot and GPTBot when measured), so for "
+          "them the raw HTML is the whole page; others, such as OAI-SearchBot and Meta-ExternalAgent, do run scripts. "
+          "GPTBot and OAI-SearchBot are both OpenAI's: GPTBot gathers training data, OAI-SearchBot feeds ChatGPT "
+          "search. Google and Bing read the raw HTML first and render later. Text that only scripts add is missed by "
+          "some AI crawlers, is not guaranteed to reach any of them, and can be late or missing in Google and Bing.",
       fix="Render the page's text on the server (server-side rendering or static generation).",
       needs="render", audience="client", max_severity="high",
       overlaps="checks-to-findings.py 'pages are empty shells until JavaScript runs' (render-check.py CONTENT: CSR) "
@@ -362,8 +365,10 @@ def r_content_rendered(ctx):
       name="Site renders its pages in the browser instead of the server",
       checks="Whether render-check.py found any rendered page client-rendered (the raw HTML under 40% of the words "
              "the browser shows at 5 seconds of page time): one is a problem for the site.",
-      why="A client-rendered site depends on Google's deferred rendering pass for every page; AI crawlers do not run "
-          "the page's scripts, so they see empty pages.",
+      why="A client-rendered site depends on Google's deferred rendering pass for every page. Some AI crawlers never "
+          "or almost never run a page's scripts (ClaudeBot and GPTBot when measured), so they see empty pages; others "
+          "do run scripts, but no AI crawler is sure to. GPTBot gathers OpenAI's training data; ChatGPT search "
+          "reads through OAI-SearchBot, which did run scripts when measured.",
       fix="Turn on server-side rendering, static generation or pre-rendering in the site's framework.",
       needs="render", audience="client", max_severity="high", scope="site",
       overlaps="checks-to-findings.py 'pages are empty shells until JavaScript runs' (the same verdict); this rule "
@@ -382,8 +387,9 @@ def r_server_rendering(ctx):
       checks="Rendered pages (read at 5 seconds of page time in a window as tall as the page) with more than twice "
              "the links of their raw HTML and at least 10 more (a convention). Operator only: the line is "
              "not Google's.",
-      why="Links that exist only after scripts run are found late by Google and never by crawlers that do not run "
-          "scripts.",
+      why="Links that exist only after scripts run are found late by Google and are missed by crawlers that do not "
+          "run scripts. Some AI crawlers are of that kind (ClaudeBot ran none and GPTBot almost none when measured); "
+          "others, such as OAI-SearchBot and Meta-ExternalAgent, do run scripts, but no AI crawler is sure to.",
       fix="Write the menu and the main links in the HTML on the server.",
       needs="render", audience="operator", max_severity="low",
       false_positives="Operator only (no search engine publishes a limit). " + _SAMPLE_FP +
@@ -811,16 +817,20 @@ def _types(v):
              "a type that only scripts add is a problem. A second copy of a type already in the raw HTML is not "
              "counted. Text and links that only scripts add are reported in their own findings, and a page whose text "
              "appears only after JavaScript runs is left to that finding.",
-      why="AI search tools such as ChatGPT, Claude and Perplexity read only the HTML your server sends; they do not "
-          "run scripts. Business details in structured data that scripts add are invisible to them.",
+      why="Some AI crawlers read only the HTML your server sends: ClaudeBot ran no scripts and GPTBot almost none "
+          "when measured. Others, such as OAI-SearchBot and Meta-ExternalAgent, do run scripts. GPTBot and "
+          "OAI-SearchBot are both OpenAI's: GPTBot gathers training data, OAI-SearchBot feeds ChatGPT search. "
+          "Business details in structured data that scripts add are invisible to the first kind and not guaranteed "
+          "to reach any AI crawler.",
       fix="Have the server put the structured data in the page's HTML (server-side rendering, static generation or "
           "prerendering).",
       needs="render", audience="client", max_severity="medium",
       false_positives="Cookie, chat and review widgets can add structured data that is not the site's own. A page "
                       "whose code changed between the crawl and the render is not judged (render-check.py's own raw "
-                      "fetch decides). Most AI crawlers do not run page scripts, but how much AI tools use structured "
-                      "data is not known, so the severity is at most medium. Structured data a script adds after 5 "
-                      "seconds is reported as late content, not here. " + _B_FP)
+                      "fetch decides). Some AI crawlers ran no page scripts or almost none when measured (ClaudeBot, "
+                      "GPTBot) and others did run them (OAI-SearchBot, Meta-ExternalAgent); how much AI tools use "
+                      "structured data is not known, so the severity is at most medium. Structured data a script adds "
+                      "after 5 seconds is reported as late content, not here. " + _B_FP)
 def r_schema_only_rendered(ctx):
     pages = R.timed_sample(ctx)
     items, skipped, n, csr = [], [], 0, []
@@ -861,9 +871,11 @@ def r_schema_only_rendered(ctx):
              "that is indexable or that the crawl never reached is a problem; one listed in the sitemap is a warning. "
              "Only the rendered pages are compared, a sample of the site; a page whose text appears only after "
              "JavaScript runs is left to that finding.",
-      why="Some of your menu or page links are written by JavaScript in the visitor's browser. Search engines that do "
-          "not run JavaScript, including most AI search tools, never see them, and Google follows such links late and "
-          "only some of the time.",
+      why="Some of your menu or page links are written by JavaScript in the visitor's browser. Crawlers that do not "
+          "run JavaScript, some AI crawlers among them, do not see them (ClaudeBot ran no scripts and GPTBot almost "
+          "none when measured), and Google follows such links late and only some of the time. GPTBot gathers "
+          "OpenAI's training data; ChatGPT search reads through OAI-SearchBot, which did run scripts when "
+          "measured, though no AI crawler is sure to.",
       fix="Write the menu and the main links into the page's HTML on the server (most site builders have a "
           "server-rendered menu option).",
       needs="render", audience="client", max_severity="medium",

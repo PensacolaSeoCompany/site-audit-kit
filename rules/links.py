@@ -686,7 +686,7 @@ def page_like(u):
              "script click to a page that is also linked normally, or to another site, is not listed.",
       why="Search engines do not click. Google fetches an address written in an onclick on some elements (span, div, "
           "td, an a without href) but never on a button, input, p or li, and no crawler fetches an address held "
-          "only in data-href, data-url or a button value. Crawlers that do not run scripts, AI crawlers among them, "
+          "only in data-href, data-url or a button value. Crawlers that do not run scripts, some AI crawlers among them, "
           "fetch none of them.",
       fix="Make each such control an ordinary link (<a href=\"/page\">), or add an ordinary link to the same page in "
           "the menu or the page text; keep onclick for behaviour.",

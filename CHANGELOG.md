@@ -2,6 +2,19 @@
 
 Versions are git tags. Install a tag, never `main`.
 
+## Unreleased
+
+**Changed**
+- Rule and finding text no longer says that AI crawlers do not run scripts. When measured, some AI crawlers ran no scripts
+  or almost none (ClaudeBot, GPTBot), others did run them (OAI-SearchBot, Meta-ExternalAgent), and none is sure to. The
+  text also says whose crawlers they are: GPTBot gathers OpenAI's training data, ChatGPT search reads through
+  OAI-SearchBot. Reworded: `js-content-rendered`, `js-server-rendering`, `js-schema-only-rendered`,
+  `js-script-only-links`, `js-title-changed`, `js-h1-changed`, `js-links-rendered`, `lk-onclick-navigation`, and the two
+  report findings about pages that are empty until JavaScript runs and content that only scripts reveal. Wording only: no
+  rule's id, severity or trigger changed.
+- A test refuses a blanket claim about AI crawlers and scripts, in either direction, in any rule's text, in `RULES.md` and
+  in the report's finding text.
+
 ## 1.2.1 (2026-12-23)
 
 **Fewer false findings**

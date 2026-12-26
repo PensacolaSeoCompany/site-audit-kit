@@ -31,6 +31,59 @@ TIMED = ('js-content-rendered', 'js-server-rendering', 'js-links-rendered', 'js-
 CHANGED = TIMED
 FORBIDDEN = re.compile(r"\bour tests?\b", re.I)      # internal wording never reaches a rule's text
 
+# A blanket claim about AI crawlers and scripts, in either direction. A crawler group with a hedge before it
+# (some, other, which, few, certain) is not a blanket claim.
+_HEDGE = r"(?<!some )(?<!other )(?<!which )(?<!few )(?<!certain )"
+_SUBJ = (_HEDGE + r"\b(?:AI|LLM|GenAI)(?:[/ -](?:AI|LLM))? (?:search |answer |chat )?"
+         r"(?:crawlers?|bots?|spiders?|search tools|tools|assistants|search engines|engines|agents|search)\b")
+_RUN = r"(?:run|execute|render|process|load)"
+BLANKET = re.compile(
+    # "AI crawlers do not / never / cannot / won't run ...", "AI search, which never runs scripts"
+    _SUBJ + r"[^.;:]{0,60}?\b(?:do not|does not|don['’]t|doesn['’]t|(?<!almost )never(?! or almost never)|cannot|"
+            r"can['’]t|will not|won['’]t|(?:are|is) unable to|(?:are|is) not able to|fail to|fails to) " + _RUN +
+    # "No AI crawler runs scripts", "none of the AI crawlers run"
+    r"|\bno " + _SUBJ + r"[^.;:]{0,20}? " + _RUN + r"s?\b"
+    r"|\bnone of the " + _SUBJ + r"[^.;:]{0,20}? " + _RUN + r"s?\b"
+    # "AI crawlers read only the raw HTML", "..., and AI crawlers, read only the raw one"
+    r"|" + _SUBJ + r"[^.;:]{0,60}?\b(?:(?:read|see|fetch|get|use)s? only|only (?:read|see|fetch|get|use)s?) "
+           r"(?:the |your |a )?(?:raw|HTML|source|server|unrendered|initial)"
+    # "AI crawlers skip / ignore JavaScript"
+    r"|" + _SUBJ + r"[^.;:]{0,30}?\b(?:skip|ignore)s? (?:all |the |your |page |a page['’]s )*(?:JavaScript|scripts?|JS)\b"
+    # the products named in place of the crawlers
+    r"|\b(?:ChatGPT|Claude|Perplexity|Gemini|Copilot)\b(?:,? (?:and |or )?(?:ChatGPT|Claude|Perplexity|Gemini|Copilot)\b)*"
+    r" (?:do not|does not|don['’]t|doesn['’]t|never|cannot|can['’]t|will not|won['’]t) " + _RUN +
+    # the opposite blanket claim: "AI crawlers run scripts", "all AI crawlers render", "AI crawlers do run"
+    r"|" + _SUBJ + r" (?:all |each |now |do |does |can |will |always )*" + _RUN + r"s?\b"
+    r"|\b(?:all|every|each|any)(?: of the)? " + _SUBJ + r"[^.;:]{0,30}? " + _RUN + r"s?\b"
+    # plain forms
+    r"|they do not run scripts|never run (?:JavaScript|scripts) at all|most AI search tools", re.I)
+BLANKET_YES = (
+    "AI crawlers do not run scripts anything", "AI crawlers don't run anything", "AI crawlers never run anything",
+    "most AI crawlers never run JavaScript at all", "AI crawlers do not run the page's scripts",
+    "Most AI crawlers do not run page scripts",
+    "Google may index either title, depending on whether its rendering pass runs; other search engines and AI "
+    "crawlers read only the raw one.",
+    "Google may index either title, depending on whether its rendering pass runs; crawlers that do not run "
+    "scripts, and AI crawlers, read only the raw one.",
+    "AI search tools such as ChatGPT, Claude and Perplexity read only the HTML your server sends",
+    "No AI crawler runs scripts", "AI crawlers read only the raw HTML", "AI bots won't execute JavaScript",
+    "AI bots will not execute JavaScript", "LLM crawlers never render pages", "AI search, which never runs scripts",
+    "ChatGPT and Claude do not run scripts", "ChatGPT, Claude and Perplexity don't run JavaScript",
+    "Most AI crawlers skip JavaScript", "AI crawlers are unable to run scripts", "AI crawlers only see the raw HTML",
+    "none of the AI crawlers run scripts", "AI crawlers cannot render a page",
+    # the opposite blanket claim
+    "AI crawlers run scripts", "all AI crawlers render", "All AI crawlers run scripts", "AI crawlers always render",
+    "AI crawlers do run scripts", "every AI crawler runs JavaScript", "AI bots execute JavaScript",
+    "AI search engines render pages")
+BLANKET_NO = (
+    "Some AI crawlers never or almost never run a page's scripts",
+    "some AI crawlers never run scripts", "crawlers that do not run scripts, some AI crawlers among them, read only "
+    "the raw one", "other search engines and some AI crawlers read only the raw one",
+    "Some AI crawlers read only the HTML your server sends", "other AI crawlers do run it, but none "
+    "is sure to", "Some AI crawlers ran no page scripts or almost none when measured", "others do run scripts, but "
+    "no AI crawler is sure to", "not guaranteed to reach any AI crawler", "ClaudeBot ran no scripts and GPTBot "
+    "almost none when measured", "Google and most AI crawlers do not read these words")
+
 
 def run_rules(name, render):
     out = os.path.join(OUT, name, 'rules.json')
@@ -125,10 +178,78 @@ class Rules(unittest.TestCase):
 
     # ---- wording
     def test_ai_crawler_wording(self):
+        # some AI crawlers never or almost never run scripts, others do; no blanket claim either way
+        openai = ("GPTBot and OAI-SearchBot are both OpenAI's: GPTBot gathers training data, OAI-SearchBot feeds "
+                  "ChatGPT search.")
         for rid in ('js-content-rendered', 'js-server-rendering'):
             why = by_id(rid).why
-            self.assertIn("AI crawlers do not run the page's scripts", why)
+            self.assertIn("Some AI crawlers never or almost never run a page's scripts (ClaudeBot and GPTBot when "
+                          "measured)", why)
+            self.assertIn('do run scripts', why)
+            self.assertNotIn("AI crawlers do not run the page's scripts", why)
             self.assertNotIn('most AI crawlers', why)
+        self.assertIn('is not guaranteed to reach any of them', by_id('js-content-rendered').why)
+        self.assertIn(openai, by_id('js-content-rendered').why)                    # whose crawlers they are
+        self.assertTrue(by_id('js-server-rendering').why.endswith(
+            "others do run scripts, but no AI crawler is sure to. GPTBot gathers OpenAI's training data; ChatGPT "
+            "search reads through OAI-SearchBot, which did run scripts when measured."))
+        self.assertIn('other search engines and some AI crawlers read only the raw one', by_id('js-title-changed').why)
+        for rid in ('js-h1-changed', 'js-script-only-links'):
+            self.assertIn('some AI crawlers among them', by_id(rid).why, rid)
+        self.assertIn('Crawlers that do not run scripts, some AI crawlers among them, fetch none of them.',
+                      by_id('lk-onclick-navigation').why)
+        links = by_id('js-script-only-links').why
+        self.assertNotIn('most AI search tools', links)
+        self.assertIn('some AI crawlers among them, do not see them (ClaudeBot ran no scripts and GPTBot almost none '
+                      "when measured), and Google follows such links late and only some of the time. GPTBot gathers "
+                      "OpenAI's training data; ChatGPT search reads through OAI-SearchBot, which did run scripts when "
+                      "measured, though no AI crawler is sure to.", links)
+        with open(os.path.join(ROOT, 'checks-to-findings.py'), encoding='utf-8') as f:
+            shells = re.sub(r'"\s*\n\s*f?"', '', f.read())      # join string literals split over lines
+        self.assertIn("other AI crawlers do run it, but none is sure to (GPTBot gathers OpenAI's training data; "
+                      "ChatGPT search reads through OAI-SearchBot, which did run JavaScript when measured). This one "
+                      "cause", shells)
+        self.assertIn('including some of the crawlers behind the AI assistants people now ask for recommendations — '
+                      'never or almost never run scripts.', shells)
+        for rid in ('js-content-rendered', 'js-server-rendering', 'js-schema-only-rendered', 'js-script-only-links',
+                    'js-links-rendered'):                                           # GPTBot never named alone
+            self.assertIn('OAI-SearchBot', by_id(rid).why, rid)
+        self.assertIn('Some AI crawlers are of that kind (ClaudeBot ran none and GPTBot almost none when measured); '
+                      'others, such as OAI-SearchBot and Meta-ExternalAgent, do run scripts, but no AI crawler is '
+                      'sure to.', by_id('js-links-rendered').why)
+        sch = by_id('js-schema-only-rendered')
+        self.assertIn('Some AI crawlers read only the HTML your server sends', sch.why)
+        self.assertIn(openai, sch.why)
+        self.assertIn('not guaranteed to reach any AI crawler', sch.why)
+        self.assertNotIn('they do not run scripts', sch.why)
+        self.assertNotIn('Most AI crawlers do not run page scripts', sch.false_positives)
+        self.assertIn('Some AI crawlers ran no page scripts or almost none when measured (ClaudeBot, GPTBot) and '
+                      'others did run them (OAI-SearchBot, Meta-ExternalAgent); how much AI tools use structured '
+                      'data is not known, so the severity is at most medium.', sch.false_positives)
+
+    def test_no_rule_says_ai_crawlers_run_no_scripts(self):
+        # no blanket claim about AI crawlers and scripts, in either direction, in any rule's text, in RULES.md or in
+        # the report's finding templates
+        from rules.catalog import CATALOG as RULES
+        self.assertGreater(len(RULES), 300)
+        for r in RULES:
+            for k in ('name', 'checks', 'why', 'fix', 'false_positives', 'client_title', 'overlaps'):
+                v = getattr(r, k, None) or ''
+                v = v if isinstance(v, str) else json.dumps(v)
+                m = BLANKET.search(v)
+                self.assertIsNone(m, (r.id, k, m.group(0) if m else ''))
+        for name in ('RULES.md', 'checks-to-findings.py', os.path.join('rules', 'render.py')):
+            with open(os.path.join(ROOT, name), encoding='utf-8') as f:
+                text = re.sub(r'"\s*\n\s*f?"', '', f.read())      # join string literals split over lines
+            m = BLANKET.search(text)
+            self.assertIsNone(m, (name, m.group(0) if m else ''))
+
+    def test_the_blanket_pattern_catches_both_directions(self):
+        for phrase in BLANKET_YES:
+            self.assertIsNotNone(BLANKET.search(phrase), phrase)
+        for phrase in BLANKET_NO:
+            m = BLANKET.search(phrase)
+            self.assertIsNone(m, (phrase, m.group(0) if m else ''))
 
     def test_rule_text_has_no_internal_wording(self):
         for rid in CHANGED:

@@ -1905,8 +1905,11 @@ if len(_shells) >= 2:
         "detail": (
             f"These pages' code contains {_absent} — the visible content "
             "is assembled by JavaScript after loading. Google's first indexing pass reads the "
-            "code as-is (its JavaScript pass is deferred and not guaranteed), and most AI "
-            "crawlers never run JavaScript at all — so to them, these pages are blank. This one "
+            "code as-is (its JavaScript pass is deferred and not guaranteed), and some AI "
+            "crawlers never or almost never run JavaScript (ClaudeBot and GPTBot when measured) — "
+            "so to them, these pages are blank; other AI crawlers do run it, but none is sure to (GPTBot "
+            "gathers OpenAI's training data; ChatGPT search reads through OAI-SearchBot, which did run "
+            "JavaScript when measured). This one "
             "cause also explains several symptoms measured elsewhere in this report (missing "
             "titles, missing headlines, pages that look identical): fix it once at the source "
             "by making the site generator pre-render these pages' content into the HTML "
@@ -2145,9 +2148,9 @@ if _gated:
             "text or images should be. That's the version some visitors and some search tools get."),
         "why": (
             "Google does come back and run the scripts, but that second pass happens later and "
-            "isn't guaranteed for every page. Plenty of other tools — including the AI assistants "
-            "people now ask for recommendations — never run scripts at all. Whatever only appears "
-            "after the scripts run is content those tools simply never see.\n\n"
+            "isn't guaranteed for every page. Some other tools — including some of the crawlers behind "
+            "the AI assistants people now ask for recommendations — never or almost never run scripts. "
+            "Whatever only appears after the scripts run is content those tools simply never see.\n\n"
             "Anything you need found should be in the page from the start, not added afterward."),
         "fix": (
             ("Turn off the entrance/scroll animations on the top sections of the page — in most page "
