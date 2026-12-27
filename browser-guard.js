@@ -13,8 +13,13 @@
  * guardPage also guards the whole browser (a request Chrome lets go when a tab or a frame is closed is held again), and
  * makes browser.close() kill Chrome: a Chrome that is asked to close sends the writes it was holding. A killed Chrome
  * removes nothing; close() removes the folder of its lock socket, and the profile puppeteer made for it, once it is gone.
- * Not covered: a stage that is stopped hard from outside (SIGKILL) never reaches close(); its Chrome stays up with
- * no guard and sends what it was holding.
+ * A stage that is stopped from outside never reaches close():
+ *   told to stop (SIGTERM, SIGHUP, Ctrl-C): puppeteer kills the Chrome it started. Nothing gets out.
+ *   killed outright (SIGKILL), Linux: a watcher process (browser_guard.py watch, started by guardPage) kills that
+ *     Chrome once this process is gone. Chrome learns a moment earlier that its guard is gone, so what it was
+ *     holding, and what the page sends in that moment, can get out. Its profile and lock folder stay.
+ *   killed outright, not Linux: no watcher. Chrome stays up with no guard and everything the page sends from then on
+ *     goes out, until someone ends that Chrome.
  *
  * As a program it runs Lighthouse in a guarded Chrome (perf-audit.sh):
  *   node browser-guard.js lighthouse <url> <lighthouse> [lighthouse options]
@@ -29,6 +34,11 @@ const path = require('path');
 const { spawn } = require('child_process');
 const KIT_HOME = path.resolve(__dirname);
 
+function python() {
+  const vpy = path.join(KIT_HOME, '.venv', 'bin', 'python');
+  return process.env.PY || (fs.existsSync(vpy) ? vpy : 'python3');
+}
+
 /** The line to browser_guard.py: the Python stage that started us (GUARD_FDS), else a process of our own. */
 function connect(url) {
   let input, send, child = null;
@@ -37,9 +47,7 @@ function connect(url) {
     input = new net.Socket({ fd: r, readable: true, writable: false });   // not a file stream: its blocked read would keep Node alive
     send = (s) => { fs.writeSync(w, s); };
   } else {
-    const vpy = path.join(KIT_HOME, '.venv', 'bin', 'python');
-    child = spawn(process.env.PY || (fs.existsSync(vpy) ? vpy : 'python3'), [path.join(KIT_HOME, 'browser_guard.py'), 'serve', url],
-      { stdio: ['pipe', 'pipe', 'inherit'] });
+    child = spawn(python(), [path.join(KIT_HOME, 'browser_guard.py'), 'serve', url], { stdio: ['pipe', 'pipe', 'inherit'] });
     child.stdin.on('error', () => {});
     input = child.stdout;
     send = (s) => { child.stdin.write(s); };
@@ -180,10 +188,29 @@ async function killBrowser(browser, guards) {
     await gone;
   }
   for (const g of guards || []) g.over = true;
+  if (browser.guardWatch) { try { browser.guardWatch.stdin.end(); } catch (e) { /* it ends with this process */ } }   // nothing left to watch
   for (let i = 0; i < 20 && left.some((d) => fs.existsSync(d)); i++) {
     if (i) await new Promise((r) => setTimeout(r, 100));
     for (const d of left) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* once more */ } }
   }
+}
+
+/** Linux: start the watcher for a Chrome puppeteer started here (browser_guard.py watch). It holds one end of a pipe
+ * that closes when this process is gone, however it ended, and then kills that Chrome if it is still running: a
+ * process that is killed outright cannot do it. It is a session of its own, so a signal to this process's group does
+ * not stop it, and it keeps this process neither alive nor waiting. Elsewhere, or when it cannot start: nothing. */
+function watchChrome(browser) {
+  try {
+    const proc = browser.process();
+    if (process.platform !== 'linux' || !proc || !proc.pid || browser.guardWatch) return;
+    const w = spawn(python(), [path.join(KIT_HOME, 'browser_guard.py'), 'watch', String(proc.pid)],
+      { stdio: ['pipe', 'ignore', 'ignore'], detached: true });
+    w.on('error', () => {});
+    w.stdin.on('error', () => {});
+    w.unref();
+    if (w.stdin.unref) w.stdin.unref();
+    browser.guardWatch = w;
+  } catch (e) { /* no watcher: as on a system that has none */ }
 }
 
 async function guardPage(page, url) {
@@ -192,6 +219,7 @@ async function guardPage(page, url) {
   if (!browser.guards) {
     browser.guards = [];
     browser.guardLeft = leftovers(browser);
+    watchChrome(browser);
     await g.attachBrowser(await browser.target().createCDPSession());
     browser.close = () => killBrowser(browser, browser.guards);
   }
@@ -207,6 +235,7 @@ async function lighthouse(url, bin, args) {
   const g = await makeGuard(url);
   const browser = await req('puppeteer-core').launch({ executablePath: process.env.CHROME_BIN, headless: true,
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
+  watchChrome(browser);
   let child = null, code = null;
   const stop = () => { if (child && child.exitCode === null) child.kill('SIGTERM'); };
   const closeAll = async () => { stop(); await killBrowser(browser, [g]).catch(() => {}); await g.done(); };

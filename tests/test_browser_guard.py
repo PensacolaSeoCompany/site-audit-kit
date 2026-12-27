@@ -12,13 +12,16 @@ Run: python3 -I tests/test_browser_guard.py
   closing     a page and its frame of another site that send without a pause: nothing they sent reaches the server when
               the tab or Chrome is closed while they send (a request Chrome holds for the guard must not be let go);
               the same on a busy machine; and a Chrome that was killed leaves nothing in the temp folder
+  stopped     a stage that is stopped from outside while its page sends: by the time limit of the full audit (a
+              signal to its process group), by a signal to the stage alone, and a Node tool that is killed outright.
+              Its Chrome is gone, and where the stage can act nothing reached the server
   line        the pipe between a Node stage and browser_guard.py: questions that arrive after the stage stopped
               listening do not break the stage
   pace        the first request of a stage waits a full interval after the last one of the stage before
 
 The pages are written here and served by a local server (127.0.0.1 and localhost only). Each browser test is skipped,
 with the reason, when Chrome, puppeteer-core or Lighthouse is missing. Output under tests/_out/p3/guard/."""
-import http.server, json, os, shutil, socketserver, subprocess, sys, tempfile, threading, time, unittest
+import http.server, json, os, shutil, signal, socketserver, subprocess, sys, tempfile, threading, time, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -239,6 +242,7 @@ spec = importlib.util.spec_from_file_location('rc_close', 'render-check.py')
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
 url, tab = sys.argv[1], sys.argv[2] == 'tab'
 c = rc.CDP()
+print('chrome', c.proc.pid, flush=True)
 hosts, last = set(), [time.time()]
 try:
     tid = c.call('Target.createTarget', {'url': 'about:blank'})['targetId']
@@ -256,6 +260,9 @@ try:
     end = time.time() + __LIMIT__
     while time.time() < end and not (hosts >= {'127.0.0.1', 'localhost'} and c.guard.writes > 40):
         c.wait_event('Never.sent', sid, 0.05)        # the guard answers Chrome meanwhile
+    print('sending', flush=True)
+    while sys.argv[2] == 'hold':                     # until the stage is stopped from outside
+        c.wait_event('Never.sent', sid, 0.05)
     if tab:
         c.call('Target.closeTarget', {'targetId': tid})
         last[0] = time.time()
@@ -271,6 +278,7 @@ const { guardPage } = require(__GUARD__);
 (async () => {
   const b = await puppeteer.launch({ headless: 'new', executablePath: process.env.CHROME_BIN,
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
+  console.log('chrome', b.process().pid);
   const p = await b.newPage();
   const g = await guardPage(p, process.argv[2]);
   const hosts = new Set(), ask = g.line.ask;
@@ -284,6 +292,8 @@ const { guardPage } = require(__GUARD__);
   try {
     await g.load(() => p.goto(process.argv[2], { waitUntil: 'load', timeout: __LIMIT__ * 1000 }));
     await until(() => hosts.has('127.0.0.1') && hosts.has('localhost') && g.writes > 40);   // both are open and sending
+    console.log('sending');
+    if (process.argv[3] === 'hold') await new Promise(() => {});                            // until the tool is stopped from outside
     if (process.argv[3] === 'tab') { await p.close(); last = Date.now(); await until(() => Date.now() - last > 500); }
   } finally { await b.close(); await g.done(); }
   console.log('cancelled', g.writes);
@@ -373,6 +383,138 @@ class Closing(Stage):
                 shutil.rmtree(tmp, ignore_errors=True)
 
 
+def gone(pid):
+    """No such process runs any more (one that has ended and only waits to be collected counts as gone)."""
+    try:
+        with open(f'/proc/{pid}/stat') as f:
+            return f.read().rsplit(')', 1)[1].split()[0] in ('Z', 'X')
+    except FileNotFoundError:
+        if os.path.exists('/proc/self/stat'):
+            return True
+    except (OSError, IndexError):
+        pass
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return True
+    except OSError:
+        pass
+    return False
+
+
+# session-title-check.py as it is, with one addition: it says which process its Chrome is.
+TITLE_PY = """import importlib.util, subprocess, sys
+real = subprocess.Popen
+def popen(*a, **k):
+    p = real(*a, **k)
+    print('chrome', p.pid, flush=True)
+    return p
+subprocess.Popen = popen
+spec = importlib.util.spec_from_file_location('title_stop', 'session-title-check.py')
+st = importlib.util.module_from_spec(spec); spec.loader.exec_module(st)
+sys.argv[1:] = sys.argv[1:3]
+st.main()
+"""
+
+
+@unittest.skipUnless(NODE_OK, 'no Chrome or no puppeteer-core')
+class Stopped(Stage):
+    """A stage that is stopped from outside never reaches the end of its own code. Its Chrome is in a session of its
+    own, so no signal to the stage's process group reaches it: left to itself it closes and sends what it was holding
+    for the guard (render-check.py), or stays up with no guard (session-title-check.py, a Node tool)."""
+    js = Closing.js
+
+    def temp(self):
+        """A temp folder for the stage and its Chrome; removed after the test, once nothing writes there any more."""
+        tmp = tempfile.mkdtemp(prefix='kit-test-')
+
+        def remove():
+            for _ in range(30):
+                shutil.rmtree(tmp, ignore_errors=True)
+                if not os.path.exists(tmp):
+                    break
+                time.sleep(0.1)
+        self.addCleanup(remove)
+        return tmp
+
+    def start(self, argv, sending, limit=False, **kw):
+        """Start a stage, under `timeout` as run-full-audit.sh does when limit is set, and wait until sending() says
+        its page sends. -> (the process to signal, its Chrome's process id). What is left is ended by process id."""
+        os.makedirs(os.path.join(OUT, 'work'), exist_ok=True)
+        out = os.path.join(OUT, f'stopped-{self.id().split(".")[-1]}.out')
+        with open(out, 'w') as f:
+            p = subprocess.Popen((['timeout', '--kill-after=30', '600'] if limit else []) + list(argv), stdout=f,
+                                 stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, env=env('work', **kw), cwd=ROOT,
+                                 start_new_session=True)
+
+        def said():
+            with open(out) as f:
+                return f.read().split()
+        chrome = lambda: int(said()[said().index('chrome') + 1]) if said().count('chrome') and said()[-1] != 'chrome' else 0
+
+        def tidy():
+            for pid in (chrome(), p.pid if p.poll() is None else 0):
+                if pid and not gone(pid):
+                    os.kill(pid, signal.SIGKILL)
+            p.wait()
+        self.addCleanup(tidy)
+        end = time.monotonic() + LIMIT
+        while time.monotonic() < end and p.poll() is None and not (chrome() and sending(said())):
+            time.sleep(0.05)
+        self.assertTrue(chrome() and sending(said()) and p.poll() is None, ' '.join(said())[-2000:])
+        return p, chrome()
+
+    def stopped(self, p, chrome, tmp=None, writes=True):
+        p.wait(timeout=60)
+        end = time.monotonic() + 15
+        while time.monotonic() < end and not (gone(chrome) and not (tmp and os.listdir(tmp))):
+            time.sleep(0.1)
+        self.assertTrue(gone(chrome), 'the Chrome of the stopped stage is still running')
+        time.sleep(1.0)                                    # what a Chrome left to itself sends arrives within this
+        if writes:
+            self.assertEqual(self.srv.writes(), [], 'writes that reached the server')
+        if tmp:
+            self.assertEqual(os.listdir(tmp), [], 'left in the temp folder')
+
+    def render_check(self, limit, sig):
+        tmp = self.temp()
+        p, chrome = self.start([PY, '-c', CLOSE_PY, self.u('/storm'), 'hold'], lambda said: 'sending' in said, limit, TMPDIR=tmp)
+        os.kill(p.pid, sig)                # to `timeout`, which passes it on to the stage and to its process group
+        self.stopped(p, chrome, tmp)
+
+    @unittest.skipUnless(shutil.which('timeout'), 'no timeout command')
+    def test_render_check_stopped_by_the_time_limit_of_the_full_audit(self):
+        """`timeout` signals the stage's process group, as it does when the time limit of run-full-audit.sh is over."""
+        self.render_check(True, signal.SIGTERM)
+
+    def test_render_check_told_to_stop(self):
+        for sig in (signal.SIGTERM, signal.SIGHUP):
+            self.srv.seen.clear()
+            self.render_check(False, sig)
+
+    @unittest.skipUnless(shutil.which('timeout'), 'no timeout command')
+    def test_session_title_check_stopped_through_its_process_group(self):
+        plan = os.path.join(OUT, 'title-plan.json')
+        os.makedirs(OUT, exist_ok=True)
+        with open(plan, 'w') as f:        # a page with no frame of another site (the tool does not watch those); busy for a while
+            json.dump({'start': self.u('/storm-inner'), 'hops': [{'click_text': 'no such link'}] * 20}, f)
+        tmp = self.temp()
+        p, chrome = self.start([PY, '-c', TITLE_PY, plan, os.path.join(OUT, 'title.json')],
+                               lambda said: any(x[1] == '/storm-inner' for x in self.srv.seen), True, TMPDIR=tmp)
+        time.sleep(2.0)                    # the page sends, the guard cancels
+        os.kill(p.pid, signal.SIGTERM)
+        self.stopped(p, chrome, tmp)
+
+    @unittest.skipUnless(sys.platform.startswith('linux'), 'the watcher of a Node tool is for Linux')
+    def test_a_node_tool_killed_outright_leaves_no_chrome(self):
+        """Nothing in a killed process can act; the watcher guardPage started ends its Chrome. Chrome learns a moment
+        before that its guard is gone, so a write can get out in that moment: only the Chrome is checked here."""
+        p, chrome = self.start(['node', self.js(), self.u('/storm'), 'hold'], lambda said: 'sending' in said,
+                               TMPDIR=self.temp())            # a killed tool tidies nothing: its Chrome's profile stays
+        os.kill(p.pid, signal.SIGKILL)
+        self.stopped(p, chrome, writes=False)
+
+
 # A stand-in for a Node stage, without a browser: it asks its last question, stops listening, and then still asks
 # about requests of a Chrome that is gone, as browser-guard.js did on a busy machine.
 LATE_PY = """import json, os
@@ -442,10 +584,17 @@ class Pace(Stage):
         return [b - a for a, b in zip(t, t[1:])]
 
     def test_the_next_stage_waits_a_full_interval(self):
+        """Each stage is a process that asks for robots.txt and then for the page. What is timed here is when a
+        request ARRIVES. The pacer spaces the moments it lets requests go (measured: exactly one interval apart, never
+        early), but the first request of a process takes longer to leave than its second (0.02 to 0.09 s on a busy
+        machine), so the gap between the two inside one stage arrives that much shorter. The gap from one stage to
+        the next, which this test is about, arrives that much longer."""
         for _ in range(3):
             self.stage('pace', f'tx.fetch({self.u("/frame")!r})')
         self.assertEqual(len(self.srv.seen), 6)
-        self.assertGreaterEqual(min(self.gaps()), 0.95, self.gaps())
+        gaps = self.gaps()
+        self.assertGreaterEqual(min(gaps[1::2]), 0.95, gaps)          # last request of a stage -> first of the next
+        self.assertGreaterEqual(min(gaps[0::2]), 0.75, gaps)          # inside a stage
 
     def test_a_browser_that_closed_counts_as_the_last_request(self):
         self.stage('mark', f'import time; tx.fetch({self.u("/frame")!r}); time.sleep(1.5); tx.mark({self.srv.base!r})')

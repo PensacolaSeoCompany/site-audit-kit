@@ -21,10 +21,29 @@ Versions are git tags. Install a tag, never `main`.
     the profile puppeteer made for it.
   - A Node stage no longer asks the guard about requests of a Chrome it has killed, and an answer that has no reader
     any more is dropped. Before, such a late question could end the stage with `BrokenPipeError` on a busy machine.
-  - Not covered, as before this release: a stage that is stopped from outside (a signal, the time limit of
-    `run-full-audit.sh`) does not end its Chrome this way, and a write that Chrome was holding can go out then.
-    `session-title-check.py` (run by hand, not part of the full audit) kills its Chrome too, but it does not pause
-    requests for the whole browser and does not watch frames of other sites.
+  - A stage that is stopped from outside never reaches the end of its own code, so it now ends its Chrome when it
+    is told to stop: on SIGTERM, SIGHUP and Ctrl-C, and so at the time limit of `run-full-audit.sh`, which sends
+    SIGTERM to the stage's process group. `render-check.py`, `session-title-check.py` and the Python stages that run
+    a Node stage kill their Chrome first, remove its temp folder, and then stop as the signal asks; in a Node tool
+    puppeteer already killed its Chrome on these signals. Nothing gets out. Before this release the Chrome of
+    `render-check.py` closed by itself when its stage got such a signal alone, and sent what it was holding.
+  - A stage that is killed outright (SIGKILL) cannot do anything. On Linux its Chrome is now killed a moment later:
+    by the system when a Python stage started it, and by a small watcher process (`browser_guard.py watch`) when a
+    Node tool guards it; a Node stage that a Python stage runs is told to stop when that Python stage is gone, and
+    kills its Chrome with the guard still on. Before this release the Chrome of a Node tool that was killed
+    outright stayed up with no guard. Still open in this case: Chrome learns that its stage is gone a moment before
+    it is killed, so a request it was holding, or one the page sends in that moment, can get out (not seen
+    when tested, not ruled out), and the temp folder and profile of that Chrome stay. On a system that is not Linux
+    nothing kills that Chrome: one that `render-check.py` started closes by itself and sends what it was holding;
+    one that `session-title-check.py` or a Node tool started stays up with no guard, and everything its page sends
+    from then on goes out, until someone ends it.
+  - New tests stop a stage as the time limit does (a signal to its process group), by a signal to the stage alone,
+    and kill a Node tool outright, each while the page sends. The test of the spacing between two stages timed the
+    arrival of requests and failed now and then on a busy machine, because the first request of a process takes
+    longer to leave than its second; it now checks the gap from one stage to the next. The spacing itself was right.
+  - Not covered: a program of your own that uses `browser_guard.py` and sets its own handler for these signals has
+    to end its Chrome itself. `session-title-check.py` (run by hand, not part of the full audit) does not pause
+    requests for the whole browser and does not watch frames of other sites, so what such a frame sends goes out.
 
 **Changed**
 - Rule and finding text no longer says that AI crawlers do not run scripts. When measured, some AI crawlers ran no scripts

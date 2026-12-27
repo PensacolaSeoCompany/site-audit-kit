@@ -368,6 +368,7 @@ class CDP:
         os.close(a); os.close(b)
         def _child_fds():
             os.dup2(r_in, 3, inheritable=True); os.dup2(w_out, 4, inheritable=True)
+            browser_guard.die_with_parent()        # Linux: killed with this stage, however the stage ends
         # close_fds=False: Python's own fds are non-inheritable (PEP 446), so only 0-4 reach Chrome
         self._tmp, env = browser_guard.chrome_tmp()
         try:
@@ -378,6 +379,9 @@ class CDP:
         except BaseException:
             os.rmdir(self._tmp)        # Chrome did not start: the folder is still empty
             raise
+        # Chrome is in a session of its own, so a signal to this stage's process group (the audit's time limit) does
+        # not reach it: told to stop, the stage kills its Chrome itself, before it goes
+        browser_guard.own_chrome(self.proc, self._tmp)
         os.close(r_in); os.close(w_out)
         self._buf, self._id, self.events = b"", 0, []
         self._nav = {}                 # per session: (main frame id, browser_guard.Guard) (see _watch)

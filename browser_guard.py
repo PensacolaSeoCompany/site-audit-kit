@@ -25,8 +25,18 @@ Closing
 What is not covered
   - session-title-check.py watches the one page it drives and nothing else: no pause for the whole browser, and
     frames of other sites are not watched, so what such a frame sends goes out.
-  - A stage that is stopped from outside (a signal, the time limit of run-full-audit.sh) does not get to end its
-    Chrome this way. A Chrome that is left to shut down by itself, or left running, can send what it was holding.
+  - A stage that is stopped from outside never reaches the end of its own code. Case by case:
+      told to stop (SIGTERM, SIGHUP, Ctrl-C; the time limit of run-full-audit.sh sends SIGTERM to the stage's process
+        group): the stage kills its Chrome first (own_chrome, own_node; in a Node tool puppeteer does). Nothing gets
+        out. A program that sets its own handler for one of these signals has to end its Chrome itself.
+      killed outright (SIGKILL), Linux: nothing in the stage can act. The system kills a Chrome that a Python stage
+        started (die_with_parent); a watcher process kills the Chrome of a Node tool (watch). Chrome learns that its
+        stage is gone a moment before it is killed, so what it was holding, and what the page sends in that moment,
+        can get out. Its temp folder and profile stay. A Node stage that a Python stage runs is told to stop when
+        that Python stage is gone, and kills its Chrome with the guard still on.
+      killed outright, not Linux: Chrome is left to itself. One that render-check.py started closes by itself and
+        sends what it was holding. One that session-title-check.py or a Node tool started stays up with no guard,
+        and everything its page sends from then on goes out, until someone ends it.
 
 How it is applied: Chrome is set up with WATCH, pauses the requests of PATTERNS, and the stage asks decide(). render-check.py
 and session-title-check.py call it directly; the Node stages use browser-guard.js, which asks over a pipe (run_node,
@@ -35,6 +45,7 @@ or `browser_guard.py serve <url>` when the Node tool was started by hand).
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -87,6 +98,90 @@ def _group_gone(pgid):
     return False
 
 
+try:                                    # Linux: prctl(PR_SET_PDEATHSIG); found here, before any child is started
+    import ctypes
+    _PRCTL = ctypes.CDLL(None).prctl if sys.platform.startswith("linux") else None
+except (ImportError, OSError, AttributeError):
+    _PRCTL = None
+
+
+def die_with_parent(sig=signal.SIGKILL):
+    """For Popen(preexec_fn=...), in the new process before Chrome is loaded into it: the system sends this process
+    sig (SIGKILL when none is named) when the one that started it is gone, however that one ended. Linux only;
+    elsewhere this does nothing. The system ties it to the THREAD that starts the child: start Chrome from a thread
+    that lives as long as Chrome is needed (the kit's stages start it from the main thread)."""
+    if _PRCTL:
+        try:
+            _PRCTL(1, ctypes.c_ulong(sig), ctypes.c_ulong(0), ctypes.c_ulong(0), ctypes.c_ulong(0))
+        except Exception:               # never a reason not to start Chrome
+            pass
+
+
+_OWN = {}           # process id -> (Popen, temp folder, is it a Node stage): started here and not ended yet
+_OLD = {}           # signal -> the handler that was set before _stopped
+_STOPPING = []      # not empty while _stopped runs
+
+
+def _stopped(sig, frame):
+    """This process was told to stop. Everything in _OWN is ended first: a Chrome that sees its stage vanish closes by
+    itself (or stays up) and sends what it was holding for the guard. Then the signal does what it did before."""
+    if _STOPPING:                       # told a second time while the first is being handled (`timeout` sends two)
+        return
+    _STOPPING.append(sig)
+    try:
+        for proc, tmp, node in list(_OWN.values()):
+            if node:
+                _end_node(proc, tmp)
+            else:
+                end_chrome(proc, 5, tmp)
+    finally:
+        del _STOPPING[:]
+    old = _OLD.get(sig)
+    if callable(old):                   # Ctrl-C: Python's own handler raises KeyboardInterrupt, as before
+        return old(sig, frame)
+    signal.signal(sig, signal.SIG_DFL)
+    os.kill(os.getpid(), sig)
+
+
+def _own(proc, tmp, node):
+    if threading.current_thread() is threading.main_thread():      # only the main thread may set a handler
+        for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
+            now = signal.getsignal(sig)
+            if now is signal.SIG_DFL or now is signal.default_int_handler:
+                _OLD[sig] = now
+                signal.signal(sig, _stopped)
+    _OWN[proc.pid] = (proc, tmp, node)
+
+
+def own_chrome(proc, tmp=None):
+    """Remember a Chrome this process started (a subprocess.Popen; tmp as for end_chrome) until end_chrome has ended
+    it. If the process is told to stop meanwhile (SIGTERM, SIGHUP, Ctrl-C) it kills that Chrome first and removes its
+    temp folder. Only signals the program left as they were are handled; one it handles or ignores is left alone."""
+    _own(proc, tmp, False)
+
+
+def own_node(proc, tmp=None):
+    """The same for a Node stage run_node started: told to stop, this process first tells the Node stage to stop
+    (puppeteer then kills its Chrome), and removes the stage's temp folder once it is gone."""
+    _own(proc, tmp, True)
+
+
+def _end_node(proc, tmp):
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            proc.kill()                 # its Chrome is dead by now; if not, the watcher ends it (watch)
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                return
+    _OWN.pop(proc.pid, None)
+    if tmp:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def end_chrome(proc, wait=15, tmp=None):
     """End a Chrome this process started (a subprocess.Popen): SIGKILL, not Browser.close. When Chrome leads a process
     group of its own (start_new_session=True) the whole group is killed; else its other processes end soon after it.
@@ -104,6 +199,7 @@ def end_chrome(proc, wait=15, tmp=None):
         proc.wait(timeout=wait)
     except subprocess.TimeoutExpired:
         return
+    _OWN.pop(proc.pid, None)
     end = time.time() + 5              # the group's other processes are killed too; they are gone a moment later
     while group and not _group_gone(group) and time.time() < end:
         time.sleep(0.02)
@@ -113,6 +209,44 @@ def end_chrome(proc, wait=15, tmp=None):
         shutil.rmtree(tmp, ignore_errors=True)
         if os.path.isdir(tmp):
             time.sleep(0.1)
+
+
+def _proc_start(pid):
+    """Linux: (parent's process id, start time) of a running process, read from /proc; None when it cannot be told
+    (no such process, a process that has ended, no /proc). The start time tells a process from a later one that was
+    given the same id."""
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            rest = f.read().rsplit(")", 1)[1].split()
+        return None if rest[0] in ("Z", "X") else (int(rest[1]), rest[19])
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def watch(pid, rd):
+    """`browser_guard.py watch <pid>`, started by browser-guard.js with a pipe as stdin, for the Chrome it guards. A
+    Node tool that is killed outright cannot end its Chrome, which would stay up with no guard. This process only
+    waits for the pipe to close, which it does when the Node tool is gone, however it ended. If that Chrome is still
+    running then, it is killed, with its group when it leads one.
+    Only a process that was a child of the Node tool when the watch began is ever killed, and only while it is still
+    that same process (same start time). Where that cannot be told (no /proc: not Linux) nothing is done."""
+    was = _proc_start(pid)
+    if not was or was[0] != os.getppid():
+        return
+    try:
+        while rd.read(4096):
+            pass
+    except OSError:
+        pass
+    now = _proc_start(pid)
+    if not now or now[1] != was[1]:
+        return
+    try:
+        if os.getpgid(pid) == pid:
+            os.killpg(pid, 9)
+        os.kill(pid, 9)
+    except OSError:
+        pass
 
 
 def bare_host(u):
@@ -212,7 +346,8 @@ def run_node(argv, url, timeout, env=None):
     """Run a Node stage that uses browser-guard.js and answer its questions from this process (one robots.txt read for
     both). -> (CompletedProcess, Guard). Raises subprocess.TimeoutExpired like subprocess.run.
     The stage and its Chrome get a temp folder of their own (TMPDIR), removed when the stage has ended: a Chrome that
-    is killed removes nothing it made there."""
+    is killed removes nothing it made there. If this process is told to stop meanwhile, it stops the Node stage
+    first (own_node); if it is killed outright, Linux tells the Node stage to stop (die_with_parent)."""
     q_r, q_w = os.pipe()          # node asks -> we read
     a_r, a_w = os.pipe()          # we answer -> node reads
     got = {}
@@ -225,14 +360,19 @@ def run_node(argv, url, timeout, env=None):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def _node_child():
+    die_with_parent(signal.SIGTERM)    # Linux: told to stop when this process is gone; puppeteer then kills its Chrome
+
+
 def _run_node(argv, url, timeout, env, q_r, q_w, a_r, a_w, got):
     with os.fdopen(q_r, "rb") as rd, os.fdopen(a_w, "wb", buffering=0) as wr:
         try:
             p = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                                 pass_fds=(q_w, a_r), env=dict(env, GUARD_FDS=f"{a_r},{q_w}"))
+                                 pass_fds=(q_w, a_r), env=dict(env, GUARD_FDS=f"{a_r},{q_w}"), preexec_fn=_node_child)
         finally:
             os.close(q_w)
             os.close(a_r)
+        own_node(p, env.get("TMPDIR"))
 
         def answer():
             try:
@@ -252,6 +392,8 @@ def _run_node(argv, url, timeout, env, q_r, q_w, a_r, a_w, got):
                 p.communicate()
             t.join(5)
             raise
+        finally:
+            _OWN.pop(p.pid, None)
         t.join(30)
     return subprocess.CompletedProcess(argv, p.returncode, out, err), got.get("g") or Guard(url)
 
@@ -259,5 +401,8 @@ def _run_node(argv, url, timeout, env, q_r, q_w, a_r, a_w, got):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "serve":
         serve(sys.argv[2], sys.stdin.buffer, sys.stdout.buffer)
+    elif len(sys.argv) == 3 and sys.argv[1] == "watch" and sys.argv[2].isdigit():
+        os.closerange(3, 256)          # nothing of the Node tool is kept open here
+        watch(int(sys.argv[2]), sys.stdin.buffer.raw)
     else:
-        sys.exit("usage: browser_guard.py serve <url>   (started by browser-guard.js)")
+        sys.exit("usage: browser_guard.py serve <url> | watch <pid>   (started by browser-guard.js)")

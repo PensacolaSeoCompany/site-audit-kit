@@ -19,7 +19,10 @@ selector that is not an <a href> (a button, a submit, a form control) is refused
 submitted and nothing is POSTed. It never types into a field or logs in.
 What the page itself sends is put to browser_guard.py for the page's own session only: there is no second pause for
 the whole browser, and frames of other sites are not watched, so a beacon or a form such a frame sends goes out.
-Chrome is ended by killing it (a Chrome asked to close sends what it was holding), then its temp folder is removed.
+Chrome is ended by killing it (a Chrome asked to close sends what it was holding), then its temp folder is removed;
+the same when the tool is told to stop (SIGTERM, SIGHUP, Ctrl-C; its profile under $KIT_WORK stays then). If the
+tool is killed outright, Linux kills its Chrome a moment later; on another system that Chrome stays up with no guard
+until someone ends it.
 Polite (crawl_transport.py): the browser sends the kit's user agent; the start page and every link's address are
 checked against robots.txt first (a forbidden link is not clicked, its hop says refused) and wait their turn.
 hop kinds: {"click": "<css selector of an <a href>>"} | {"click_text": "<substring of link text>"}
@@ -189,7 +192,11 @@ def main():
          f"--user-data-dir={profile}", "--no-sandbox", "--disable-gpu",
          "--disable-dev-shm-usage", "--window-size=1400,2000", "--remote-allow-origins=*",
          f"--user-agent={UA}", "about:blank"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=chrome_env, start_new_session=True)
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=chrome_env, start_new_session=True,
+        preexec_fn=browser_guard.die_with_parent)          # Linux: killed with this tool, however the tool ends
+    # in a session of its own, a signal to this tool's process group does not reach Chrome: told to stop, the tool
+    # kills its Chrome itself, before it goes
+    browser_guard.own_chrome(proc, chrome_tmp)
 
     ws_url = None
     for _ in range(80):
@@ -204,7 +211,9 @@ def main():
         time.sleep(0.25)
     if not ws_url:
         print("FATAL: chrome did not expose a page target", file=sys.stderr)
-        proc.kill(); sys.exit(9)
+        browser_guard.end_chrome(proc, 10, tmp=chrome_tmp)
+        shutil.rmtree(profile, ignore_errors=True)
+        sys.exit(9)
 
     c = CDP(ws_url)
     rows = []
