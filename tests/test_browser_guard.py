@@ -17,7 +17,8 @@ Run: python3 -I tests/test_browser_guard.py
               Its Chrome is gone, and where the stage can act nothing reached the server
   line        the pipe between a Node stage and browser_guard.py: questions that arrive after the stage stopped
               listening do not break the stage
-  pace        the first request of a stage waits a full interval after the last one of the stage before
+  pace        the first request of a stage gets a slot a full interval after the last one of the stage before, and
+              no request is let go before its slot
 
 The pages are written here and served by a local server (127.0.0.1 and localhost only). Each browser test is skipped,
 with the reason, when Chrome, puppeteer-core or Lighthouse is missing. Output under tests/_out/p3/guard/."""
@@ -573,41 +574,65 @@ class Policy(unittest.TestCase):
         self.assertEqual((d(u, 'POST', 'Fetch'), d(u, 'GET', 'Fetch')), ('write', ''))
 
 
+# Run before a stage's own code: every request's slot (the moment the pacer gave it, read back from pace.json) and the
+# moment the pacer let it go are written out when the stage ends.
+TIMED = """import atexit, json, time
+_reserve, _wait, _rows = tx.Pacer.reserve, tx.Pacer.wait, []
+def reserve(self):
+    ahead = _reserve(self)
+    try:
+        with open(tx._pace_file()) as f:
+            _rows.append([json.load(f)[self.host] - self.interval])
+    except (OSError, ValueError, KeyError):
+        _rows.append([None])
+    return ahead
+def wait(self):
+    _wait(self)
+    _rows[-1].append(time.time())
+tx.Pacer.reserve, tx.Pacer.wait = reserve, wait
+atexit.register(lambda: print(json.dumps(_rows)))
+"""
+
+
 class Pace(Stage):
+    """What is checked is what the pacer decides: the slot each request got, and that no request was let go before
+    its slot. When a request ARRIVES is not checked: that also depends on how long it takes to leave this machine
+    after it was let go, which the pacer does not wait for (the first request of a process took 0.02 to 0.09 s on a
+    busy machine, once 2 s on a very busy one, the next request 0.001 to 0.007 s), so arrival times made these tests
+    fail now and then."""
+
     def stage(self, name, code, delay='1'):
-        r = subprocess.run([PY, '-c', f'import sys; sys.path.insert(0, {ROOT!r}); import crawl_transport as tx\n{code}'],
+        """-> [slot, let go at] of each request the stage made, in wall-clock seconds."""
+        r = subprocess.run([PY, '-c', f'import sys; sys.path.insert(0, {ROOT!r}); import crawl_transport as tx\n{TIMED}{code}'],
                            capture_output=True, text=True, env=dict(env(name), CRAWL_DELAY=delay), timeout=60)
         self.assertEqual(r.returncode, 0, r.stderr)
+        rows = json.loads(r.stdout.strip().splitlines()[-1])
+        for slot, let_go in rows:
+            self.assertGreaterEqual(let_go, slot - 0.02, rows)         # never before its slot
+        return rows
 
-    def gaps(self):
-        t = [x[2] for x in self.srv.seen]
-        return [b - a for a, b in zip(t, t[1:])]
+    def gaps(self, rows):
+        return [b[0] - a[0] for a, b in zip(rows, rows[1:])]
 
     def test_the_next_stage_waits_a_full_interval(self):
-        """Each stage is a process that asks for robots.txt and then for the page. What is timed here is when a
-        request ARRIVES. The pacer spaces the moments it lets requests go (measured: exactly one interval apart, never
-        early), but the first request of a process takes longer to leave than its second (0.02 to 0.09 s on a busy
-        machine), so the gap between the two inside one stage arrives that much shorter. The gap from one stage to
-        the next, which this test is about, arrives that much longer."""
-        for _ in range(3):
-            self.stage('pace', f'tx.fetch({self.u("/frame")!r})')
-        self.assertEqual(len(self.srv.seen), 6)
-        gaps = self.gaps()
-        self.assertGreaterEqual(min(gaps[1::2]), 0.95, gaps)          # last request of a stage -> first of the next
-        self.assertGreaterEqual(min(gaps[0::2]), 0.75, gaps)          # inside a stage
+        rows = []
+        for _ in range(3):                                             # each: robots.txt, then the page
+            rows += self.stage('pace', f'tx.fetch({self.u("/frame")!r})')
+        self.assertEqual((len(self.srv.seen), len(rows)), (6, 6))
+        self.assertGreaterEqual(min(self.gaps(rows)), 0.999, self.gaps(rows))     # inside a stage and from one to the next
 
     def test_a_browser_that_closed_counts_as_the_last_request(self):
-        self.stage('mark', f'import time; tx.fetch({self.u("/frame")!r}); time.sleep(1.5); tx.mark({self.srv.base!r})')
-        t = time.monotonic()
-        self.stage('mark', f'tx.fetch({self.u("/frame")!r})')
-        first = next(x[2] for x in self.srv.seen if x[2] > t)
-        self.assertGreaterEqual(first - t, 0.9)
+        before = self.stage('mark', f'tx.fetch({self.u("/frame")!r}); time.sleep(1.5); t = time.time();'
+                                    f' tx.mark({self.srv.base!r}); _rows.append([t, t])')[-1][0]     # just before the mark
+        rows = self.stage('mark', f'tx.fetch({self.u("/frame")!r})')
+        self.assertGreaterEqual(rows[0][0] - before, 0.999, rows)
 
     def test_a_slow_site_keeps_its_crawl_delay_across_stages_and_a_bad_file_does_not_stop_one(self):
-        self.stage('slow', f'tx.set_robots({self.srv.base!r}, tx.Robots("User-agent: *\\nCrawl-delay: 3\\n"));'
-                           f'tx.fetch({self.u("/frame")!r})')
-        self.stage('slow', f'tx.fetch({self.u("/frame")!r})')
-        self.assertGreaterEqual(self.gaps()[0], 2.9, self.gaps())
+        rows = self.stage('slow', f'tx.set_robots({self.srv.base!r}, tx.Robots("User-agent: *\\nCrawl-delay: 3\\n"));'
+                                  f'tx.fetch({self.u("/frame")!r})')
+        rows += self.stage('slow', f'tx.fetch({self.u("/frame")!r})')
+        self.assertEqual(len(rows), 3)
+        self.assertGreaterEqual(self.gaps(rows)[0], 2.999, self.gaps(rows))       # the next stage's first request
         with open(os.path.join(OUT, 'slow', 'pace.json'), 'w') as f:
             f.write('not json')
         n = len(self.srv.seen)

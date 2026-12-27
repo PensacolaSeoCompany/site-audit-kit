@@ -38,9 +38,11 @@ Versions are git tags. Install a tag, never `main`.
     one that `session-title-check.py` or a Node tool started stays up with no guard, and everything its page sends
     from then on goes out, until someone ends it.
   - New tests stop a stage as the time limit does (a signal to its process group), by a signal to the stage alone,
-    and kill a Node tool outright, each while the page sends. The test of the spacing between two stages timed the
-    arrival of requests and failed now and then on a busy machine, because the first request of a process takes
-    longer to leave than its second; it now checks the gap from one stage to the next. The spacing itself was right.
+    and kill a Node tool outright, each while the page sends. The tests of the spacing between stages timed the
+    arrival of requests and failed now and then on a busy machine. They now check what the pacer decides: the slot
+    each request got, and that none is let go before its slot. A limit that is not new and not changed: the pacer
+    spaces the moments it lets requests go, not their arrival. On a very busy machine a request that is slow to
+    leave can be followed by the next one sooner than the interval; the rate over time stays the same.
   - Not covered: a program of your own that uses `browser_guard.py` and sets its own handler for these signals has
     to end its Chrome itself. `session-title-check.py` (run by hand, not part of the full audit) does not pause
     requests for the whole browser and does not watch frames of other sites, so what such a frame sends goes out.

@@ -741,6 +741,9 @@ class Pacer:
     """One shared time slot per request: a caller RESERVES the next slot under a lock, then waits
     for it, so N concurrent workers can never fire together (the old per-worker sleep let every
     worker wake at the same moment). interval = seconds between any two request starts.
+    What is spaced is the moment a request is let go. How long it then takes to leave (setting up the connection, a
+    busy machine) is not waited for, so two requests can ARRIVE closer together than the interval when the first
+    was slow to leave; the rate over time stays the same.
     host: also share the slot with the kit's other processes (_shared_slot); None = this process only."""
 
     def __init__(self, interval, host=None):
