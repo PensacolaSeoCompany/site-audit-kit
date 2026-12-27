@@ -5,6 +5,8 @@ Versions are git tags. Install a tag, never `main`.
 ## 1.2.2 (2026-12-26)
 
 **Fixed**
+- Versions 1.2.0 and 1.2.1 are affected by the browser guard fault below (the guard is not in 1.1.1 or earlier);
+  update from them.
 - The browser guard could let a write reach a site when a tab or Chrome was closed. Chrome lets go of a request it is
   holding for the guard when the page's session ends (a closed tab, a removed frame, an ordinary browser close), and a
   beacon or a keepalive request outlives its page, so one sent just before the close went out. It was seen as a test
@@ -27,13 +29,20 @@ Versions are git tags. Install a tag, never `main`.
     a Node stage kill their Chrome first, remove its temp folder, and then stop as the signal asks; in a Node tool
     puppeteer already killed its Chrome on these signals. Nothing gets out. Before this release the Chrome of
     `render-check.py` closed by itself when its stage got such a signal alone, and sent what it was holding.
+    One case where the stop does not end Chrome first: Lighthouse at the time limit of `run-full-audit.sh` for the
+    page-speed stage. `perf-audit.sh` runs each Lighthouse tier under a `timeout` of its own, which is a process
+    group of its own, so the SIGTERM to the stage's group does not reach it. Lighthouse runs on, still guarded,
+    until it is done or its own limit per tier (`PERF_TIER_TIMEOUT`, 300 s by default) ends it, Chrome first.
   - A stage that is killed outright (SIGKILL) cannot do anything. On Linux its Chrome is now killed a moment later:
     by the system when a Python stage started it, and by a small watcher process (`browser_guard.py watch`) when a
     Node tool guards it; a Node stage that a Python stage runs is told to stop when that Python stage is gone, and
     kills its Chrome with the guard still on. Before this release the Chrome of a Node tool that was killed
     outright stayed up with no guard. Still open in this case: Chrome learns that its stage is gone a moment before
     it is killed, so a request it was holding, or one the page sends in that moment, can get out (not seen
-    when tested, not ruled out), and the temp folder and profile of that Chrome stay. On a system that is not Linux
+    when tested, not ruled out), and the temp folder and profile of that Chrome stay. A limit on Linux: the system
+    drops the parent-death signal when a set-user-ID program is executed, so a Chrome that a Python stage starts
+    through a set-user-ID launcher (a snap-packaged Chromium, for example) is not killed with its stage and is
+    left as on a system that is not Linux (not tested: no such launcher here). On a system that is not Linux
     nothing kills that Chrome: one that `render-check.py` started closes by itself and sends what it was holding;
     one that `session-title-check.py` or a Node tool started stays up with no guard, and everything its page sends
     from then on goes out, until someone ends it.
@@ -41,8 +50,10 @@ Versions are git tags. Install a tag, never `main`.
     and kill a Node tool outright, each while the page sends. The tests of the spacing between stages timed the
     arrival of requests and failed now and then on a busy machine. They now check what the pacer decides: the slot
     each request got, and that none is let go before its slot. A limit that is not new and not changed: the pacer
-    spaces the moments it lets requests go, not their arrival. On a very busy machine a request that is slow to
-    leave can be followed by the next one sooner than the interval; the rate over time stays the same.
+    spaces the moments it lets requests go, not their arrival. Requests are let go at least the interval apart;
+    at the site two can arrive slightly closer together than the interval (the first page of a stage after that
+    stage's robots.txt, for one, on a machine that is not busy too), more so on a busy machine. The rate over
+    time stays the same. README and TERMS now say "let go at least 1 s apart".
   - Not covered: a program of your own that uses `browser_guard.py` and sets its own handler for these signals has
     to end its Chrome itself. `session-title-check.py` (run by hand, not part of the full audit) does not pause
     requests for the whole browser and does not watch frames of other sites, so what such a frame sends goes out.

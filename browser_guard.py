@@ -29,11 +29,17 @@ What is not covered
       told to stop (SIGTERM, SIGHUP, Ctrl-C; the time limit of run-full-audit.sh sends SIGTERM to the stage's process
         group): the stage kills its Chrome first (own_chrome, own_node; in a Node tool puppeteer does). Nothing gets
         out. A program that sets its own handler for one of these signals has to end its Chrome itself.
+      Lighthouse at the time limit of run-full-audit.sh: not stopped. perf-audit.sh runs each tier under a `timeout`
+        of its own, a process group of its own, so the SIGTERM to the stage's group does not reach it. It runs on,
+        still guarded, until it is done or its own limit per tier ends it (told to stop, as above).
       killed outright (SIGKILL), Linux: nothing in the stage can act. The system kills a Chrome that a Python stage
         started (die_with_parent); a watcher process kills the Chrome of a Node tool (watch). Chrome learns that its
         stage is gone a moment before it is killed, so what it was holding, and what the page sends in that moment,
         can get out. Its temp folder and profile stay. A Node stage that a Python stage runs is told to stop when
         that Python stage is gone, and kills its Chrome with the guard still on.
+        Not when a Python stage starts Chrome through a set-user-ID launcher (a snap-packaged Chromium, for
+        example): the system drops the parent-death signal when such a program is executed, and that Chrome is
+        left as in the next case.
       killed outright, not Linux: Chrome is left to itself. One that render-check.py started closes by itself and
         sends what it was holding. One that session-title-check.py or a Node tool started stays up with no guard,
         and everything its page sends from then on goes out, until someone ends it.
@@ -109,7 +115,9 @@ def die_with_parent(sig=signal.SIGKILL):
     """For Popen(preexec_fn=...), in the new process before Chrome is loaded into it: the system sends this process
     sig (SIGKILL when none is named) when the one that started it is gone, however that one ended. Linux only;
     elsewhere this does nothing. The system ties it to the THREAD that starts the child: start Chrome from a thread
-    that lives as long as Chrome is needed (the kit's stages start it from the main thread)."""
+    that lives as long as Chrome is needed (the kit's stages start it from the main thread). The system drops the
+    setting when the new process executes a set-user-ID or set-group-ID program or one with file capabilities
+    (prctl(2)): a Chrome started through such a launcher (a snap-packaged Chromium, for example) is not killed."""
     if _PRCTL:
         try:
             _PRCTL(1, ctypes.c_ulong(sig), ctypes.c_ulong(0), ctypes.c_ulong(0), ctypes.c_ulong(0))

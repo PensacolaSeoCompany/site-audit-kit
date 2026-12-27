@@ -21,13 +21,19 @@ Read this before you run the kit or act on one of its reports.
   own scripts run: they may send a request to fetch their content while the page loads, as they do for any
   visitor. The kit blocks form sends, beacons, PUT, PATCH and DELETE there, and after a test click it blocks
   POST too. This holds when a browser step ends by itself and when it is told to stop (it ran past its time
-  limit, or you stopped it with Ctrl-C or an ordinary `kill`). If a step is killed outright (`kill -9`, or the
+  limit, or you stopped it with Ctrl-C or an ordinary `kill`): the step ends its browser first. One step does
+  not: when the full audit's time limit stops the page-speed step, Lighthouse is not stopped with it, because
+  it runs in a process group of its own. It runs on, with the same blocks in place, until it is done or its own
+  time limit per tier (5 minutes by default) ends it. If a step is killed outright (`kill -9`, or the
   system kills it for lack of memory), its browser is killed a moment later on Linux, and a request it was
   holding back or one the page sends in that moment can still go out; on other systems that browser can stay
-  running with nothing blocked any more, and then everything the page sends goes out until you end it.
-- **It is polite.** By default it reads at most 500 pages, 2 requests at a time, 1 second apart,
-  obeys robots.txt (and its Crawl-delay), and identifies itself as
-  `GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)`.
+  running with nothing blocked any more, and then everything the page sends goes out until you end it. The same
+  as on other systems holds on Linux for a browser that the render check started through a set-user-ID launcher
+  (a snap-packaged Chromium, for example): Linux drops the parent-death signal there.
+- **It is polite.** By default it reads at most 500 pages, 2 requests at a time, let go at least 1 second
+  apart (they can arrive at your site slightly closer together than that, more so when the machine that runs
+  the kit is busy; the rate over time stays the same), obeys robots.txt (and its Crawl-delay), and identifies
+  itself as `GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)`.
 
 ## Consent
 

@@ -15,6 +15,9 @@
  * removes nothing; close() removes the folder of its lock socket, and the profile puppeteer made for it, once it is gone.
  * A stage that is stopped from outside never reaches close():
  *   told to stop (SIGTERM, SIGHUP, Ctrl-C): puppeteer kills the Chrome it started. Nothing gets out.
+ *   Lighthouse at the time limit of run-full-audit.sh: not stopped. perf-audit.sh runs it under a `timeout` of its
+ *     own, a process group of its own, so that stop does not reach this process. It runs on, still guarded, until
+ *     it is done or its own limit per tier tells it to stop.
  *   killed outright (SIGKILL), Linux: a watcher process (browser_guard.py watch, started by guardPage) kills that
  *     Chrome once this process is gone. Chrome learns a moment earlier that its guard is gone, so what it was
  *     holding, and what the page sends in that moment, can get out. Its profile and lock folder stay.

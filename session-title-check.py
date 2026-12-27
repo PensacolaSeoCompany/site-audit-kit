@@ -20,9 +20,11 @@ submitted and nothing is POSTed. It never types into a field or logs in.
 What the page itself sends is put to browser_guard.py for the page's own session only: there is no second pause for
 the whole browser, and frames of other sites are not watched, so a beacon or a form such a frame sends goes out.
 Chrome is ended by killing it (a Chrome asked to close sends what it was holding), then its temp folder is removed;
-the same when the tool is told to stop (SIGTERM, SIGHUP, Ctrl-C; its profile under $KIT_WORK stays then). If the
-tool is killed outright, Linux kills its Chrome a moment later; on another system that Chrome stays up with no guard
-until someone ends it.
+the same when the tool is told to stop (SIGTERM, SIGHUP, Ctrl-C). Its profile under $KIT_WORK stays after SIGTERM
+and SIGHUP; after Ctrl-C it is removed, as at an ordinary end, once the tool has reached the page (before that it
+stays). If the tool is killed outright, Linux kills its Chrome a moment later; on another system, and on Linux when
+Chrome is started through a set-user-ID launcher (a snap-packaged Chromium, for example: Linux drops the
+parent-death signal there), that Chrome stays up with no guard until someone ends it.
 Polite (crawl_transport.py): the browser sends the kit's user agent; the start page and every link's address are
 checked against robots.txt first (a forbidden link is not clicked, its hop says refused) and wait their turn.
 hop kinds: {"click": "<css selector of an <a href>>"} | {"click_text": "<substring of link text>"}
