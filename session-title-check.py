@@ -17,6 +17,9 @@ plan.json = {"start": "<url>", "hops": [ {...}, ... ], "label": "..."}
 READ-ONLY: GET/HEAD only. It clicks ANCHORS (<a href>) and uses history back/forward; a "click"
 selector that is not an <a href> (a button, a submit, a form control) is refused, so no form is
 submitted and nothing is POSTed. It never types into a field or logs in.
+What the page itself sends is put to browser_guard.py for the page's own session only: there is no second pause for
+the whole browser, and frames of other sites are not watched, so a beacon or a form such a frame sends goes out.
+Chrome is ended by killing it (a Chrome asked to close sends what it was holding), then its temp folder is removed.
 Polite (crawl_transport.py): the browser sends the kit's user agent; the start page and every link's address are
 checked against robots.txt first (a forbidden link is not clicked, its hop says refused) and wait their turn.
 hop kinds: {"click": "<css selector of an <a href>>"} | {"click_text": "<substring of link text>"}
@@ -180,12 +183,13 @@ def main():
         sys.exit("FATAL: no Chrome found. Install google-chrome or chromium, or set CHROME_BIN.")
     os.makedirs(KIT_WORK, exist_ok=True)
     profile = tempfile.mkdtemp(prefix="cdp-title-", dir=KIT_WORK)
+    chrome_tmp, chrome_env = browser_guard.chrome_tmp()
     proc = subprocess.Popen(
         [CHROME, "--headless=new", f"--remote-debugging-port={port}",
          f"--user-data-dir={profile}", "--no-sandbox", "--disable-gpu",
          "--disable-dev-shm-usage", "--window-size=1400,2000", "--remote-allow-origins=*",
          f"--user-agent={UA}", "about:blank"],
-        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=chrome_env, start_new_session=True)
 
     ws_url = None
     for _ in range(80):
@@ -248,7 +252,8 @@ def main():
             print(f"hop {n}: {how} -> {p_late.get('url') if isinstance(p_late,dict) else p_late} "
                   f"| title={p_late.get('title') if isinstance(p_late,dict) else '?'}", flush=True)
     finally:
-        browser_guard.end_chrome(proc, 10)   # killed first: a closing Chrome sends the writes it was holding for the guard
+        # killed first: a closing Chrome sends the writes it was holding for the guard; then the temp folder it used
+        browser_guard.end_chrome(proc, 10, tmp=chrome_tmp)
         c.close()
         shutil.rmtree(profile, ignore_errors=True)
         _tx.mark(plan["start"])

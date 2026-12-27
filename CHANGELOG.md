@@ -9,10 +9,22 @@ Versions are git tags. Install a tag, never `main`.
   holding for the guard when the page's session ends (a closed tab, a removed frame, an ordinary browser close), and a
   beacon or a keepalive request outlives its page, so one sent just before the close went out. It was seen as a test
   that failed some of the time (a beacon from a frame of another site in `render-check.py`), and the same could happen
-  in every browser stage. Now the requests the guard watches are also paused for the whole browser, by a session that
-  stays until Chrome is gone, and every guarded Chrome is ended by killing its process, never by asking it to close.
-  `browser.close()` on a browser that `guardPage` guards does the same. New tests end a tab and a browser while a page
-  and its frame send without a pause; they failed on the old code every time.
+  in every browser stage. Now `render-check.py` and the Node stages (Lighthouse, the tracker check, the content,
+  filter and click checks, the on-page render) also pause the requests the guard watches for the whole browser, by a
+  session that stays until Chrome is gone, and a stage that ends by itself ends its Chrome by killing the process, not
+  by asking it to close. `browser.close()` on a browser that `guardPage` guards does the same. New tests end a tab and
+  a browser while a page and its frame send without a pause; they failed on the old code every time.
+  - A killed Chrome removes nothing it made in the temp folder, so the stage does. Each Chrome that `render-check.py`
+    or `session-title-check.py` starts gets a temp folder of its own, removed once that Chrome and its other
+    processes are gone. A Node stage that a Python stage runs (the tracker, content and filter checks) gets one for
+    itself and its Chrome. `browser.close()` on a guarded browser removes the folder of that Chrome's lock socket and
+    the profile puppeteer made for it.
+  - A Node stage no longer asks the guard about requests of a Chrome it has killed, and an answer that has no reader
+    any more is dropped. Before, such a late question could end the stage with `BrokenPipeError` on a busy machine.
+  - Not covered, as before this release: a stage that is stopped from outside (a signal, the time limit of
+    `run-full-audit.sh`) does not end its Chrome this way, and a write that Chrome was holding can go out then.
+    `session-title-check.py` (run by hand, not part of the full audit) kills its Chrome too, but it does not pause
+    requests for the whole browser and does not watch frames of other sites.
 
 **Changed**
 - Rule and finding text no longer says that AI crawlers do not run scripts. When measured, some AI crawlers ran no scripts

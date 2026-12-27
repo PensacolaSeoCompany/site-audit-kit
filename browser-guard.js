@@ -11,7 +11,10 @@
  *   g.freeze = true;                                // the page may not go anywhere else (g.tried counts attempts)
  *   await g.done();                                 // after the browser is closed
  * guardPage also guards the whole browser (a request Chrome lets go when a tab or a frame is closed is held again), and
- * makes browser.close() kill Chrome: a Chrome that is asked to close sends the writes it was holding.
+ * makes browser.close() kill Chrome: a Chrome that is asked to close sends the writes it was holding. A killed Chrome
+ * removes nothing; close() removes the folder of its lock socket, and the profile puppeteer made for it, once it is gone.
+ * Not covered: a stage that is stopped hard from outside (SIGKILL) never reaches close(); its Chrome stays up with
+ * no guard and sends what it was holding.
  *
  * As a program it runs Lighthouse in a guarded Chrome (perf-audit.sh):
  *   node browser-guard.js lighthouse <url> <lighthouse> [lighthouse options]
@@ -21,6 +24,7 @@
 'use strict';
 const fs = require('fs');
 const net = require('net');
+const os = require('os');
 const path = require('path');
 const { spawn } = require('child_process');
 const KIT_HOME = path.resolve(__dirname);
@@ -71,17 +75,19 @@ function connect(url) {
         try { send(JSON.stringify({ id, ...q }) + '\n'); } catch (e) { fail(e); }
       });
     },
-    end() { if (child) child.stdin.end(); else input.destroy(); },
+    // nothing is asked after this: an answer would have no reader
+    end() { dead = dead || 'the guard is done'; if (child) child.stdin.end(); else input.destroy(); },
   };
 }
 
 class Guard {
   constructor(url, line, watch, root) {
     Object.assign(this, { url, line, watch, root: root || [], refused: null, why: '', error: null, clicked: false, freeze: false, loads: 0, tried: 0,
-      went: [], writes: 0, pending: 0, onRefused: null });
+      went: [], writes: 0, pending: 0, onRefused: null, over: false });
   }
 
   async paused(session, ev, isMain) {
+    if (this.over) return;      // Chrome was killed: the request died with it, and what is still read here needs no answer
     const main = isMain(ev), u = ev.request.url, web = /^https?:/i.test(u);
     let no = '';
     if (main && web) { this.tried++; this.went.push(u); }
@@ -142,25 +148,54 @@ async function makeGuard(url) {
   return new Guard(url, line, hello.watch, hello.root);
 }
 
-/** End a Chrome puppeteer started by killing it. Asked to close, Chrome first sends the writes it was holding. */
-async function killBrowser(browser) {
+/** What a Chrome that is killed leaves in the temp folder, read while it runs: the folder of its lock socket (the
+ * link in its own profile names it; Chrome removes it only when it closes by itself) and, when puppeteer made the
+ * profile, that profile (puppeteer removes it, but not always while Chrome's other processes still write there).
+ * Only folders this Chrome made, by their exact paths; a profile the stage chose itself is the stage's. */
+function leftovers(browser) {
+  const out = [], tmp = [path.resolve(os.tmpdir())];
+  try { tmp.push(fs.realpathSync(os.tmpdir())); } catch (e) { /* as given */ }
+  const mine = (d, re) => tmp.includes(path.dirname(d)) && re.test(path.basename(d));
+  try {
+    const arg = (browser.process().spawnargs || []).find((a) => a.startsWith('--user-data-dir='));
+    const profile = path.resolve(arg.slice('--user-data-dir='.length));
+    if (mine(profile, /^puppeteer_dev_chrome_profile-/)) out.push(profile);
+    const sock = path.dirname(fs.readlinkSync(path.join(profile, 'SingletonSocket')));
+    if (mine(sock, /\.chrom[\w.]*\.[A-Za-z0-9]{6}$/i)) out.push(sock);
+  } catch (e) { /* cannot be told for sure: nothing is removed */ }
+  return out;
+}
+
+/** End a Chrome puppeteer started by killing it, with its other processes (puppeteer starts it as a group of its
+ * own). Asked to close, Chrome first sends the writes it was holding.
+ * guards: the guards of its pages; they stop asking, the requests they were asked about died with Chrome. */
+async function killBrowser(browser, guards) {
   const proc = browser.process();
   if (!proc) throw new Error('browser guard: this Chrome was not started here, so it cannot be ended safely');
+  const left = browser.guardLeft || leftovers(browser);
   if (proc.exitCode === null && proc.signalCode === null) {
     const gone = new Promise((r) => proc.once('exit', r));
-    proc.kill('SIGKILL');
+    try { process.kill(-proc.pid, 'SIGKILL'); } catch (e) { proc.kill('SIGKILL'); }
+    for (const g of guards || []) g.over = true;
     await gone;
+  }
+  for (const g of guards || []) g.over = true;
+  for (let i = 0; i < 20 && left.some((d) => fs.existsSync(d)); i++) {
+    if (i) await new Promise((r) => setTimeout(r, 100));
+    for (const d of left) { try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) { /* once more */ } }
   }
 }
 
 async function guardPage(page, url) {
   const g = await makeGuard(url);
   const browser = page.browser();
-  if (!browser.guarded) {
-    browser.guarded = true;
+  if (!browser.guards) {
+    browser.guards = [];
+    browser.guardLeft = leftovers(browser);
     await g.attachBrowser(await browser.target().createCDPSession());
-    browser.close = () => killBrowser(browser);
+    browser.close = () => killBrowser(browser, browser.guards);
   }
+  browser.guards.push(g);
   const cdp = await page.createCDPSession();
   const main = (await cdp.send('Page.getFrameTree')).frameTree.frame.id;
   await g.attach(cdp, (ev) => ev.resourceType === 'Document' && ev.frameId === main);
@@ -174,7 +209,7 @@ async function lighthouse(url, bin, args) {
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
   let child = null, code = null;
   const stop = () => { if (child && child.exitCode === null) child.kill('SIGTERM'); };
-  const closeAll = async () => { stop(); await killBrowser(browser).catch(() => {}); await g.done(); };
+  const closeAll = async () => { stop(); await killBrowser(browser, [g]).catch(() => {}); await g.done(); };
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, async () => { await closeAll(); process.exit(1); });
   try {
     // every tab Lighthouse opens waits until it is guarded

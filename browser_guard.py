@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""browser_guard.py: what a page may do in the kit's browser. ONE policy for every stage that opens a page in Chrome.
+"""browser_guard.py: what a page may do in the kit's browser. ONE policy; every stage that opens a page in Chrome asks it.
 READ-ONLY: this module opens nothing itself; it answers "may this request go out?".
 
 robots.txt
@@ -9,8 +9,8 @@ robots.txt
   - Frames on the page's own host are checked the same way; a forbidden one stays empty and the page is still judged.
     Frames of other sites, and the files a page loads (scripts, styles, images, data), are part of the page.
 Writing
-  - Always cancelled, to every host: beacons (navigator.sendBeacon, <a ping>, policy reports), forms that send
-    themselves (a page or frame request that is not GET or HEAD), and PUT, PATCH, DELETE.
+  - Cancelled when the guard is asked about them, whatever the host: beacons (navigator.sendBeacon, <a ping>, policy
+    reports), forms that send themselves (a page or frame request that is not GET or HEAD), and PUT, PATCH, DELETE.
   - A POST made by the page's own script with fetch or XMLHttpRequest while it LOADS goes out: many sites read their
     content that way (GraphQL, WordPress admin-ajax.php), and a render without it would show a broken page and give
     false findings. No kit stage makes such a request itself.
@@ -18,9 +18,15 @@ Writing
 Cancelled requests fail with net::ERR_ABORTED, which no check counts as a fault of the page.
 Closing
   - Chrome lets go of a request it holds for the guard when the page's session ends (a tab that is closed, a frame
-    that is removed, Browser.close), and a beacon or a keepalive request outlives its page. So the same requests are
-    paused a second time for the whole browser (ROOT_WATCH, a session that stays until Chrome is gone), and Chrome is
-    ended by killing its process (end_chrome), never by asking it to close: a held request dies with it.
+    that is removed, Browser.close), and a beacon or a keepalive request outlives its page. So render-check.py and the
+    Node stages pause the same requests a second time for the whole browser (ROOT_WATCH, a session that stays until
+    Chrome is gone), and a stage that ends by itself ends its Chrome by killing the process (end_chrome, or
+    browser.close() on a browser that browser-guard.js guards), not by asking it to close: a held request dies with it.
+What is not covered
+  - session-title-check.py watches the one page it drives and nothing else: no pause for the whole browser, and
+    frames of other sites are not watched, so what such a frame sends goes out.
+  - A stage that is stopped from outside (a signal, the time limit of run-full-audit.sh) does not get to end its
+    Chrome this way. A Chrome that is left to shut down by itself, or left running, can send what it was holding.
 
 How it is applied: Chrome is set up with WATCH, pauses the requests of PATTERNS, and the stage asks decide(). render-check.py
 and session-title-check.py call it directly; the Node stages use browser-guard.js, which asks over a pipe (run_node,
@@ -28,9 +34,12 @@ or `browser_guard.py serve <url>` when the Node tool was started by hand).
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 import threading
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import crawl_transport as _tx  # noqa: E402
@@ -46,7 +55,8 @@ LEAVING_JS = """addEventListener('pagehide', () => {
   window.fetch = () => new Promise(() => {});
   XMLHttpRequest.prototype.send = () => {};
 }, {capture: true});"""
-# what every page session is set to, frames of other sites included
+# what a page session is set to; the last entry makes Chrome hand over the frames of other sites, for a caller that
+# then sets them to the same (render-check.py and browser-guard.js do, session-title-check.py does not)
 WATCH = (("Page.enable", {}), ("Page.addScriptToEvaluateOnNewDocument", {"source": LEAVING_JS}),
          ("Fetch.enable", {"patterns": PATTERNS}),
          ("Target.setAutoAttach", {"autoAttach": True, "waitForDebuggerOnStart": True, "flatten": True,
@@ -58,14 +68,51 @@ WATCH = (("Page.enable", {}), ("Page.addScriptToEvaluateOnNewDocument", {"source
 ROOT_WATCH = (("Fetch.enable", {"patterns": PATTERNS}),)
 
 
-def end_chrome(proc, wait=15):
-    """End a Chrome this process started (a subprocess.Popen): SIGKILL, not Browser.close. Its own processes end with it."""
+def chrome_tmp():
+    """A new, empty temp folder for ONE Chrome, and the environment that makes Chrome use it (TMPDIR). A Chrome that is
+    killed removes nothing it made there (the profile it picks when it is given none, the folder of its lock socket),
+    so end_chrome removes the folder. Start that Chrome with start_new_session=True: end_chrome can then end all of its
+    processes at once, and none of them is left to write into the folder again. -> (path, env)"""
+    d = tempfile.mkdtemp(prefix="kit-chrome-")
+    return d, dict(os.environ, TMPDIR=d)
+
+
+def _group_gone(pgid):
+    try:
+        os.killpg(pgid, 0)
+    except ProcessLookupError:
+        return True
+    except OSError:
+        pass
+    return False
+
+
+def end_chrome(proc, wait=15, tmp=None):
+    """End a Chrome this process started (a subprocess.Popen): SIGKILL, not Browser.close. When Chrome leads a process
+    group of its own (start_new_session=True) the whole group is killed; else its other processes end soon after it.
+    tmp: the folder chrome_tmp() made for this Chrome; removed once Chrome is gone (kept when it could not be ended)."""
+    group = None
     if proc.poll() is None:
+        try:
+            if os.getpgid(proc.pid) == proc.pid:
+                group = proc.pid
+                os.killpg(group, 9)
+        except OSError:
+            pass
         proc.kill()
     try:
         proc.wait(timeout=wait)
     except subprocess.TimeoutExpired:
-        pass
+        return
+    end = time.time() + 5              # the group's other processes are killed too; they are gone a moment later
+    while group and not _group_gone(group) and time.time() < end:
+        time.sleep(0.02)
+    for _ in range(20):
+        if not tmp or not os.path.isdir(tmp):
+            break
+        shutil.rmtree(tmp, ignore_errors=True)
+        if os.path.isdir(tmp):
+            time.sleep(0.1)
 
 
 def bare_host(u):
@@ -118,15 +165,23 @@ class Guard:
 
 def serve(url, rd, wr):
     """Answer browser-guard.js: one JSON object a line in, one out, until the pipe closes. Fails closed: the Node side
-    cancels what it gets no answer for."""
+    cancels what it gets no answer for.
+    The Node side stops listening after its last question (Guard.done), and questions about requests of a Chrome that
+    is already gone can still be on their way then. Such an answer has no reader: it is dropped, nothing of it is kept
+    for later (answers are written straight to the pipe), and the questions are still read to the end, so the Node side
+    never waits on a full pipe."""
     g = Guard(url)
+    fd, heard = wr.fileno(), True
 
     def say(d):
-        wr.write((json.dumps(d) + "\n").encode())
-        wr.flush()
+        b = (json.dumps(d) + "\n").encode()
+        while b:
+            b = b[os.write(fd, b):]
     say({"watch": WATCH, "root": ROOT_WATCH})
     try:
         for line in iter(rd.readline, b""):
+            if not heard:
+                continue
             q = json.loads(line)
             op, a = q.get("op"), {"id": q.get("id")}
             try:
@@ -143,8 +198,11 @@ def serve(url, rd, wr):
                     _tx.mark(url)
             except Exception as e:
                 a.update(no="error", error=f"{type(e).__name__}: {str(e)[:160]}")
-            say(dict(a, refused=g.refused, why=g.why()))
-    except (BrokenPipeError, ValueError):
+            try:
+                say(dict(a, refused=g.refused, why=g.why()))
+            except BrokenPipeError:
+                heard = False          # the Node side has closed its end; see above
+    except ValueError:
         pass
     _tx.mark(url)
     return g
@@ -152,14 +210,26 @@ def serve(url, rd, wr):
 
 def run_node(argv, url, timeout, env=None):
     """Run a Node stage that uses browser-guard.js and answer its questions from this process (one robots.txt read for
-    both). -> (CompletedProcess, Guard). Raises subprocess.TimeoutExpired like subprocess.run."""
+    both). -> (CompletedProcess, Guard). Raises subprocess.TimeoutExpired like subprocess.run.
+    The stage and its Chrome get a temp folder of their own (TMPDIR), removed when the stage has ended: a Chrome that
+    is killed removes nothing it made there."""
     q_r, q_w = os.pipe()          # node asks -> we read
     a_r, a_w = os.pipe()          # we answer -> node reads
     got = {}
-    with os.fdopen(q_r, "rb") as rd, os.fdopen(a_w, "wb") as wr:
+    env = dict(os.environ if env is None else env)
+    inside = env.get("TMPDIR")
+    tmp = env["TMPDIR"] = tempfile.mkdtemp(prefix="kit-node-", dir=inside if inside and os.path.isdir(inside) else None)
+    try:
+        return _run_node(argv, url, timeout, env, q_r, q_w, a_r, a_w, got)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _run_node(argv, url, timeout, env, q_r, q_w, a_r, a_w, got):
+    with os.fdopen(q_r, "rb") as rd, os.fdopen(a_w, "wb", buffering=0) as wr:
         try:
             p = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
-                                 pass_fds=(q_w, a_r), env=dict(os.environ if env is None else env, GUARD_FDS=f"{a_r},{q_w}"))
+                                 pass_fds=(q_w, a_r), env=dict(env, GUARD_FDS=f"{a_r},{q_w}"))
         finally:
             os.close(q_w)
             os.close(a_r)

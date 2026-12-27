@@ -20,7 +20,8 @@ Read this before you run the kit or act on one of its reports.
   logs in, fills in a form or edits anything. A few pages are also opened in a real browser, where the page's
   own scripts run: they may send a request to fetch their content while the page loads, as they do for any
   visitor. The kit blocks form sends, beacons, PUT, PATCH and DELETE there, and after a test click it blocks
-  POST too.
+  POST too. If a browser step is stopped before it has finished (it ran past its time limit, or you stopped it),
+  a request the browser was holding back can still go out.
 - **It is polite.** By default it reads at most 500 pages, 2 requests at a time, 1 second apart,
   obeys robots.txt (and its Crawl-delay), and identifies itself as
   `GrokBot-SiteAudit (+https://github.com/PensacolaSeoCompany/site-audit-kit)`.

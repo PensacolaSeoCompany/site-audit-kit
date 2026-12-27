@@ -10,12 +10,15 @@ Run: python3 -I tests/test_browser_guard.py
               page's own script needs to show its text does, so the render is the visitor's; after a click nothing but
               GET and HEAD goes out
   closing     a page and its frame of another site that send without a pause: nothing they sent reaches the server when
-              the tab or Chrome is closed while they send (a request Chrome holds for the guard must not be let go)
+              the tab or Chrome is closed while they send (a request Chrome holds for the guard must not be let go);
+              the same on a busy machine; and a Chrome that was killed leaves nothing in the temp folder
+  line        the pipe between a Node stage and browser_guard.py: questions that arrive after the stage stopped
+              listening do not break the stage
   pace        the first request of a stage waits a full interval after the last one of the stage before
 
 The pages are written here and served by a local server (127.0.0.1 and localhost only). Each browser test is skipped,
 with the reason, when Chrome, puppeteer-core or Lighthouse is missing. Output under tests/_out/p3/guard/."""
-import http.server, json, os, shutil, socketserver, subprocess, sys, threading, time, unittest
+import http.server, json, os, shutil, socketserver, subprocess, sys, tempfile, threading, time, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -223,25 +226,42 @@ class Writing(Stage):
             self.assertIn(key, r.stdout, r.stdout + r.stderr)
 
 
-# One guarded page in render-check.py's Chrome, left sending for a moment, then ended. Prints how many writes were cancelled.
-CLOSE_PY = """import importlib.util, sys
+# One guarded page in render-check.py's Chrome, left sending, then ended. Prints how many writes were cancelled.
+# It is ended once the guard has cancelled writes of the page AND of its frame of another site (so both were open and
+# sending), not after a fixed time: a busy machine needs longer. LIMIT is only the upper bound of each wait.
+LIMIT = 90
+CLOSE_PY = """import importlib.util, sys, time
+from urllib.parse import urlparse
 spec = importlib.util.spec_from_file_location('rc_close', 'render-check.py')
 rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
 url, tab = sys.argv[1], sys.argv[2] == 'tab'
 c = rc.CDP()
+hosts, last = set(), [time.time()]
 try:
     tid = c.call('Target.createTarget', {'url': 'about:blank'})['targetId']
     sid = c.call('Target.attachToTarget', {'targetId': tid, 'flatten': True})['sessionId']
     c._watch(sid, tid, url)
+    decide = c.guard.decide
+    def noted(u, *a, **k):
+        no = decide(u, *a, **k)
+        last[0] = time.time()
+        if no == 'write':
+            hosts.add(urlparse(u).hostname)
+        return no
+    c.guard.decide = noted
     c.call('Page.navigate', {'url': url}, session=sid)
-    c.wait_event('Never.sent', sid, 0.4)             # the guard answers Chrome meanwhile
+    end = time.time() + __LIMIT__
+    while time.time() < end and not (hosts >= {'127.0.0.1', 'localhost'} and c.guard.writes > 40):
+        c.wait_event('Never.sent', sid, 0.05)        # the guard answers Chrome meanwhile
     if tab:
         c.call('Target.closeTarget', {'targetId': tid})
-        c.wait_event('Never.sent', sid, 0.4)
+        last[0] = time.time()
+        while time.time() < end and time.time() - last[0] < 0.5:     # until Chrome asks about nothing more of that tab
+            c.wait_event('Never.sent', sid, 0.05)
 finally:
     c.close()
 print('cancelled', c.guard.writes)
-"""
+""".replace('__LIMIT__', str(LIMIT))
 # The same in a Node stage.
 CLOSE_JS = """const puppeteer = __PUPPETEER__;
 const { guardPage } = require(__GUARD__);
@@ -250,10 +270,18 @@ const { guardPage } = require(__GUARD__);
     args: ['--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage'] });
   const p = await b.newPage();
   const g = await guardPage(p, process.argv[2]);
+  const hosts = new Set(), ask = g.line.ask;
+  let last = Date.now();
+  g.line.ask = (q) => ask(q).then((a) => {
+    last = Date.now();
+    if (q.op === 'decide' && a.no === 'write') hosts.add(new URL(q.url).hostname);
+    return a;
+  });
+  const until = async (ok) => { for (const end = Date.now() + __LIMIT__ * 1000; Date.now() < end && !ok();) await new Promise((r) => setTimeout(r, 50)); };
   try {
-    await g.load(() => p.goto(process.argv[2], { waitUntil: 'load', timeout: 60000 }));
-    await new Promise((r) => setTimeout(r, 400));
-    if (process.argv[3] === 'tab') { await p.close(); await new Promise((r) => setTimeout(r, 400)); }
+    await g.load(() => p.goto(process.argv[2], { waitUntil: 'load', timeout: __LIMIT__ * 1000 }));
+    await until(() => hosts.has('127.0.0.1') && hosts.has('localhost') && g.writes > 40);   // both are open and sending
+    if (process.argv[3] === 'tab') { await p.close(); last = Date.now(); await until(() => Date.now() - last > 500); }
   } finally { await b.close(); await g.done(); }
   console.log('cancelled', g.writes);
 })().catch((e) => { console.error(String(e && e.stack || e)); process.exit(1); });
@@ -273,18 +301,26 @@ class Closing(Stage):
         self.assertGreater(int(r.stdout.split('cancelled')[1].split()[0]), 20, r.stdout)
         self.assertEqual(self.srv.writes(), [], 'writes that reached the server')
 
-    def py(self, how):
-        return self.run_stage(PY, '-c', CLOSE_PY, self.u('/storm'), how)
+    def py(self, how, **kw):
+        return self.run_stage(PY, '-c', CLOSE_PY, self.u('/storm'), how, timeout=3 * LIMIT, **kw)
 
-    def node(self, how):
+    def js(self):
         js = os.path.join(OUT, 'closing.cjs')
         os.makedirs(OUT, exist_ok=True)
         with open(js, 'w') as f:
-            f.write(CLOSE_JS.replace('__PUPPETEER__', kit_env.puppeteer_require_js())
+            f.write(CLOSE_JS.replace('__PUPPETEER__', kit_env.puppeteer_require_js()).replace('__LIMIT__', str(LIMIT))
                     .replace('__GUARD__', json.dumps(os.path.join(ROOT, 'browser-guard.js'))))
+        return js
+
+    def node(self, how, **kw):
         os.makedirs(os.path.join(OUT, 'work'), exist_ok=True)
-        r, _ = browser_guard.run_node(['node', js, self.u('/storm'), how], self.u('/storm'), timeout=120, env=env('work'))
+        r, _ = browser_guard.run_node(['node', self.js(), self.u('/storm'), how], self.u('/storm'), timeout=3 * LIMIT,
+                                      env=env('work', **kw))
         return r
+
+    def node_alone(self, how, **kw):
+        """Not run by a Python stage: browser-guard.js starts browser_guard.py itself (click-test.js, onpage/render.js)."""
+        return self.run_stage('node', self.js(), self.u('/storm'), how, timeout=3 * LIMIT, **kw)
 
     def test_render_check_chrome_closed_while_the_page_sends(self):
         self.ended(self.py('browser'))
@@ -297,6 +333,69 @@ class Closing(Stage):
 
     def test_node_stage_tab_closed_while_the_page_sends(self):
         self.ended(self.node('tab'))
+
+    def test_node_stage_ends_cleanly_on_a_busy_machine(self):
+        """On a busy machine the Node side is still reading what the killed Chrome sent when the stage is over, and it
+        asked about those requests after it had stopped listening: the answer had no reader and the stage ended with
+        BrokenPipeError. Busy loops make the machine busy here; they are stopped by their process ids."""
+        busy = [subprocess.Popen([sys.executable, '-c', 'while True: pass'], stdin=subprocess.DEVNULL)
+                for _ in range(min(max(os.cpu_count() or 4, 6), 16))]
+        try:
+            for _ in range(5):
+                self.srv.seen.clear()
+                self.ended(self.node('browser'))
+        finally:
+            for b in busy:
+                b.kill()
+            for b in busy:
+                b.wait()
+
+    def test_a_killed_chrome_leaves_nothing_in_the_temp_folder(self):
+        """A Chrome that is killed removes nothing: its temp profile (render-check.py) and the folder of its lock
+        socket (every Chrome) stayed in the temp folder. The stage removes them once Chrome is gone.
+        A Node tool that no Python stage runs can only remove the folders it can name: an empty file that Chrome was
+        making at the moment it was killed may stay, so folders are counted there."""
+        for name, run, files in (('render-check.py', self.py, True), ('a Node stage', self.node, True),
+                                 ('a Node tool run alone', self.node_alone, False)):
+            tmp = tempfile.mkdtemp(prefix='kit-test-')         # in the system temp folder: Chrome needs a short path
+            try:
+                self.srv.seen.clear()
+                self.ended(run('browser', TMPDIR=tmp))
+                left = lambda: [x for x in os.listdir(tmp) if files or os.path.isdir(os.path.join(tmp, x))]
+                end = time.monotonic() + 20
+                while left() and time.monotonic() < end:
+                    time.sleep(0.2)
+                self.assertEqual(left(), [], f'{name}: left in the temp folder')
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+
+
+# A stand-in for a Node stage, without a browser: it asks its last question, stops listening, and then still asks
+# about requests of a Chrome that is gone, as browser-guard.js did on a busy machine.
+LATE_PY = """import json, os
+r, w = (int(x) for x in os.environ['GUARD_FDS'].split(','))
+rd = os.fdopen(r, 'rb')
+ask = lambda d: os.write(w, (json.dumps(d) + chr(10)).encode())
+assert 'watch' in json.loads(rd.readline())
+ask({'id': 1, 'op': 'decide', 'url': 'http://site.example/a', 'method': 'PUT', 'kind': 'Fetch'})
+assert json.loads(rd.readline())['no'] == 'write'
+ask({'id': 2, 'op': 'mark'})
+assert json.loads(rd.readline())['id'] == 2
+rd.close()
+for i in range(3, 400):
+    ask({'id': i, 'op': 'decide', 'url': 'http://site.example/late', 'method': 'PUT', 'kind': 'Fetch'})
+print('output complete')
+"""
+
+
+class Line(unittest.TestCase):
+    def test_questions_after_the_stage_stopped_listening_do_not_break_it(self):
+        os.makedirs(os.path.join(OUT, 'work'), exist_ok=True)
+        tx.set_robots('http://site.example', tx.Robots('User-agent: *\nDisallow:\n'))
+        r, g = browser_guard.run_node([sys.executable, '-c', LATE_PY], 'http://site.example/', timeout=60,
+                                      env=dict(env('work'), CRAWL_DELAY='0'))
+        self.assertEqual((r.returncode, r.stdout.strip(), r.stderr), (0, 'output complete', ''))
+        self.assertIn(g.writes, (1, 2))                    # asked while the stage listened, and the first after; the rest dropped
 
 
 class Policy(unittest.TestCase):

@@ -335,7 +335,9 @@ def _profile_args(tag=None):
     """--user-data-dir = $RUN_TMP/chrome when RUN_TMP is set: ONE profile reused by every Chrome of the run (stages
     run one after another), because Chrome never removes an explicit --user-data-dir and nothing here deletes (a
     profile per launch kept ~5 MB each). Cache is off (--disk-cache-size=1) so no stage reads another stage's cached
-    copy of the page. Without RUN_TMP Chrome picks, and removes, its own temp profile under TMPDIR."""
+    copy of the page. Without RUN_TMP Chrome picks its own temp profile, inside the temp folder this Chrome alone was
+    given (browser_guard.chrome_tmp); CDP.close removes that folder after Chrome has been killed, which removes nothing
+    itself."""
     rt = os.environ.get("RUN_TMP")
     if not rt:
         return []
@@ -367,10 +369,15 @@ class CDP:
         def _child_fds():
             os.dup2(r_in, 3, inheritable=True); os.dup2(w_out, 4, inheritable=True)
         # close_fds=False: Python's own fds are non-inheritable (PEP 446), so only 0-4 reach Chrome
-        self.proc = subprocess.Popen(
-            [CHROME, *CHROME_ARGS, "--remote-debugging-pipe", *_profile_args(), "about:blank"],
-            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            preexec_fn=_child_fds, close_fds=False)
+        self._tmp, env = browser_guard.chrome_tmp()
+        try:
+            self.proc = subprocess.Popen(
+                [CHROME, *CHROME_ARGS, "--remote-debugging-pipe", *_profile_args(), "about:blank"],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env,
+                preexec_fn=_child_fds, close_fds=False, start_new_session=True)    # a group of its own: end_chrome
+        except BaseException:
+            os.rmdir(self._tmp)        # Chrome did not start: the folder is still empty
+            raise
         os.close(r_in); os.close(w_out)
         self._buf, self._id, self.events = b"", 0, []
         self._nav = {}                 # per session: (main frame id, browser_guard.Guard) (see _watch)
@@ -826,7 +833,8 @@ class CDP:
 
     def _close(self):
         # killed, not asked to close: a closing Chrome sends the writes it was holding for the guard (browser_guard.py)
-        browser_guard.end_chrome(self.proc)
+        # its temp folder goes once it is gone: a killed Chrome leaves its profile there
+        browser_guard.end_chrome(self.proc, tmp=self._tmp)
         for fd in (self._w, self._r):
             try:
                 os.close(fd)
