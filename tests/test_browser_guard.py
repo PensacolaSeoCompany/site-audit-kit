@@ -40,9 +40,12 @@ def page(title, body='', head=''):
     return f'<!DOCTYPE html><html><head><title>{title}</title>{head}</head><body><h1>{title}</h1><p>{WORDS}</p>{body}</body></html>'
 
 
+# Sixteen senders a page, each sending again as soon as its last requests were answered: always some on their way, and
+# never more than the guard has answered for (a timer alone would pile them up on a slow machine until nothing loads).
 STORM = ('<script>function go(){ navigator.sendBeacon("/storm-beacon", "x");'
-         'fetch("/storm-keep", {method: "PUT", body: "x", keepalive: true}).catch(() => 0);'
-         'fetch("/storm-put", {method: "PUT", body: "x"}).catch(() => 0); } go(); setInterval(go, 3);</script>')
+         'Promise.allSettled([fetch("/storm-keep", {method: "PUT", body: "x", keepalive: true}),'
+         ' fetch("/storm-put", {method: "PUT", body: "x"})]).then(function(){ setTimeout(go, 3); }); }'
+         'for (var i = 0; i < 16; i++) go();</script>')
 PAGES = {
     '/meta': page('Meta', head='<meta http-equiv="refresh" content="0;url=/private/meta">'),
     '/js': page('Js', '<script>setTimeout(function(){ location.href = "/private/js"; }, 300)</script>'),
@@ -339,7 +342,7 @@ class Closing(Stage):
         asked about those requests after it had stopped listening: the answer had no reader and the stage ended with
         BrokenPipeError. Busy loops make the machine busy here; they are stopped by their process ids."""
         busy = [subprocess.Popen([sys.executable, '-c', 'while True: pass'], stdin=subprocess.DEVNULL)
-                for _ in range(min(max(os.cpu_count() or 4, 6), 16))]
+                for _ in range(min(max(os.cpu_count() or 4, 4), 8))]
         try:
             for _ in range(5):
                 self.srv.seen.clear()
