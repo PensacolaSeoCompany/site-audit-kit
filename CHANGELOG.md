@@ -2,7 +2,7 @@
 
 Versions are git tags. Install a tag, never `main`.
 
-## 1.2.2 (2026-12-26)
+## 1.2.2 (2026-12-28)
 
 **Fixed**
 - Versions 1.2.0 and 1.2.1 are affected by the browser guard fault below (the guard is not in 1.1.1 or earlier);
